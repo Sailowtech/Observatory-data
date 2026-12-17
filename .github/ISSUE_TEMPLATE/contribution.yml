@@ -1,0 +1,54 @@
+name: Proposer des mesures
+description: Déposer une campagne de mesures. Elle est vérifiée automatiquement, puis relue par un validateur avant publication.
+title: "[Contribution] "
+labels: [contribution]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Le plus simple est de passer par la page **Contribuer** du site : elle vérifie votre fichier et remplit ce formulaire pour vous.
+        Une fois envoyé, un robot revérifie le fichier et ouvre une demande d’ajout (pull request) qu’un validateur relit.
+  - type: input
+    id: nom
+    attributes: { label: Nom de la campagne, placeholder: Profil CTD au large de Morges }
+    validations: { required: true }
+  - type: input
+    id: organisation
+    attributes: { label: Organisation, placeholder: Sailowtech }
+    validations: { required: true }
+  - type: input
+    id: type
+    attributes: { label: Type de mesure, description: "profils (CTD), trajet (bateau) ou station fixe", placeholder: profils }
+    validations: { required: true }
+  - type: input
+    id: instrument
+    attributes: { label: Instrument, placeholder: CTD Sailowtech #1 }
+    validations: { required: true }
+  - type: input
+    id: serie
+    attributes: { label: Numéro de série }
+  - type: input
+    id: etalonnage
+    attributes: { label: Dernier étalonnage, description: "Date au format AAAA-MM-JJ", placeholder: 2026-06-20 }
+    validations: { required: true }
+  - type: input
+    id: licence
+    attributes: { label: Licence, description: "CC BY 4.0 (citer la source) ou CC0 1.0 (aucune condition)", value: CC BY 4.0 }
+  - type: textarea
+    id: description
+    attributes: { label: Description, description: Conditions de mesure, météo, remarques. }
+  - type: input
+    id: lat
+    attributes: { label: Latitude par défaut, description: "Seulement si le fichier n’a pas de position. Degrés décimaux.", placeholder: "46.4880" }
+  - type: input
+    id: lon
+    attributes: { label: Longitude par défaut, placeholder: "6.6300" }
+  - type: input
+    id: profondeur
+    attributes: { label: Profondeur par défaut, description: "En mètres, si le fichier n’en a pas.", placeholder: "0.5" }
+  - type: textarea
+    id: donnees
+    attributes:
+      label: Fichier de mesures
+      description: "Glissez votre fichier CSV ici, ou collez son contenu. Export de la SailowCTD ou format standard (time_utc,lat,lon,depth_m,variable,value,unit)."
+    validations: { required: true }

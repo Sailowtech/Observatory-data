@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Voir les données sur le site
+    url: https://sailowtech.github.io/Observatory/
+    about: Carte, graphiques et téléchargements.

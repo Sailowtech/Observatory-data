@@ -1,0 +1,13 @@
+[
+  { "name": "temperature",     "label": "Température de l’eau",  "unit": "°C",     "min_value": -2,  "max_value": 35,    "max_step": 3,   "medium": "water" },
+  { "name": "oxygen",          "label": "Oxygène dissous",        "unit": "µmol/L", "min_value": 0,   "max_value": 600,   "max_step": 100, "medium": "water" },
+  { "name": "conductivity",    "label": "Conductivité",           "unit": "µS/cm",  "min_value": 0,   "max_value": 60000, "max_step": 200, "medium": "water" },
+  { "name": "salinity",        "label": "Salinité",               "unit": "PSU",    "min_value": 0,   "max_value": 42,    "max_step": 2,   "medium": "water" },
+  { "name": "tds",             "label": "Solides dissous (TDS)",  "unit": "ppm",    "min_value": 0,   "max_value": 40000, "max_step": 200, "medium": "water" },
+  { "name": "chlorophyll",     "label": "Chlorophylle a",         "unit": "µg/L",   "min_value": 0,   "max_value": 500,   "max_step": 50,  "medium": "water" },
+  { "name": "co2",             "label": "CO2",                    "unit": "ppm",    "min_value": 250, "max_value": 3000,  "max_step": 200, "medium": "air" },
+  { "name": "air_temperature", "label": "Température de l’air",   "unit": "°C",     "min_value": -40, "max_value": 50,    "max_step": 6,   "medium": "air" },
+  { "name": "wind_speed",      "label": "Vent",                   "unit": "m/s",    "min_value": 0,   "max_value": 60,    "max_step": 25,  "medium": "air" },
+  { "name": "air_pressure",    "label": "Pression",               "unit": "hPa",    "min_value": 850, "max_value": 1090,  "max_step": 4,   "medium": "air" },
+  { "name": "humidity",        "label": "Humidité",               "unit": "%",      "min_value": 0,   "max_value": 100,   "max_step": 30,  "medium": "air" }
+]

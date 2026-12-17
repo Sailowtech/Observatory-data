@@ -1,0 +1,22 @@
+name: Signaler un problème dans les données
+description: Valeurs bizarres, mauvaise position, information fausse… Un validateur regarde et corrige.
+title: "[Signalement] "
+labels: [signalement]
+body:
+  - type: input
+    id: cible
+    attributes: { label: Jeu de données, description: Nom de la campagne ou de la station. }
+    validations: { required: true }
+  - type: input
+    id: lien
+    attributes: { label: Lien vers la fiche }
+  - type: input
+    id: grandeur
+    attributes: { label: Grandeur concernée, placeholder: humidité }
+  - type: input
+    id: periode
+    attributes: { label: Période concernée, description: Facultatif, heure locale ou UTC. }
+  - type: textarea
+    id: message
+    attributes: { label: Ce que vous avez remarqué, placeholder: L’humidité reste à 100 % pendant deux heures alors qu’il ne pleuvait pas. }
+    validations: { required: true }

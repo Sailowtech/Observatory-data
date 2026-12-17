@@ -1,0 +1,23 @@
+# Vérifie chaque pull request ouverte à la main (les contributions du formulaire
+# sont vérifiées par contribution.yml). Le nom « verification » sert de vérification
+# obligatoire dans la protection de la branche main.
+name: Vérification
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.SITE_REPO || 'Sailowtech/Observatory' }}
+          path: site
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/verify.mjs "origin/$BASE"
+        env:
+          BASE: ${{ github.base_ref }}
+          SITE_DIR: site

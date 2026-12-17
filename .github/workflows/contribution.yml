@@ -1,0 +1,80 @@
+# Contribution déposée par le formulaire : vérification, puis pull request à valider.
+# Sécurité : le contenu de l'issue n'est jamais inséré dans les commandes ; il est lu
+# par tools/contribution.mjs depuis le fichier de l'événement.
+name: Contribution
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  statuses: write
+concurrency:
+  group: contribution-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  contribution:
+    if: github.event.issue.state == 'open' && (contains(github.event.issue.labels.*.name, 'contribution') || startsWith(github.event.issue.title, '[Contribution]'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.issue.number }}
+      SITE_DIR: site
+      SITE_URL: ${{ vars.SITE_URL || 'https://sailowtech.github.io/Observatory/#contribuer' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.SITE_REPO || 'Sailowtech/Observatory' }}
+          path: site
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - id: check
+        run: node tools/contribution.mjs
+
+      - name: Ouvrir ou mettre à jour la demande d'ajout
+        id: pr
+        if: steps.check.outputs.ok == 'true'
+        env:
+          ID: ${{ steps.check.outputs.id }}
+          BRANCH: ${{ steps.check.outputs.branch }}
+          AUTHOR: ${{ steps.check.outputs.author }}
+          AUTHOR_ID: ${{ steps.check.outputs.author_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add "campaigns/$ID"
+          git commit -q -F - <<MSG
+          $(cat pr_title.txt)
+
+          Déposée dans l'issue #$N.
+
+          Co-authored-by: $AUTHOR <$AUTHOR_ID+$AUTHOR@users.noreply.github.com>
+          MSG
+          git push -f origin "$BRANCH"
+          { echo "Proposée par @$AUTHOR dans #$N."; echo; echo "Closes #$N"; echo; cat report.md; echo; echo "---"; echo "Pour valider : vérifiez les fichiers (onglet *Files changed*), puis **Merge**. La campagne apparaît sur le site environ une minute après."; } > pr_body.md
+          URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
+          if [ -z "$URL" ]; then
+            URL=$(gh pr create --base main --head "$BRANCH" --title "$(cat pr_title.txt)" --body-file pr_body.md)
+          else
+            gh pr edit "$URL" --title "$(cat pr_title.txt)" --body-file pr_body.md
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" -f state=success -f context=verification -f description="Fichier vérifié automatiquement" > /dev/null
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Bloquer une demande déjà ouverte si le fichier ne passe plus
+        if: steps.check.outputs.ok != 'true'
+        run: |
+          SHA=$(git ls-remote origin "refs/heads/contribution/issue-$N" | cut -f1)
+          if [ -n "$SHA" ]; then gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=failure -f context=verification -f description="Le fichier ne passe plus la vérification" > /dev/null; fi
+
+      - name: Répondre dans l'issue
+        if: always() && steps.check.outcome == 'success'
+        env:
+          URL: ${{ steps.pr.outputs.url }}
+        run: |
+          cp report.md comment.md
+          if [ -n "$URL" ]; then printf '\n\nDemande d’ajout : %s. Un validateur va la relire ; vous serez prévenu ici.\n' "$URL" >> comment.md; fi
+          gh issue comment "$N" --body-file comment.md
