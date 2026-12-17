@@ -13,6 +13,8 @@ variables.json                       catalogue : nom, unité, plage plausible, s
 zones.json                           zones connues (une position hors zone déclenche un avertissement)
 sites.json                           lieux suivis régulièrement (nom, centre, rayon en m) : le site regroupe les mesures faites dans leur rayon
 campaigns/<id>/campaign.json         informations : instrument, étalonnage, licence, vérifications
+                                     (kind sample : échantillons analysés en laboratoire, avec analytes = composés recherchés,
+                                      samples = fiche de chaque échantillon ; instrument_id = identifiant de l'échantillon)
 campaigns/<id>/data.csv              mesures au format standard
 campaigns/<id>/original.csv          fichier tel qu'il a été déposé
 campaigns/<id>/route.csv             facultatif : route du bateau (leg,time_utc,lat,lon,source = gps ou reconstruit)
