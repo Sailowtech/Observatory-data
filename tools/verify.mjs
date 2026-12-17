@@ -35,7 +35,7 @@ for (const id of new Set(changed.filter(f => f.startsWith('campaigns/')).map(f =
   else notes.push(`**${c.name || id}** :\n${checksMd(checks)}`);
 }
 
-// Routes (trace GPS du bateau) : leg, time_utc (facultatif), lat, lon
+// Routes du bateau : leg, time_utc (facultatif), lat, lon, source (facultatif : gps ou reconstruit)
 for (const f of changed.filter(f => /^campaigns\/[^/]+\/route\.csv$/.test(f))) {
   const rows = readCsv(Obs, fs.readFileSync(path.join(ROOT, f), 'utf8'));
   if (!rows.length) err(f, 'fichier vide.');
@@ -43,6 +43,7 @@ for (const f of changed.filter(f => /^campaigns\/[^/]+\/route\.csv$/.test(f))) {
     if (!r.leg) err(f, `ligne ${i + 2} : leg (nom de l’étape) manquant.`);
     if (!(Math.abs(+r.lat) <= 90) || !(Math.abs(+r.lon) <= 180) || r.lat === '' || r.lon === '') err(f, `ligne ${i + 2} : lat / lon invalides.`);
     if (r.time_utc && !iso(r.time_utc)) err(f, `ligne ${i + 2} : time_utc n’est pas une date ISO.`);
+    if (r.source && !['gps', 'reconstruit'].includes(r.source)) err(f, `ligne ${i + 2} : source doit valoir gps ou reconstruit.`);
   });
 }
 

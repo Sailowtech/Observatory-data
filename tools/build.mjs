@@ -45,13 +45,15 @@ for (const id of ls(path.join(ROOT, 'campaigns'))) {
   const out = path.join(OUT, 'campaigns', id);
   fs.mkdirSync(out, { recursive: true });
   for (const f of ls(dir)) if (f === 'data.csv' || f === 'route.csv' || f.startsWith('original.')) fs.copyFileSync(path.join(dir, f), path.join(out, f));
-  // route.csv (facultatif) : trace GPS simplifiée du bateau, une ligne par étape, dessinée sous les mesures
+  // route.csv (facultatif) : route du bateau, une ligne par étape, dessinée sous les mesures.
+  // source = gps (trace enregistrée) ou reconstruit (d'après les escales et positions connues)
   let route = null;
   if (fs.existsSync(path.join(dir, 'route.csv'))) {
     const legs = new Map();
     for (const r of readCsv(Obs, fs.readFileSync(path.join(dir, 'route.csv'), 'utf8'))) {
       if (!legs.has(r.leg)) legs.set(r.leg, { leg: r.leg, t_start: null, t_end: null, coords: [] });
       const l = legs.get(r.leg);
+      if (r.source === 'reconstruit') l.approx = true;     // parcours reconstruit, pas une trace GPS
       l.coords.push([+r.lon, +r.lat]);
       if (r.time_utc) { if (!l.t_start || r.time_utc < l.t_start) l.t_start = r.time_utc; if (!l.t_end || r.time_utc > l.t_end) l.t_end = r.time_utc; }
     }
