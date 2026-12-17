@@ -1,0 +1,26 @@
+[
+  {
+    "id": "devant-epfl",
+    "name": "Devant l'EPFL",
+    "lat": 46.4877,
+    "lon": 6.5679,
+    "radius_m": 500,
+    "description": "Au large de Saint-Sulpice, devant l'EPFL : point de départ des mini expéditions depuis le port de Saint-Sulpice."
+  },
+  {
+    "id": "vidy",
+    "name": "Au large de Vidy",
+    "lat": 46.5116,
+    "lon": 6.5915,
+    "radius_m": 500,
+    "description": "Entre Dorigny et la plage de Vidy, à Lausanne."
+  },
+  {
+    "id": "bouveret",
+    "name": "Au large du Bouveret",
+    "lat": 46.408,
+    "lon": 6.8455,
+    "radius_m": 600,
+    "description": "Haut-Lac, environ 2 km au large du Bouveret, près du delta du Rhône : lieu de l'Alpine Lake."
+  }
+]

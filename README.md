@@ -11,6 +11,7 @@ Chaque ajout reste dans l'historique : qui l'a proposé, qui l'a validé, et qua
 ```
 variables.json                       catalogue : nom, unité, plage plausible, saut maximal
 zones.json                           zones connues (une position hors zone déclenche un avertissement)
+sites.json                           lieux suivis régulièrement (nom, centre, rayon en m) : le site regroupe les mesures faites dans leur rayon
 campaigns/<id>/campaign.json         informations : instrument, étalonnage, licence, vérifications
 campaigns/<id>/data.csv              mesures au format standard
 campaigns/<id>/original.csv          fichier tel qu'il a été déposé

@@ -1,5 +1,5 @@
 // Prépare les fichiers publiés (GitHub Pages) que le site lit :
-//   index.json                       catalogue, zones, campagnes (avec positions), stations (avec dernières valeurs)
+//   index.json                       catalogue, zones, lieux, campagnes (avec positions), stations (avec dernières valeurs)
 //   campaigns/<id>/data.csv          mesures d'une campagne (+ fichier d'origine)
 //   stations/<slug>/<AAAA-MM>.csv    mesures d'une station, avec drapeau qualité calculé ici
 //
@@ -119,7 +119,9 @@ for (const slug of ls(path.join(ROOT, 'stations'))) {
 writeJSON(path.join(OUT, 'index.json'), {
   generated_at: new Date().toISOString(),
   commit: (() => { try { return git('rev-parse', 'HEAD'); } catch { return null; } })(),
-  variables, zones: readJSON(path.join(ROOT, 'zones.json')), campaigns, stations
+  variables, zones: readJSON(path.join(ROOT, 'zones.json')), campaigns, stations,
+  // lieux suivis régulièrement : le site y rattache les mesures faites dans leur rayon
+  sites: fs.existsSync(path.join(ROOT, 'sites.json')) ? readJSON(path.join(ROOT, 'sites.json')) : []
 });
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html><meta charset="utf-8"><title>Données du Sailowtech Observatory</title>
