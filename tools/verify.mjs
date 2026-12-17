@@ -12,7 +12,7 @@ const problems = [], notes = [];
 const err = (f, t) => problems.push(`\`${f}\` : ${t}`);
 
 const ALLOWED = [
-  /^campaigns\/[a-z0-9-]+\/(campaign\.json|data\.csv|original\.\w+)$/,
+  /^campaigns\/[a-z0-9-]+\/(campaign\.json|data\.csv|route\.csv|original\.\w+)$/,
   /^stations\/[a-z0-9-]+\/(station\.json|flags\.csv)$/,
   /^stations\/[a-z0-9-]+\/data\/\d{4}-\d\d\.csv$/
 ];
@@ -33,6 +33,17 @@ for (const id of new Set(changed.filter(f => f.startsWith('campaigns/')).map(f =
   const checks = Obs.runChecks(table, c, cat, Z);
   if (checks.some(x => x.level === 'err')) err(`${d}/data.csv`, '\n' + checksMd(checks.filter(x => x.level !== 'ok')));
   else notes.push(`**${c.name || id}** :\n${checksMd(checks)}`);
+}
+
+// Routes (trace GPS du bateau) : leg, time_utc (facultatif), lat, lon
+for (const f of changed.filter(f => /^campaigns\/[^/]+\/route\.csv$/.test(f))) {
+  const rows = readCsv(Obs, fs.readFileSync(path.join(ROOT, f), 'utf8'));
+  if (!rows.length) err(f, 'fichier vide.');
+  rows.forEach((r, i) => {
+    if (!r.leg) err(f, `ligne ${i + 2} : leg (nom de l’étape) manquant.`);
+    if (!(Math.abs(+r.lat) <= 90) || !(Math.abs(+r.lon) <= 180) || r.lat === '' || r.lon === '') err(f, `ligne ${i + 2} : lat / lon invalides.`);
+    if (r.time_utc && !iso(r.time_utc)) err(f, `ligne ${i + 2} : time_utc n’est pas une date ISO.`);
+  });
 }
 
 // Stations

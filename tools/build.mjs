@@ -44,8 +44,20 @@ for (const id of ls(path.join(ROOT, 'campaigns'))) {
   }
   const out = path.join(OUT, 'campaigns', id);
   fs.mkdirSync(out, { recursive: true });
-  for (const f of ls(dir)) if (f === 'data.csv' || f.startsWith('original.')) fs.copyFileSync(path.join(dir, f), path.join(out, f));
-  campaigns.push({ ...c, id, published_at: firstCommit(`campaigns/${id}/campaign.json`), n: rows.length, positions: [...g.values()] });
+  for (const f of ls(dir)) if (f === 'data.csv' || f === 'route.csv' || f.startsWith('original.')) fs.copyFileSync(path.join(dir, f), path.join(out, f));
+  // route.csv (facultatif) : trace GPS simplifiée du bateau, une ligne par étape, dessinée sous les mesures
+  let route = null;
+  if (fs.existsSync(path.join(dir, 'route.csv'))) {
+    const legs = new Map();
+    for (const r of readCsv(Obs, fs.readFileSync(path.join(dir, 'route.csv'), 'utf8'))) {
+      if (!legs.has(r.leg)) legs.set(r.leg, { leg: r.leg, t_start: null, t_end: null, coords: [] });
+      const l = legs.get(r.leg);
+      l.coords.push([+r.lon, +r.lat]);
+      if (r.time_utc) { if (!l.t_start || r.time_utc < l.t_start) l.t_start = r.time_utc; if (!l.t_end || r.time_utc > l.t_end) l.t_end = r.time_utc; }
+    }
+    route = [...legs.values()].filter(l => l.coords.length > 1);
+  }
+  campaigns.push({ ...c, id, published_at: firstCommit(`campaigns/${id}/campaign.json`), n: rows.length, positions: [...g.values()], ...(route ? { route } : {}) });
 }
 
 // ---------------------------------------------------------------- stations

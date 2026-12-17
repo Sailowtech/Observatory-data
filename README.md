@@ -15,6 +15,7 @@ sites.json                           lieux suivis régulièrement (nom, centre, 
 campaigns/<id>/campaign.json         informations : instrument, étalonnage, licence, vérifications
 campaigns/<id>/data.csv              mesures au format standard
 campaigns/<id>/original.csv          fichier tel qu'il a été déposé
+campaigns/<id>/route.csv             facultatif : trace GPS simplifiée du bateau (leg,time_utc,lat,lon)
 stations/<nom>/station.json          position, instruments et leurs étalonnages
 stations/<nom>/data/AAAA-MM.csv      mesures brutes envoyées par la station
 stations/<nom>/flags.csv             périodes écartées par un validateur
