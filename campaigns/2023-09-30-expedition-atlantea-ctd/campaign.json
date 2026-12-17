@@ -7,40 +7,11 @@
   "serial_number": "CTD002",
   "calibration_date": null,
   "license": "CC BY 4.0",
-  "description": "Profils CTD de l'expédition Atlantea (voilier, Bretagne -> Antilles -> Canada -> Groenland -> Irlande), septembre 2023 à août 2024 : 27 profils (S000 à S027). Position de chaque profil : tableur de métadonnées de l'expédition (une position par profil, prise au début ; S002 : position approximative). Profondeur = pression tarée en dbar (1 dbar ≈ 1 m en eau de mer). Heures : horloge de la sonde, supposée en UTC. Les lignes où la conductivité vaut 0 (sonde hors de l'eau) ont été retirées. Température : capteur « temperature1 » (0,01 °C). Conductivité marquée douteuse (drapeau 3) : unité et étalonnage non documentés, valeurs plus hautes qu'attendu pour l'eau de mer. Écarté faute de position : CTD_S020_20240718.csv. Notes de terrain : S002 : Position approximative. ; S018 : Eau 5.2°C. Patm 1022hPa. Houle 1 Douglas. ; S019 : Derive 0.4nds.. Eau 7.2°C. Patm 1003hPa. Houle 1 Douglas. ; S024 : Manipulation pendant protocole microscopie expansion, incertitude heure exacte : estimé fin deuxième trait filet. Eau 4.2°C. Voilier au moteur. Houle 1 Douglas. ; S026 : Heure approximative estimée sur fin manipulation microscopie expansion. ; S027 : Derive 2nds",
+  "description": "Profils CTD de l'expédition Atlantea, à bord d'un voilier : Bretagne, Antilles, Canada, Groenland puis Irlande, de septembre 2023 à août 2024. 27 profils (S000 à S027), avec la CTD du kit Bougainville.\n\nPositions et heures : une position par profil, prise au début, tirée du tableur de métadonnées de l'expédition (S002 : position approximative). Heures de l'horloge de la sonde, supposée en UTC. Écarté faute de position : CTD_S020_20240718.csv.\n\nTraitement : profondeur = pression tarée en dbar (1 dbar ≈ 1 m en eau de mer). Lignes où la conductivité vaut 0 (sonde hors de l'eau) retirées. Température : capteur « temperature1 » (0,01 °C).\n\nQualité : conductivité entièrement marquée douteuse. Son unité et son étalonnage ne sont pas documentés, et les valeurs sont plus hautes qu'attendu pour l'eau de mer. La température est fiable.\n\nNotes de terrain : S002 : Position approximative.\nS018 : Eau 5.2°C. Patm 1022hPa. Houle 1 Douglas.\nS019 : Derive 0.4nds. Eau 7.2°C. Patm 1003hPa. Houle 1 Douglas.\nS024 : Manipulation pendant protocole microscopie expansion, incertitude heure exacte : estimé fin deuxième trait filet. Eau 4.2°C. Voilier au moteur. Houle 1 Douglas.\nS026 : Heure approximative estimée sur fin manipulation microscopie expansion.\nS027 : Derive 2nds.",
   "submitted_by": null,
-  "submitted_at": "2026-12-17T15:15:11Z",
+  "submitted_at": "2026-12-17T19:25:45Z",
   "issue": null,
   "raw_file": "original.zip",
   "original_name": null,
-  "checks": [
-    {
-      "level": "ok",
-      "text": "Format standard reconnu : 20'774 mesures."
-    },
-    {
-      "level": "ok",
-      "text": "Dates : 30 sept. 2023, 15:59 UTC → 18 août 2024, 16:05 UTC."
-    },
-    {
-      "level": "ok",
-      "text": "24 position(s), toutes dans une zone connue (Atlantique Nord)."
-    },
-    {
-      "level": "ok",
-      "text": "Variables et unités conformes : conductivité, température de l’eau."
-    },
-    {
-      "level": "warn",
-      "text": "5'967 valeur(s) hors des plages plausibles : elles seront marquées « douteuses »."
-    },
-    {
-      "level": "err",
-      "text": "Date du dernier étalonnage manquante : indispensable pour que les données servent à la science."
-    },
-    {
-      "level": "ok",
-      "text": "Licence CC BY 4.0 : réutilisation libre avec citation."
-    }
-  ]
+  "checks": []
 }

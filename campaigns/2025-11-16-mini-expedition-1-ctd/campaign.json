@@ -7,36 +7,11 @@
   "serial_number": null,
   "calibration_date": null,
   "license": "CC BY 4.0",
-  "description": "Mini expédition 1 du 16 novembre 2025, devant l'EPFL (Saint-Sulpice), sonde CTD Sailowtech. Runs 10 à 14 ; le run 9 (sans métadonnées) est écarté. Horloge de la sonde non réglée (fichiers datés du 18.05.2025) : heures recalées sur les heures notées sur le terrain (décalage médian appliqué, écart entre runs 1.3 min), heure locale CET convertie en UTC. Positions : application GPS Coordinates (±5 m), une position par run, prise au début (le run 14, en continu, a dérivé d'environ 130 m). Profondeur : capteur de pression corrigé de sa lecture en surface (≈ −1 m). Runs 10 à 12 sans lest : la sonde descendait en biais, profondeurs moins fiables ; lest ajouté à partir du run 13. Lignes avec conductivité nulle (sonde hors de l'eau) retirées ; conductivité < 150 µS/cm (sonde pas encore dans l'eau ou pas stabilisée) marquée douteuse, ainsi que la température mesurée au même instant (elle mesure alors l'air ou l'eau de surface du bateau). Température des 40 premières secondes dans l'eau marquée douteuse : le capteur (temps de réponse ≈ 10 s) n'était pas encore à la température de l'eau, la sonde descendant vite. Oxygène dissous écarté : capteurs bloqués (valeur constante).",
+  "description": "Mini expédition 1 du 16 novembre 2025, devant l'EPFL (Saint-Sulpice), avec la sonde CTD Sailowtech. Runs 10 à 14 ; le run 9, sans métadonnées, est écarté.\n\nPositions et heures : application GPS Coordinates (±5 m), une position par run, prise au début (le run 14, fait en continu, a dérivé d'environ 130 m). L'horloge de la sonde n'était pas réglée (fichiers datés du 18.05.2025) : heures recalées sur celles notées sur le terrain (décalage médian, écart entre runs 1.3 min), heure locale convertie en UTC.\n\nTraitement : profondeur tirée du capteur de pression, corrigée de sa lecture en surface (≈ −1 m). Lignes avec conductivité nulle (sonde hors de l'eau) retirées. Oxygène dissous écarté : capteurs bloqués (valeur constante). Runs 10 à 12 sans lest : la sonde descendait en biais, profondeurs moins fiables ; lest ajouté à partir du run 13.\n\nQualité : conductivité < 150 µS/cm (sonde pas encore dans l'eau ou pas stabilisée) marquée douteuse, ainsi que la température mesurée au même instant (elle mesure alors l'air ou l'eau de surface du bateau). Température des 40 premières secondes dans l'eau marquée douteuse : le capteur (temps de réponse ≈ 10 s) n'était pas encore à la température de l'eau, la sonde descendant vite. Sonde sans date d'étalonnage : les variations sont fiables, les valeurs absolues à prendre avec prudence.",
   "submitted_by": null,
-  "submitted_at": "2026-12-17T15:15:11Z",
+  "submitted_at": "2026-12-17T19:24:56Z",
   "issue": null,
   "raw_file": "original.zip",
   "original_name": null,
-  "checks": [
-    {
-      "level": "ok",
-      "text": "Format standard reconnu : 2'206 mesures."
-    },
-    {
-      "level": "ok",
-      "text": "Dates : 16 nov. 2025, 13:41 UTC → 16 nov. 2025, 14:17 UTC."
-    },
-    {
-      "level": "ok",
-      "text": "5 position(s), toutes dans une zone connue (Léman)."
-    },
-    {
-      "level": "ok",
-      "text": "Variables et unités conformes : conductivité, température de l’eau."
-    },
-    {
-      "level": "err",
-      "text": "Date du dernier étalonnage manquante : indispensable pour que les données servent à la science."
-    },
-    {
-      "level": "ok",
-      "text": "Licence CC BY 4.0 : réutilisation libre avec citation."
-    }
-  ]
+  "checks": []
 }

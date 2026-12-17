@@ -1076,7 +1076,7 @@ time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
 2025-11-16T14:04:27Z,46.488611,6.566806,2.16,conductivity,211.7,µS/cm,1,SailowCTD
 2025-11-16T14:04:27Z,46.488611,6.566806,2.16,temperature,12.615,°C,3,SailowCTD
 2025-11-16T14:04:29Z,46.488611,6.566806,2.38,conductivity,211.5,µS/cm,1,SailowCTD
-2025-11-16T14:04:29Z,46.488611,6.566806,2.38,temperature,12.62,°C,1,SailowCTD
+2025-11-16T14:04:29Z,46.488611,6.566806,2.38,temperature,12.62,°C,3,SailowCTD
 2025-11-16T14:04:30Z,46.488611,6.566806,2.32,conductivity,211.4,µS/cm,1,SailowCTD
 2025-11-16T14:04:30Z,46.488611,6.566806,2.32,temperature,12.625,°C,1,SailowCTD
 2025-11-16T14:04:31Z,46.488611,6.566806,2.37,conductivity,210.9,µS/cm,1,SailowCTD
