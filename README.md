@@ -1,76 +1,81 @@
-# Données du Sailowtech Observatory
+# Sailowtech Observatory data
 
-Les mesures publiées sur le [Sailowtech Observatory](https://sailowtech.github.io/Observatory/) :
-campagnes (profils CTD, trajets) et stations en continu (météo, CO2), sur le Léman.
+The measurements published on the [Sailowtech Observatory](https://sailowtech.github.io/Observatory/):
+campaigns (CTD profiles, tracks, lab samples) and continuous stations (weather, CO2), on Lake Geneva.
 
-Tout ce qui est dans la branche `main` a été vérifié automatiquement et relu par un validateur.
-Chaque ajout reste dans l'historique : qui l'a proposé, qui l'a validé, et quand.
+Everything on the `main` branch has been checked automatically and reviewed by a validator.
+Every addition stays in the history: who proposed it, who validated it, and when.
 
-## Contenu
+## Content
 
 ```
-variables.json                       catalogue : nom, unité, plage plausible, saut maximal
-zones.json                           zones connues (une position hors zone déclenche un avertissement)
-sites.json                           lieux suivis régulièrement (nom, centre, rayon en m) : le site regroupe les mesures faites dans leur rayon
-campaigns/<id>/campaign.json         informations : instrument, étalonnage, licence, vérifications
-                                     (kind sample : échantillons analysés en laboratoire, avec analytes = composés recherchés,
-                                      samples = fiche de chaque échantillon ; instrument_id = identifiant de l'échantillon)
-campaigns/<id>/data.csv              mesures au format standard
-campaigns/<id>/original.csv          fichier tel qu'il a été déposé
-campaigns/<id>/route.csv             facultatif : route du bateau (leg,time_utc,lat,lon,source = gps ou reconstruit)
-stations/<nom>/station.json          position, instruments et leurs étalonnages
-stations/<nom>/data/AAAA-MM.csv      mesures brutes envoyées par la station
-stations/<nom>/flags.csv             périodes écartées par un validateur
-tools/                               scripts des Actions
+variables.json                       catalogue: name, unit, plausible range, largest jump
+zones.json                           known areas (a position outside them triggers a warning)
+sites.json                           regularly monitored sites (name, centre, radius in m): the site groups the measurements taken within their radius
+campaigns/<id>/campaign.json         information: instrument, calibration, licence, checks
+                                     (kind sample: samples analysed in a laboratory, with analytes = compounds looked for,
+                                      samples = sheet of each sample; instrument_id = the sample's identifier)
+campaigns/<id>/data.csv              measurements in the standard format
+campaigns/<id>/original.csv          the file as it was submitted
+campaigns/<id>/route.csv             optional: the boat's route (leg,time_utc,lat,lon,source = gps or reconstruit)
+stations/<name>/station.json         position, instruments and their calibrations
+stations/<name>/data/YYYY-MM.csv     raw measurements sent by the station
+stations/<name>/flags.csv            periods set aside by a validator
+tools/                               scripts of the Actions
 ```
 
-Format standard d'une campagne (une ligne par mesure, heures en UTC) :
+Standard format of a campaign (one row per measurement, times in UTC):
 
 ```
 time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
 2026-07-14T08:40:00Z,46.488,6.63,12.5,temperature,21.84,°C,1,CTD-SLT-01
 ```
 
-Drapeau qualité : **1** bon, **3** douteux, **4** mauvais.
+Quality flag: **1** good, **3** doubtful, **4** bad.
 
-## Utiliser les données
+The quantity labels in `variables.json` are in French; the site shows their English names
+(`js/i18n.js` in the site repository).
 
-Les données validées sont publiées (avec le contrôle qualité des stations) à
-`https://sailowtech.github.io/Observatory-data/` ; `index.json` liste tout. Exemples Python dans le
-README du site. Licence propre à chaque jeu de données (CC BY 4.0 ou CC0 1.0), indiquée dans son
-`campaign.json` ou `station.json`.
+## Using the data
 
-## Proposer des mesures
+Validated data are published (with the stations' quality control) at
+`https://sailowtech.github.io/Observatory-data/`; `index.json` lists everything. Python examples are in
+the site's README. Each dataset has its own licence (CC BY 4.0 or CC0 1.0), given in its
+`campaign.json` or `station.json`.
 
-Page **Contribuer** du site : elle vérifie le fichier et ouvre le formulaire GitHub déjà rempli.
-On peut aussi ouvrir directement le formulaire *Proposer des mesures* dans l'onglet Issues.
+## Submitting measurements
 
-1. Le robot (`.github/workflows/contribution.yml`) lit le formulaire, vérifie le fichier avec les
-   mêmes règles que le site et répond dans l'issue.
-2. Si tout est bon, il ouvre une **pull request** qui ajoute `campaigns/<id>/`. Le contributeur est
-   cité dans la pull request et comme co-auteur du commit.
-3. Un **validateur** relit et clique sur *Merge*. L'issue se ferme, et la campagne apparaît sur le
-   site environ une minute après.
+The site's **Contribute** page checks the file and opens the GitHub form already filled in.
+The *Proposer des mesures* form can also be opened directly from the Issues tab.
 
-En cas d'erreur, le contributeur modifie son issue : la vérification se relance.
+1. The bot (`.github/workflows/contribution.yml`) reads the form, checks the file with the
+   same rules as the site and replies in the issue.
+2. If everything is fine, it opens a **pull request** that adds `campaigns/<id>/`. The contributor is
+   credited in the pull request and as co-author of the commit.
+3. A **validator** reviews it and clicks *Merge*. The issue closes, and the campaign appears on the
+   site about a minute later.
 
-## Valider
+If there is an error, the contributor edits their issue: the check runs again.
 
-Les validateurs sont les membres de l'équipe GitHub qui ont le droit d'écriture sur ce dépôt.
+The GitHub forms and the bot's messages are in French, the association's working language.
 
-- **Une contribution** : onglet *Pull requests*, lire le résumé des vérifications et les fichiers
-  (*Files changed*), puis *Merge* ou un commentaire pour demander une correction.
-- **Écarter une période d'une station** : depuis la fiche de la station sur le site,
-  *Écarter une période*, qui ouvre `flags.csv` sur GitHub avec la ligne prête :
+## Validating
+
+Validators are the members of the GitHub team with write access to this repository.
+
+- **A contribution**: *Pull requests* tab, read the summary of the checks and the files
+  (*Files changed*), then *Merge*, or a comment to ask for a fix.
+- **Setting aside a period of a station**: from the station's page on the site,
+  *Set a period aside*, which opens `flags.csv` on GitHub with the line ready:
 
   ```
   t0,t1,variable,flag,reason
-  2026-12-10T06:00:00Z,2026-12-10T14:00:00Z,humidity,4,capteur couvert de neige
+  2026-12-10T06:00:00Z,2026-12-10T14:00:00Z,humidity,4,sensor covered in snow
   ```
 
-  `variable` vide = toutes les grandeurs de la station. `flag` 1 rétablit des mesures.
-- **Ajouter une station ou un instrument** : créer ou modifier `stations/<nom>/station.json` dans
-  une pull request :
+  Empty `variable` = all the station's quantities. `flag` 1 restores measurements.
+- **Adding a station or an instrument**: create or edit `stations/<name>/station.json` in
+  a pull request:
 
   ```json
   {
@@ -78,54 +83,54 @@ Les validateurs sont les membres de l'équipe GitHub qui ont le droit d'écritur
     "kind": "fixed",
     "lat": 46.518, "lon": 6.566, "elevation_m": 375,
     "organization": "Sailowtech",
-    "description": "Sur la rive, capteurs à 2 m du sol.",
+    "description": "On the shore, sensors 2 m above the ground.",
     "license": "CC BY 4.0",
     "interval_s": 600,
     "deployments": [
       { "instrument": "Station météo Sailowtech v1", "serial_number": "MET-01", "calibration_date": "2026-09-20",
         "variables": ["air_temperature", "humidity", "air_pressure", "wind_speed"], "height_m": 2,
-        "notes": "Installation initiale.", "started_at": "2026-10-15T00:00:00Z", "ended_at": null }
+        "notes": "First installation.", "started_at": "2026-10-15T00:00:00Z", "ended_at": null }
     ]
   }
   ```
 
-  Pour le bateau : `"kind": "mobile"`, sans `lat`/`lon` ; la position vient de chaque mesure.
-  Quand un capteur est changé ou réétalonné, on met `ended_at` à l'ancien et on ajoute le nouveau :
-  chaque mesure reste liée à l'étalonnage valable à son heure.
+  For the boat: `"kind": "mobile"`, without `lat`/`lon`; the position comes from each measurement.
+  When a sensor is replaced or recalibrated, set `ended_at` on the old one and add the new one:
+  each measurement stays linked to the calibration valid at its time.
 
-Chaque pull request ouverte à la main est vérifiée par `.github/workflows/verify.yml` : elle ne
-doit toucher qu'aux dossiers de données, et chaque fichier doit être lisible.
+Each pull request opened by hand is checked by `.github/workflows/verify.yml`: it must
+only touch the data folders, and every file must be readable.
 
-## Mise en route (une seule fois, par un administrateur)
+## Setup (once, by an administrator)
 
-1. **Dépôt public** (nécessaire pour Pages avec une organisation gratuite).
-2. **Settings > Pages** : *Source* = **GitHub Actions**. Puis onglet *Actions* > *Publication* >
-   *Run workflow* pour la première publication.
-3. **Settings > Actions > General** : *Workflow permissions* = **Read and write permissions**, et
-   cocher **Allow GitHub Actions to create and approve pull requests**. Si la case est grisée,
-   l'activer d'abord au niveau de l'organisation (*Organization settings > Actions > General*).
-4. **Labels** : créer `contribution` et `signalement` (onglet *Issues > Labels*).
-5. **Équipe des validateurs** : *Organization > Teams > New team* « validateurs », puis dans ce
-   dépôt *Settings > Collaborators and teams* : rôle **Write**. Les validateurs n'ont pas besoin
-   de droits sur le dépôt du site.
-6. **Protéger `main`** : *Settings > Rules > Rulesets > New branch ruleset*, cible `main` :
-   - *Require a pull request before merging*, **1 approbation** (et *Dismiss stale approvals*) ;
-   - *Require status checks to pass* : ajouter `verification` ;
-   - *Block force pushes* ;
-   - *Bypass list* : **Deploy keys** (pour que les stations envoient sans pull request) et les
-     administrateurs du dépôt (pour modifier les outils).
-7. **Stations** : une clé de déploiement par appareil, avec écriture (voir le README du site).
-8. Optionnel : relier le dépôt à [Zenodo](https://zenodo.org) (*GitHub* dans les réglages Zenodo)
-   pour obtenir un DOI à chaque version publiée (*Releases*).
+1. **Public repository** (needed for Pages with a free organisation).
+2. **Settings > Pages**: *Source* = **GitHub Actions**. Then *Actions* tab > *Publication* >
+   *Run workflow* for the first publication.
+3. **Settings > Actions > General**: *Workflow permissions* = **Read and write permissions**, and
+   tick **Allow GitHub Actions to create and approve pull requests**. If the box is greyed out,
+   enable it first at the organisation level (*Organization settings > Actions > General*).
+4. **Labels**: create `contribution` and `signalement` (*Issues > Labels* tab).
+5. **Validators team**: *Organization > Teams > New team* "validateurs", then in this
+   repository *Settings > Collaborators and teams*: **Write** role. Validators do not need
+   rights on the site repository.
+6. **Protect `main`**: *Settings > Rules > Rulesets > New branch ruleset*, target `main`:
+   - *Require a pull request before merging*, **1 approval** (and *Dismiss stale approvals*);
+   - *Require status checks to pass*: add `verification`;
+   - *Block force pushes*;
+   - *Bypass list*: **Deploy keys** (so that stations can push without a pull request) and the
+     repository administrators (to edit the tools).
+7. **Stations**: one deploy key per device, with write access (see the site's README).
+8. Optional: link the repository to [Zenodo](https://zenodo.org) (*GitHub* in the Zenodo settings)
+   to get a DOI for each published version (*Releases*).
 
-Si le site est ailleurs que `Sailowtech/Observatory`, définir la variable de dépôt `SITE_REPO`
+If the site is somewhere other than `Sailowtech/Observatory`, set the repository variable `SITE_REPO`
 (*Settings > Secrets and variables > Actions > Variables*).
 
-## En local
+## Locally
 
-Avec Node 20 et le dépôt du site cloné à côté (`../Observatory`) :
+With Node 20 and the site repository cloned next to it (`../Observatory`):
 
 ```
-node tools/build.mjs                 # prépare _site/ comme la publication
-node tools/verify.mjs origin/main    # vérifie la branche courante comme une pull request
+node tools/build.mjs                 # prepares _site/ like the publication does
+node tools/verify.mjs origin/main    # checks the current branch like a pull request
 ```
