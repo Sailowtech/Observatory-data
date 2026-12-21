@@ -3,8 +3,10 @@
 The measurements published on the [Sailowtech Observatory](https://sailowtech.github.io/Observatory/):
 campaigns (CTD profiles, tracks, lab samples, plankton) and continuous stations (weather, CO2), on Lake Geneva.
 
-Everything on the `main` branch has been checked automatically and reviewed by a validator.
-Every addition stays in the history: who proposed it, who validated it, and when.
+Every campaign on the `main` branch has been checked automatically and reviewed by a validator;
+station measurements arrive automatically and go through quality control at publication.
+Every change stays in the history: who proposed it, who validated it, and when.
+How the repository is protected is described in [Security and permissions](#security-and-permissions).
 
 ## Content
 
@@ -25,6 +27,8 @@ stations/<name>/data/YYYY-MM.csv     raw measurements sent by the station
 stations/<name>/flags.csv            periods set aside by a validator
 tools/                               scripts of the Actions
 tools/import/plankton.py             rebuilds the plankton campaigns from EcoTaxa (Python 3, no account needed)
+.github/workflows/                   contribution bot, check of pull requests, publication
+.github/CODEOWNERS                   files that only administrators may approve changes to
 ```
 
 Standard format of a campaign (one row per measurement, times in UTC):
@@ -64,7 +68,8 @@ The GitHub forms and the bot's messages are in French, the association's working
 
 ## Validating
 
-Validators are the members of the GitHub team with write access to this repository.
+Validators are the members of the `validateurs` GitHub team, which has write access to this repository.
+They review and merge data; changes to the tools need an administrator (see below).
 
 - **A contribution**: *Pull requests* tab, read the summary of the checks and the files
   (*Files changed*), then *Merge*, or a comment to ask for a fix.
@@ -104,27 +109,114 @@ Validators are the members of the GitHub team with write access to this reposito
 Each pull request opened by hand is checked by `.github/workflows/verify.yml`: it must
 only touch the data folders, and every file must be readable.
 
+## Security and permissions
+
+The data are only worth something if nobody can change them silently. The protection rests on
+GitHub's own mechanisms, set up once (see [Setup](#setup-once-by-an-administrator)).
+
+### Who can do what
+
+| | Data (`campaigns/`, `stations/`) | Tools, catalogue, README | Repository settings |
+|---|---|---|---|
+| Anyone (contributor) | proposes through the form (an issue) | no | no |
+| Contribution bot | opens a pull request adding only `campaigns/<id>/` | no | no |
+| Validator (`validateurs`, Write) | approves and merges once the check is green | can propose; an administrator must approve | no |
+| Station (deploy key) | pushes its measurements directly to `main` | no (its script only writes its own folder) | no |
+| Administrator (`observatory-admins`) | everything, without review if needed | everything | everything |
+
+### The layers
+
+1. **Protected `main`** (ruleset on the default branch). Nobody writes to `main` directly, except the
+   bypass list. A change goes through a pull request that needs:
+   - **1 approval** from someone other than its author (GitHub never lets you approve your own
+     pull request);
+   - the **`verification`** status check in green, accepted only when reported by **GitHub Actions**
+     (a status posted by another tool does not count);
+   - an approval from **`observatory-admins`** if it touches a file listed in `.github/CODEOWNERS`.
+
+   Bypass list: the **`observatory-admins`** team (to push tools directly) and **Deploy keys**
+   (stations push every hour without a pull request). Organisation and repository admin roles are
+   not in it: who can bypass is decided by the team's membership.
+2. **History ruleset**, separate, with an **empty bypass list**: *Block force pushes* and
+   *Restrict deletions* on `main`. Nobody, administrators included, can rewrite or delete the
+   history without first disabling this rule on purpose (which is recorded in the organisation's
+   audit log).
+3. **The check** (`tools/verify.mjs`, run by `verify.yml` on every pull request). It refuses any file
+   outside the data folders (tools, workflows, catalogue, README) and checks that every data file is
+   readable: format, dates, units against the catalogue, positions in a known area. A broken
+   `campaign.json` would otherwise make the whole publication fail.
+4. **Code owners** (`.github/CODEOWNERS`). `.github/`, `tools/`, `variables.json`, `zones.json`,
+   `sites.json`, `README.md` and `.gitignore` belong to `observatory-admins`. Without it, a validator
+   could change a script *and* the check in the same pull request (the check runs the version of
+   `verify.mjs` contained in the pull request), and a second validator could approve it. With it, an
+   administrator must approve. The data folders have no owner: validators handle them alone.
+   CODEOWNERS only names people, teams or e-mails, not roles: that is why the team exists.
+5. **The contribution bot** (`contribution.yml`). Its token (`GITHUB_TOKEN`) is created for each run
+   and expires with it, is valid for this repository only, and cannot edit workflows. The bot only
+   adds `campaigns/<id>/` on its own branch and opens a pull request; it reports the `verification`
+   status itself, because a pull request opened with `GITHUB_TOKEN` does not trigger `verify.yml`.
+   The issue's content is read from the event file by `tools/contribution.mjs`, never inserted into a
+   shell command. Opening pull requests requires *Allow GitHub Actions to create and approve pull
+   requests* (the bot never approves: a validator does).
+6. **Stations.** One deploy key per device, with write access, limited to this repository. A lost
+   device: delete its key, nothing else is affected. Their measurements are not reviewed before
+   publication: quality control flags them at publication (bad: outside the plausible range;
+   doubtful: sudden jump or stuck value), and a validator sets a faulty period aside in `flags.csv`.
+7. **Publication** (`publish.yml`) only reads `main`, so only what went through the steps above, and
+   its token can only read the repository and deploy Pages.
+8. **History.** Every change is a commit: any earlier version of a file can be recovered, and a
+   mistake is undone by reverting the commit.
+
+### What remains to keep in mind
+
+- **Administrators can do everything** (they are in the bypass list, and organisation owners can
+  edit the rules). Keep the `observatory-admins` team small and turn on two-factor authentication
+  on those accounts.
+- **The site repository is trusted.** The three workflows download `js/csv.js` from the `main`
+  branch of `Sailowtech/Observatory` (`SITE_REPO`) and run it: whoever can push there can change the
+  checks, and code in that file runs with the workflow's token. As long as only administrators
+  write to the site repository, this adds no risk. If others get write access, protect its `main`
+  the same way (pull request, approval, `js/csv.js` owned by `observatory-admins`).
+- **Backups.** The history is on GitHub only. Linking the repository to Zenodo (setup step 9) keeps a
+  copy of each release outside GitHub, with a DOI.
+
 ## Setup (once, by an administrator)
 
 1. **Public repository** (needed for Pages with a free organisation).
 2. **Settings > Pages**: *Source* = **GitHub Actions**. Then *Actions* tab > *Publication* >
    *Run workflow* for the first publication.
-3. **Settings > Actions > General**: *Workflow permissions* = **Read and write permissions**, and
-   tick **Allow GitHub Actions to create and approve pull requests**. If the box is greyed out,
-   enable it first at the organisation level (*Organization settings > Actions > General*).
+3. **Actions permissions**, first at the organisation level (*Organization settings > Actions >
+   General*), then in this repository (*Settings > Actions > General*):
+   - *Actions permissions*: allow all actions, or at least those created by GitHub (the workflows
+     only use `actions/*`);
+   - *Workflow permissions* = **Read and write permissions**, and tick **Allow GitHub Actions to
+     create and approve pull requests**. The box stays greyed out in the repository until it is
+     ticked for the organisation.
 4. **Labels**: create `contribution` and `signalement` (*Issues > Labels* tab).
-5. **Validators team**: *Organization > Teams > New team* "validateurs", then in this
-   repository *Settings > Collaborators and teams*: **Write** role. Validators do not need
-   rights on the site repository.
-6. **Protect `main`**: *Settings > Rules > Rulesets > New branch ruleset*, target `main`:
-   - *Require a pull request before merging*, **1 approval** (and *Dismiss stale approvals*);
-   - *Require status checks to pass*: add `verification`;
+5. **Teams** (*Organization > Teams > New team*, visibility *Visible*), then in this repository
+   *Settings > Collaborators and teams*:
+   - `validateurs`: **Write** role. Validators need no rights on the site repository.
+   - `observatory-admins`: **Admin** role (at least **Write**, otherwise GitHub ignores it in
+     CODEOWNERS). Its members approve tool changes and can bypass the protection.
+6. **Protect `main`**: *Settings > Rules > Rulesets > New branch ruleset*, *Enforcement status* =
+   **Active**, target: *Include default branch*:
+   - *Require a pull request before merging*: **1 approval**, *Dismiss stale approvals*, and
+     **Require review from Code Owners**;
+   - *Require status checks to pass*: add `verification`, source **GitHub Actions**. GitHub only
+     offers checks it has seen in the last 7 days: open one pull request first (it may fail, it only
+     needs to run), then add the check and close the pull request;
    - *Block force pushes*;
-   - *Bypass list*: **Deploy keys** (so that stations can push without a pull request) and the
-     repository administrators (to edit the tools).
-7. **Stations**: one deploy key per device, with write access (see the site's README).
-8. Optional: link the repository to [Zenodo](https://zenodo.org) (*GitHub* in the Zenodo settings)
-   to get a DOI for each published version (*Releases*).
+   - *Bypass list*: the **`observatory-admins`** team (mode *Always*) and **Deploy keys**. Nothing else.
+7. **History rule**: a second branch ruleset on the default branch with only **Restrict deletions**
+   and **Block force pushes**, and an **empty** bypass list.
+8. **Stations**: one deploy key per device, with **Allow write access** (*Settings > Deploy keys*;
+   see the site's README for the device side). If *Add deploy key* is greyed out, deploy keys are
+   disabled in the organisation's settings.
+9. Optional: link the repository to [Zenodo](https://zenodo.org) (*GitHub* in the Zenodo settings)
+   to archive each release outside GitHub and get a DOI for it (*Releases*).
+
+To check the code owners after a change to the file or the teams, open `.github/CODEOWNERS` on
+GitHub: errors (unknown team, team without access) are shown above the file.
 
 If the site is somewhere other than `Sailowtech/Observatory`, set the repository variable `SITE_REPO`
 (*Settings > Secrets and variables > Actions > Variables*).
