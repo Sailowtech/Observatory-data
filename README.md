@@ -146,7 +146,7 @@ GitHub's own mechanisms, set up once (see [Setup](#setup-once-by-an-administrato
    readable: format, dates, units against the catalogue, positions in a known area. A broken
    `campaign.json` would otherwise make the whole publication fail.
 4. **Code owners** (`.github/CODEOWNERS`). `.github/`, `tools/`, `variables.json`, `zones.json`,
-   `sites.json`, `README.md` and `.gitignore` belong to `observatory-admins`. Without it, a validator
+   `sites.json`, `README.md`, `.gitignore` and `LICENSE` belong to `observatory-admins`. Without it, a validator
    could change a script *and* the check in the same pull request (the check runs the version of
    `verify.mjs` contained in the pull request), and a second validator could approve it. With it, an
    administrator must approve. The data folders have no owner: validators handle them alone.
@@ -243,3 +243,16 @@ With Node 20 and the site repository cloned next to it (`../Observatory`):
 node tools/build.mjs                 # prepares _site/ like the publication does
 node tools/verify.mjs origin/main    # checks the current branch like a pull request
 ```
+
+## Licence
+
+Two different licences apply in this repository:
+
+- **The data** (`campaigns/`, `stations/`): each dataset has its own licence, given in its
+  `campaign.json` or `station.json` (`license` field), mostly **CC BY 4.0** (free reuse, citing the
+  source) or **CC0 1.0**. The catalogue files (`variables.json`, `zones.json`, `sites.json`) are
+  under CC BY 4.0.
+- **The code** (`tools/`, `.github/`): [MIT licence](LICENSE).
+
+GitHub shows "MIT" for the whole repository because it only reads the `LICENSE` file: for the data,
+the licence of each dataset applies.
