@@ -1,0 +1,21 @@
+# Propriétaires des fichiers qui ne sont pas des données.
+#
+# Avec « Require review from Code Owners » coché dans la règle de main, une pull request qui modifie
+# l'un de ces fichiers doit être approuvée par un membre de l'équipe observatory-admins, même si la
+# vérification est verte. Les données (campaigns/, stations/) n'ont pas de propriétaire : les validateurs
+# les relisent et les fusionnent comme avant.
+#
+# L'équipe doit exister dans l'organisation et avoir au moins le rôle Write sur ce dépôt.
+
+# Outils, robot, vérification, formulaires, et ce fichier lui-même
+/.github/                @Sailowtech/observatory-admins
+/tools/                  @Sailowtech/observatory-admins
+
+# Catalogue et référentiels partagés par toutes les campagnes
+/variables.json          @Sailowtech/observatory-admins
+/zones.json              @Sailowtech/observatory-admins
+/sites.json              @Sailowtech/observatory-admins
+
+# Documentation et réglages du dépôt
+/README.md               @Sailowtech/observatory-admins
+/.gitignore              @Sailowtech/observatory-admins
