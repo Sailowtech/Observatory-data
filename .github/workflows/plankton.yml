@@ -1,7 +1,8 @@
 # Import quotidien du plancton : relance tools/import/plankton.py, qui relit sur EcoTaxa
 # les images validées par une personne. Si les campagnes de plancton ont changé, ouvre
 # (ou met à jour) une pull request « import/plancton » qu'un validateur relit et fusionne.
-# Rien n'est publié sans cette validation.
+# Rien n'est publié sans cette validation. Les échantillons EcoTaxa rattachés à aucune
+# campagne sont signalés une fois chacun dans une issue « Nouveaux échantillons EcoTaxa à rattacher ».
 name: Import plancton
 on:
   schedule:
@@ -10,6 +11,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
   statuses: write
 concurrency:
   group: import-plancton
@@ -32,7 +34,38 @@ jobs:
         with: { node-version: 20 }
 
       - name: Relire EcoTaxa
-        run: python3 -X utf8 -I tools/import/plankton.py | tee import.txt
+        run: python3 -X utf8 -I tools/import/plankton.py --orphans "$RUNNER_TEMP/orphans.txt" | tee import.txt
+
+      - name: Signaler les échantillons sans campagne
+        run: |
+          [ -s "$RUNNER_TEMP/orphans.txt" ] || exit 0
+          TITLE="Nouveaux échantillons EcoTaxa à rattacher"
+          cd "$RUNNER_TEMP"
+          # échantillons déjà cités dans une de ces issues, ouverte ou fermée : on ne les répète pas
+          gh issue list -R "$GITHUB_REPOSITORY" --state all --limit 100 --search "in:title \"$TITLE\"" \
+            --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" > nums.txt
+          : > known.txt
+          while read -r n; do
+            gh issue view "$n" -R "$GITHUB_REPOSITORY" --json body,comments --jq '.body, .comments[].body' >> known.txt
+          done < nums.txt
+          : > new.txt
+          while IFS= read -r s; do
+            grep -qF -- "\`$s\`" known.txt || printf '%s\n' "$s" >> new.txt
+          done < orphans.txt
+          if [ ! -s new.txt ]; then echo "Échantillons sans campagne déjà signalés."; exit 0; fi
+          {
+            echo "L'import quotidien a trouvé sur [EcoTaxa](https://ecotaxa.obs-vlfr.fr/prj/16120) des échantillons rattachés à aucune campagne. Ils ne sont **pas publiés** tant qu'ils n'en ont pas :"
+            echo
+            sed 's/.*/- `&`/' new.txt
+            echo
+            echo "Pour les publier, un administrateur ajoute la sortie dans \`CAMPAIGNS\` (en haut de \`tools/import/plankton.py\`) : identifiant, nom, règle qui reconnaît ces échantillons, description, corrections de position. L'import du lendemain crée la campagne dans sa pull request. Pour un nouveau lac, ajouter aussi sa zone dans \`zones.json\`."
+            echo
+            echo "S'ils ne doivent pas être publiés (essais, échantillons de test), fermez simplement cette issue : ils ne seront plus signalés."
+          } > issue.md
+          OPEN=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" \
+            --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ -n "$OPEN" ]; then gh issue comment "$OPEN" -R "$GITHUB_REPOSITORY" --body-file issue.md
+          else gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file issue.md; fi
 
       - name: Comparer
         id: diff

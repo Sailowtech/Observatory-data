@@ -16,6 +16,7 @@ Usage, depuis la racine du dépôt de données :
         python tools/import/plankton.py                 réécrit campaigns/<id>/ pour chaque campagne de CAMPAIGNS
         python tools/import/plankton.py --out DOSSIER   écrit ailleurs (pour comparer avant de remplacer)
         python tools/import/plankton.py catalogue       affiche les entrées à mettre dans variables.json
+        --orphans FICHIER                               écrit aussi les échantillons rattachés à aucune campagne
 """
 import json, os, sys, csv, urllib.request
 from collections import Counter, defaultdict
@@ -219,3 +220,7 @@ if __name__ == '__main__':
         orphans = [s['orig_id'] for s in all_samples if not any(c['keep'](s['orig_id']) for c in CAMPAIGNS)]
         if orphans:
             print('Échantillons EcoTaxa rattachés à aucune campagne (à ajouter dans CAMPAIGNS) :', ', '.join(sorted(orphans)))
+        if '--orphans' in sys.argv:
+            # un nom par ligne, pour l'import quotidien qui les signale dans une issue
+            with open(sys.argv[sys.argv.index('--orphans') + 1], 'w', encoding='utf-8', newline='\n') as f:
+                f.writelines(o + '\n' for o in sorted(orphans))

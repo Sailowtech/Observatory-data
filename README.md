@@ -240,8 +240,13 @@ EcoTaxa, opens or updates the pull request `import/plancton`, with a summary and
 `tools/verify.mjs`. A validator reviews and merges it, as for any contribution: nothing is published
 without that. When nothing changed, it does nothing (the script keeps `submitted_at`, so the files
 only change when the data do). The run fails, and GitHub e-mails whoever last edited the workflow,
-if EcoTaxa uses a class unknown to `TAXA`; the summary lists the EcoTaxa samples that belong to no
-campaign yet.
+if EcoTaxa uses a class unknown to `TAXA`.
+
+**A new outing** is never published on its own: its samples must first be added as a campaign in
+`CAMPAIGNS` (which samples belong to it, description, position fixes). Until then, the daily run
+opens an issue *Nouveaux échantillons EcoTaxa à rattacher* listing them, and mentions each sample
+only once (later ones are added as comments). Closing the issue without adding them, for test
+samples for instance, stops the reminders.
 New plankton outings are added to the `CAMPAIGNS` list at the top of the script.
 
 ## Locally
