@@ -2,7 +2,7 @@
 # les images validées par une personne, pour chaque campagne de plancton déjà publiée. Si les campagnes de plancton ont changé, ouvre
 # (ou met à jour) une pull request « import/plancton » qu'un validateur relit et fusionne.
 # Rien n'est publié sans cette validation. Les échantillons EcoTaxa rattachés à aucune
-# campagne sont signalés une fois chacun dans une issue « Nouveaux échantillons EcoTaxa à rattacher ».
+# campagne, dès qu'une de leurs images est vérifiée, sont signalés une fois chacun dans une issue « Nouveaux échantillons EcoTaxa à rattacher ».
 name: Import plancton
 on:
   schedule:

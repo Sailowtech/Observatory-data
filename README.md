@@ -277,7 +277,8 @@ that the positions are plausible (each one has a map link); fixes go in `ecotaxa
 checked on EcoTaxa, it opens or updates the pull request `import/plancton`, with a summary and the
 result of `tools/verify.mjs`, which a validator merges. When nothing changed, it does nothing. Samples
 of the Sailowtech_Lake project that belong to no campaign are listed once each in an issue
-*Nouveaux échantillons EcoTaxa à rattacher*, pointing to the form; closing it without proposing them,
+*Nouveaux échantillons EcoTaxa à rattacher*, pointing to the form, as soon as at least one of their
+images has been checked by a person (before that, they could not be proposed anyway); closing it without proposing them,
 for test samples for instance, stops the reminders.
 
 **What needs an administrator**: a class EcoTaxa uses that the Observatory does not know yet (the

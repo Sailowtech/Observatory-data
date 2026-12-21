@@ -23,6 +23,7 @@ Usage, depuis la racine du dépôt de données (Python 3, bibliothèque standard
         python tools/import/plankton.py --out DOSSIER   écrit ailleurs (pour comparer avant de remplacer)
         python tools/import/plankton.py catalogue       affiche les entrées à mettre dans variables.json
         --orphans FICHIER                               écrit aussi les échantillons rattachés à aucune campagne
+                                                        qui ont au moins une image vérifiée
         python tools/import/plankton.py --issue EVENEMENT.json
                                                         prépare la campagne proposée dans une issue
                                                         (appelé par .github/workflows/proposition-plancton.yml)
@@ -383,10 +384,16 @@ if __name__ == '__main__':
             for c in camps:
                 update(c, out)
             covered = [c['ecotaxa'] for c in camps if int(c['ecotaxa']['project']) == HOME_PROJECT]
-            orphans = sorted(s['orig_id'] for s in project_samples(HOME_PROJECT)
-                             if not any(match(s['orig_id'], e['samples']) is not None for e in covered))
+            free = [s for s in project_samples(HOME_PROJECT)
+                    if not any(match(s['orig_id'], e['samples']) is not None for e in covered)]
+            # seuls ceux qui ont au moins une image vérifiée peuvent être proposés : les autres attendent
+            stats = {x['sample_id']: x for x in api('sample_set/taxo_stats?sample_ids=' + ','.join(str(s['sampleid']) for s in free))} if free else {}
+            orphans = sorted(s['orig_id'] for s in free if stats.get(s['sampleid'], {}).get('nb_validated'))
+            waiting = sorted(s['orig_id'] for s in free if not stats.get(s['sampleid'], {}).get('nb_validated'))
             if orphans:
                 print('Échantillons EcoTaxa rattachés à aucune campagne :', ', '.join(orphans))
+            if waiting:
+                print('Sans campagne ni image vérifiée (signalés quand une image le sera) :', ', '.join(waiting))
             if '--orphans' in sys.argv:
                 # un nom par ligne, pour l'import quotidien qui les signale dans une issue
                 with open(sys.argv[sys.argv.index('--orphans') + 1], 'w', encoding='utf-8', newline='\n') as f:
