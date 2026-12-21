@@ -34,5 +34,21 @@
   { "name": "fts_8_2",        "label": "8:2 FTS",               "unit": "ng/g",   "min_value": 0,   "max_value": 10000, "max_step": null, "medium": "sample", "group": "PFAS" },
   { "name": "fts_6_2",        "label": "6:2 FTS",               "unit": "ng/g",   "min_value": 0,   "max_value": 10000, "max_step": null, "medium": "sample", "group": "PFAS" },
   { "name": "fts_4_2",        "label": "4:2 FTS",               "unit": "ng/g",   "min_value": 0,   "max_value": 10000, "max_step": null, "medium": "sample", "group": "PFAS" },
-  { "name": "cl11_pf3ouds",   "label": "11Cl-PF3OUdS",          "unit": "ng/g",   "min_value": 0,   "max_value": 10000, "max_step": null, "medium": "sample", "group": "PFAS" }
+  { "name": "cl11_pf3ouds",   "label": "11Cl-PF3OUdS",          "unit": "ng/g",   "min_value": 0,   "max_value": 10000, "max_step": null, "medium": "sample", "group": "PFAS" },
+  { "name": "asterionella",            "label": "Asterionella",              "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Diatomées" },
+  { "name": "fragilaria_crotonensis",  "label": "Fragilaria crotonensis",    "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Diatomées" },
+  { "name": "aulacoseira",             "label": "Aulacoseira",               "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Diatomées" },
+  { "name": "diatoma",                 "label": "Diatoma",                   "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Diatomées" },
+  { "name": "diatoma_tenuis",          "label": "Diatoma tenuis",            "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Diatomées" },
+  { "name": "tabellaria",              "label": "Tabellaria",                "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Diatomées" },
+  { "name": "dinobryon",               "label": "Dinobryon",                 "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Chrysophycées" },
+  { "name": "uroglena",                "label": "Uroglena",                  "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Chrysophycées" },
+  { "name": "mallomonas",              "label": "Mallomonas",                "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Chrysophycées" },
+  { "name": "synurales",               "label": "Synurales (autres)",        "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Chrysophycées" },
+  { "name": "ceratium",                "label": "Ceratium",                  "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Dinoflagellés" },
+  { "name": "gymnodinium",             "label": "Gymnodinium",               "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Dinoflagellés" },
+  { "name": "dinoflagellate_other",    "label": "Autres dinoflagellés",      "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Dinoflagellés" },
+  { "name": "staurastrum",             "label": "Staurastrum",               "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Algues vertes" },
+  { "name": "pediastrum",              "label": "Pediastrum",                "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Algues vertes" },
+  { "name": "zooplankton",             "label": "Zooplancton",               "unit": "%", "min_value": 0, "max_value": 100, "max_step": null, "medium": "sample", "group": "Plancton", "taxon_group": "Zooplancton" }
 ]

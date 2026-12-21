@@ -1,0 +1,1240 @@
+{
+  "id": "2025-02-10-alpine-lake-2025-plancton",
+  "name": "Alpine Lake 2025 – plancton du Haut-Lac au PlanktoScope",
+  "organization": "Sailowtech",
+  "kind": "sample",
+  "method": "imaging",
+  "instrument": "PlanktoScope (imagerie), tri des images sur EcoTaxa",
+  "serial_number": null,
+  "calibration_date": null,
+  "matrix": "plankton",
+  "analytes": [
+    "asterionella",
+    "fragilaria_crotonensis",
+    "diatoma",
+    "diatoma_tenuis",
+    "tabellaria",
+    "dinobryon",
+    "mallomonas",
+    "ceratium",
+    "staurastrum",
+    "zooplankton"
+  ],
+  "groups": {
+    "asterionella": "Diatomées",
+    "fragilaria_crotonensis": "Diatomées",
+    "diatoma": "Diatomées",
+    "diatoma_tenuis": "Diatomées",
+    "tabellaria": "Diatomées",
+    "dinobryon": "Chrysophycées",
+    "mallomonas": "Chrysophycées",
+    "ceratium": "Dinoflagellés",
+    "staurastrum": "Algues vertes",
+    "zooplankton": "Zooplancton"
+  },
+  "samples": [
+    {
+      "id": "A.1.1",
+      "ecotaxa_sample": "AL2_2025_A.1.1",
+      "time_utc": "2025-02-10T10:10:00Z",
+      "lat": 46.5102,
+      "lon": 6.5974,
+      "images_total": 5456,
+      "images_validated": 2705,
+      "organisms_validated": 2699,
+      "volume_filtered_l": 28531.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 1.15,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000035984,
+            "file": "95911/6568.jpg"
+          },
+          {
+            "object": 1612000035991,
+            "file": "95911/6575.jpg"
+          },
+          {
+            "object": 1612000035994,
+            "file": "95911/6578.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000035989,
+            "file": "95911/6573.jpg"
+          },
+          {
+            "object": 1612000035993,
+            "file": "95911/6577.jpg"
+          },
+          {
+            "object": 1612000035998,
+            "file": "95911/6582.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000036011,
+            "file": "95911/6595.jpg"
+          },
+          {
+            "object": 1612000036015,
+            "file": "95911/6599.jpg"
+          },
+          {
+            "object": 1612000036092,
+            "file": "95911/7676.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000036047,
+            "file": "95911/6631.jpg"
+          },
+          {
+            "object": 1612000036154,
+            "file": "95911/7738.jpg"
+          },
+          {
+            "object": 1612000036701,
+            "file": "95911/7285.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000036065,
+            "file": "95911/6649.jpg"
+          },
+          {
+            "object": 1612000036189,
+            "file": "95911/7873.jpg"
+          },
+          {
+            "object": 1612000036197,
+            "file": "95911/7881.jpg"
+          }
+        ],
+        "mallomonas": [
+          {
+            "object": 1612000037194,
+            "file": "95911/8178.jpg"
+          },
+          {
+            "object": 1612000038694,
+            "file": "95911/9878.jpg"
+          },
+          {
+            "object": 1612000040349,
+            "file": "95912/1533.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "E2",
+      "ecotaxa_sample": "Leman feb_E2",
+      "time_utc": "2025-02-11T13:13:00Z",
+      "lat": 46.4119,
+      "lon": 6.7234,
+      "images_total": 1347,
+      "images_validated": 800,
+      "organisms_validated": 798,
+      "volume_filtered_l": 28501.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 3.0,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000008338,
+            "file": "93780/4169.jpg"
+          },
+          {
+            "object": 1612000008339,
+            "file": "93780/4170.jpg"
+          },
+          {
+            "object": 1612000008340,
+            "file": "93780/4171.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000008367,
+            "file": "93780/4198.jpg"
+          },
+          {
+            "object": 1612000008421,
+            "file": "93780/4252.jpg"
+          },
+          {
+            "object": 1612000008422,
+            "file": "93780/4253.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000008417,
+            "file": "93780/4248.jpg"
+          },
+          {
+            "object": 1612000008500,
+            "file": "93780/4331.jpg"
+          },
+          {
+            "object": 1612000008558,
+            "file": "93780/4389.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000008506,
+            "file": "93780/4337.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000008879,
+            "file": "93780/4710.jpg"
+          },
+          {
+            "object": 1612000008958,
+            "file": "93780/4789.jpg"
+          },
+          {
+            "object": 1612000009366,
+            "file": "93780/5197.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000008966,
+            "file": "93780/4797.jpg"
+          },
+          {
+            "object": 1612000009557,
+            "file": "93780/5388.jpg"
+          },
+          {
+            "object": 1612000009604,
+            "file": "93780/5435.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "E1",
+      "ecotaxa_sample": "Leman feb_E1",
+      "time_utc": "2025-02-11T14:13:00Z",
+      "lat": 46.3977,
+      "lon": 6.7968,
+      "images_total": 1232,
+      "images_validated": 724,
+      "organisms_validated": 719,
+      "volume_filtered_l": 15489.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 1.3,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000007108,
+            "file": "93779/9671.jpg"
+          },
+          {
+            "object": 1612000007109,
+            "file": "93779/9672.jpg"
+          },
+          {
+            "object": 1612000007111,
+            "file": "93779/9674.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000007123,
+            "file": "93779/9686.jpg"
+          },
+          {
+            "object": 1612000007506,
+            "file": "93780/0069.jpg"
+          },
+          {
+            "object": 1612000007727,
+            "file": "93780/0290.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000007143,
+            "file": "93779/9706.jpg"
+          },
+          {
+            "object": 1612000007146,
+            "file": "93779/9709.jpg"
+          },
+          {
+            "object": 1612000007154,
+            "file": "93779/9717.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000007150,
+            "file": "93779/9713.jpg"
+          },
+          {
+            "object": 1612000007206,
+            "file": "93779/9769.jpg"
+          },
+          {
+            "object": 1612000007380,
+            "file": "93779/9943.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000007177,
+            "file": "93779/9740.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000007195,
+            "file": "93779/9758.jpg"
+          },
+          {
+            "object": 1612000008202,
+            "file": "93780/0765.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000008325,
+            "file": "93780/0888.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "D.3.1",
+      "ecotaxa_sample": "AL2_2025_D.3.1",
+      "time_utc": "2025-02-12T10:05:00Z",
+      "lat": 46.4116,
+      "lon": 6.8291,
+      "images_total": 2545,
+      "images_validated": 2372,
+      "organisms_validated": 2369,
+      "volume_filtered_l": 15573.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 0.6,
+      "images": {
+        "diatoma_tenuis": [
+          {
+            "object": 1612000001436,
+            "file": "93393/6868.jpg"
+          },
+          {
+            "object": 1612000001761,
+            "file": "93393/7193.jpg"
+          },
+          {
+            "object": 1612000001826,
+            "file": "93393/7258.jpg"
+          }
+        ],
+        "asterionella": [
+          {
+            "object": 1612000001437,
+            "file": "93393/6869.jpg"
+          },
+          {
+            "object": 1612000001438,
+            "file": "93393/6870.jpg"
+          },
+          {
+            "object": 1612000001439,
+            "file": "93393/6871.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000001467,
+            "file": "93393/6899.jpg"
+          },
+          {
+            "object": 1612000001489,
+            "file": "93393/6921.jpg"
+          },
+          {
+            "object": 1612000001490,
+            "file": "93393/6922.jpg"
+          }
+        ],
+        "mallomonas": [
+          {
+            "object": 1612000001544,
+            "file": "93393/6976.jpg"
+          },
+          {
+            "object": 1612000001549,
+            "file": "93393/6981.jpg"
+          },
+          {
+            "object": 1612000001801,
+            "file": "93393/7233.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000001835,
+            "file": "93393/7267.jpg"
+          },
+          {
+            "object": 1612000002862,
+            "file": "93393/8294.jpg"
+          },
+          {
+            "object": 1612000002924,
+            "file": "93393/8356.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000003411,
+            "file": "93393/8843.jpg"
+          }
+        ],
+        "dinobryon": [
+          {
+            "object": 1612000003898,
+            "file": "93393/9330.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "D3",
+      "ecotaxa_sample": "Leman feb_D3",
+      "time_utc": "2025-02-12T10:56:00Z",
+      "lat": 46.4096,
+      "lon": 6.8098,
+      "images_total": 3925,
+      "images_validated": 1319,
+      "organisms_validated": 1314,
+      "volume_filtered_l": 36367.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 0.3,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000020795,
+            "file": "95446/8868.jpg"
+          },
+          {
+            "object": 1612000020796,
+            "file": "95446/8869.jpg"
+          },
+          {
+            "object": 1612000020801,
+            "file": "95446/8874.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000020832,
+            "file": "95446/8905.jpg"
+          },
+          {
+            "object": 1612000021155,
+            "file": "95446/9228.jpg"
+          },
+          {
+            "object": 1612000021278,
+            "file": "95446/9351.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000020836,
+            "file": "95446/8909.jpg"
+          },
+          {
+            "object": 1612000021116,
+            "file": "95446/9189.jpg"
+          },
+          {
+            "object": 1612000021166,
+            "file": "95446/9239.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000020965,
+            "file": "95446/9038.jpg"
+          },
+          {
+            "object": 1612000020991,
+            "file": "95446/9064.jpg"
+          },
+          {
+            "object": 1612000021003,
+            "file": "95446/9076.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000021227,
+            "file": "95446/9300.jpg"
+          },
+          {
+            "object": 1612000024716,
+            "file": "95447/2789.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000021479,
+            "file": "95446/9552.jpg"
+          },
+          {
+            "object": 1612000021565,
+            "file": "95446/9638.jpg"
+          },
+          {
+            "object": 1612000021804,
+            "file": "95446/9877.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000022994,
+            "file": "95447/1067.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "D2.2",
+      "ecotaxa_sample": "Leman feb_D2.2",
+      "time_utc": "2025-02-12T14:33:00Z",
+      "lat": 46.4007,
+      "lon": 6.8809,
+      "images_total": 763,
+      "images_validated": 510,
+      "organisms_validated": 510,
+      "volume_filtered_l": 28344.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 1.0,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000020035,
+            "file": "95446/8071.jpg"
+          },
+          {
+            "object": 1612000020036,
+            "file": "95446/8072.jpg"
+          },
+          {
+            "object": 1612000020037,
+            "file": "95446/8073.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000020052,
+            "file": "95446/8088.jpg"
+          },
+          {
+            "object": 1612000020119,
+            "file": "95446/8155.jpg"
+          },
+          {
+            "object": 1612000020207,
+            "file": "95446/8243.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000020125,
+            "file": "95446/8161.jpg"
+          },
+          {
+            "object": 1612000020733,
+            "file": "95446/8769.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000020280,
+            "file": "95446/8316.jpg"
+          },
+          {
+            "object": 1612000020554,
+            "file": "95446/8590.jpg"
+          },
+          {
+            "object": 1612000020786,
+            "file": "95446/8822.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "D1",
+      "ecotaxa_sample": "Leman feb_D1",
+      "time_utc": "2025-02-12T15:19:00Z",
+      "lat": 46.4003,
+      "lon": 6.8696,
+      "images_total": 846,
+      "images_validated": 425,
+      "organisms_validated": 423,
+      "volume_filtered_l": 74142.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 1.13,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000003987,
+            "file": "93408/2474.jpg"
+          },
+          {
+            "object": 1612000003988,
+            "file": "93408/2475.jpg"
+          },
+          {
+            "object": 1612000003989,
+            "file": "93408/2476.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000004004,
+            "file": "93408/2491.jpg"
+          },
+          {
+            "object": 1612000004022,
+            "file": "93408/2509.jpg"
+          },
+          {
+            "object": 1612000004196,
+            "file": "93408/2683.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000004107,
+            "file": "93408/2594.jpg"
+          },
+          {
+            "object": 1612000004227,
+            "file": "93408/2714.jpg"
+          },
+          {
+            "object": 1612000004256,
+            "file": "93408/2743.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000004506,
+            "file": "93408/2993.jpg"
+          },
+          {
+            "object": 1612000004609,
+            "file": "93408/3096.jpg"
+          },
+          {
+            "object": 1612000004626,
+            "file": "93408/3113.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "D4",
+      "ecotaxa_sample": "Leman feb_D4",
+      "time_utc": "2025-02-12T16:12:00Z",
+      "lat": 46.3899,
+      "lon": 6.8503,
+      "images_total": 565,
+      "images_validated": 321,
+      "organisms_validated": 320,
+      "volume_filtered_l": 6863.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 1.13,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000004830,
+            "file": "93410/3871.jpg"
+          },
+          {
+            "object": 1612000004831,
+            "file": "93410/3872.jpg"
+          },
+          {
+            "object": 1612000004832,
+            "file": "93410/3873.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000004851,
+            "file": "93410/3892.jpg"
+          },
+          {
+            "object": 1612000004860,
+            "file": "93410/3901.jpg"
+          },
+          {
+            "object": 1612000004873,
+            "file": "93410/3914.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000004871,
+            "file": "93410/3912.jpg"
+          },
+          {
+            "object": 1612000004959,
+            "file": "93410/4000.jpg"
+          },
+          {
+            "object": 1612000004973,
+            "file": "93410/4014.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "D5.1",
+      "ecotaxa_sample": "Leman feb_D5.1",
+      "time_utc": "2025-02-13T09:38:00Z",
+      "lat": 46.4034,
+      "lon": 6.8496,
+      "images_total": 1490,
+      "images_validated": 225,
+      "organisms_validated": 223,
+      "volume_filtered_l": 8257.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 0.3,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000024720,
+            "file": "95447/4468.jpg"
+          },
+          {
+            "object": 1612000024730,
+            "file": "95447/4478.jpg"
+          },
+          {
+            "object": 1612000024740,
+            "file": "95447/4488.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000024814,
+            "file": "95447/4562.jpg"
+          },
+          {
+            "object": 1612000024859,
+            "file": "95447/4607.jpg"
+          },
+          {
+            "object": 1612000024864,
+            "file": "95447/4612.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000024892,
+            "file": "95447/4640.jpg"
+          },
+          {
+            "object": 1612000024996,
+            "file": "95447/4744.jpg"
+          },
+          {
+            "object": 1612000025585,
+            "file": "95447/5333.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000024942,
+            "file": "95447/4690.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000025042,
+            "file": "95447/4790.jpg"
+          },
+          {
+            "object": 1612000025372,
+            "file": "95447/5120.jpg"
+          },
+          {
+            "object": 1612000026101,
+            "file": "95447/5849.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "F4.2",
+      "ecotaxa_sample": "Leman feb_F4.2",
+      "time_utc": "2025-02-13T11:03:00Z",
+      "lat": 46.4242,
+      "lon": 6.8776,
+      "images_total": 9774,
+      "images_validated": 974,
+      "organisms_validated": 973,
+      "volume_filtered_l": 34646.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 0.5,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000026219,
+            "file": "95448/0577.jpg"
+          },
+          {
+            "object": 1612000026230,
+            "file": "95448/0588.jpg"
+          },
+          {
+            "object": 1612000026233,
+            "file": "95448/0591.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000026253,
+            "file": "95448/0611.jpg"
+          },
+          {
+            "object": 1612000026257,
+            "file": "95448/0615.jpg"
+          },
+          {
+            "object": 1612000026299,
+            "file": "95448/0657.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000026632,
+            "file": "95448/2390.jpg"
+          },
+          {
+            "object": 1612000027068,
+            "file": "95448/3026.jpg"
+          },
+          {
+            "object": 1612000027073,
+            "file": "95448/3031.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000027930,
+            "file": "95448/3188.jpg"
+          },
+          {
+            "object": 1612000028552,
+            "file": "95448/3810.jpg"
+          },
+          {
+            "object": 1612000028576,
+            "file": "95448/3834.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000028748,
+            "file": "95448/4006.jpg"
+          },
+          {
+            "object": 1612000030148,
+            "file": "95448/5406.jpg"
+          },
+          {
+            "object": 1612000030539,
+            "file": "95448/5797.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000030518,
+            "file": "95448/5776.jpg"
+          },
+          {
+            "object": 1612000031818,
+            "file": "95448/7076.jpg"
+          },
+          {
+            "object": 1612000033890,
+            "file": "95448/9148.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000031117,
+            "file": "95448/6375.jpg"
+          },
+          {
+            "object": 1612000032517,
+            "file": "95448/7775.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "C3",
+      "ecotaxa_sample": "Leman feb_C3",
+      "time_utc": "2025-02-14T11:02:00Z",
+      "lat": 46.4381,
+      "lon": 6.8966,
+      "images_total": 4652,
+      "images_validated": 2463,
+      "organisms_validated": 2455,
+      "volume_filtered_l": 78514.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 2.4,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000015380,
+            "file": "93781/2868.jpg"
+          },
+          {
+            "object": 1612000015383,
+            "file": "93781/2871.jpg"
+          },
+          {
+            "object": 1612000015384,
+            "file": "93781/2872.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000015395,
+            "file": "93781/2883.jpg"
+          },
+          {
+            "object": 1612000015419,
+            "file": "93781/2907.jpg"
+          },
+          {
+            "object": 1612000015423,
+            "file": "93781/2911.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000015436,
+            "file": "93781/2924.jpg"
+          },
+          {
+            "object": 1612000015466,
+            "file": "93781/2954.jpg"
+          },
+          {
+            "object": 1612000015503,
+            "file": "93781/2991.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000015815,
+            "file": "93781/3303.jpg"
+          },
+          {
+            "object": 1612000017953,
+            "file": "93781/5441.jpg"
+          },
+          {
+            "object": 1612000018068,
+            "file": "93781/5556.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000015951,
+            "file": "93781/3439.jpg"
+          },
+          {
+            "object": 1612000016113,
+            "file": "93781/3601.jpg"
+          },
+          {
+            "object": 1612000016144,
+            "file": "93781/3632.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000016553,
+            "file": "93781/4041.jpg"
+          },
+          {
+            "object": 1612000017374,
+            "file": "93781/4862.jpg"
+          },
+          {
+            "object": 1612000017645,
+            "file": "93781/5133.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000016854,
+            "file": "93781/4342.jpg"
+          },
+          {
+            "object": 1612000018102,
+            "file": "93781/5590.jpg"
+          },
+          {
+            "object": 1612000019013,
+            "file": "93781/6501.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000017646,
+            "file": "93781/5134.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "C1",
+      "ecotaxa_sample": "Leman feb_C1",
+      "time_utc": "2025-02-14T13:34:00Z",
+      "lat": 46.4588,
+      "lon": 6.8329,
+      "images_total": 5696,
+      "images_validated": 3013,
+      "organisms_validated": 2997,
+      "volume_filtered_l": 113342.0,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": null,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000009694,
+            "file": "93780/5578.jpg"
+          },
+          {
+            "object": 1612000009696,
+            "file": "93780/5580.jpg"
+          },
+          {
+            "object": 1612000009705,
+            "file": "93780/5589.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000009701,
+            "file": "93780/5585.jpg"
+          },
+          {
+            "object": 1612000009714,
+            "file": "93780/5598.jpg"
+          },
+          {
+            "object": 1612000009725,
+            "file": "93780/5609.jpg"
+          }
+        ],
+        "diatoma": [
+          {
+            "object": 1612000009755,
+            "file": "93780/5639.jpg"
+          },
+          {
+            "object": 1612000009886,
+            "file": "93780/7470.jpg"
+          },
+          {
+            "object": 1612000009965,
+            "file": "93780/7549.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000009924,
+            "file": "93780/7508.jpg"
+          },
+          {
+            "object": 1612000010018,
+            "file": "93780/7802.jpg"
+          },
+          {
+            "object": 1612000010580,
+            "file": "93780/8564.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000009925,
+            "file": "93780/7509.jpg"
+          },
+          {
+            "object": 1612000010491,
+            "file": "93780/8475.jpg"
+          },
+          {
+            "object": 1612000011181,
+            "file": "93780/7065.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000009985,
+            "file": "93780/7769.jpg"
+          },
+          {
+            "object": 1612000010601,
+            "file": "93780/8685.jpg"
+          },
+          {
+            "object": 1612000010713,
+            "file": "93780/8897.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000011947,
+            "file": "93780/9031.jpg"
+          },
+          {
+            "object": 1612000012009,
+            "file": "93780/9293.jpg"
+          },
+          {
+            "object": 1612000013747,
+            "file": "93781/1131.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "G2",
+      "ecotaxa_sample": "Leman feb_G2",
+      "time_utc": "2025-02-15T14:31:00Z",
+      "lat": 46.4586162,
+      "lon": 6.6465089,
+      "images_total": 1713,
+      "images_validated": 1225,
+      "organisms_validated": 1218,
+      "volume_filtered_l": null,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 0.5,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000005392,
+            "file": "93410/7468.jpg"
+          },
+          {
+            "object": 1612000005394,
+            "file": "93410/7470.jpg"
+          },
+          {
+            "object": 1612000005396,
+            "file": "93410/7472.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000005455,
+            "file": "93410/7531.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000005533,
+            "file": "93410/7609.jpg"
+          },
+          {
+            "object": 1612000005552,
+            "file": "93410/7628.jpg"
+          },
+          {
+            "object": 1612000005755,
+            "file": "93410/7831.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000005738,
+            "file": "93410/7814.jpg"
+          },
+          {
+            "object": 1612000005805,
+            "file": "93410/7881.jpg"
+          },
+          {
+            "object": 1612000005806,
+            "file": "93410/7882.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000005875,
+            "file": "93410/7951.jpg"
+          },
+          {
+            "object": 1612000006698,
+            "file": "93410/8774.jpg"
+          },
+          {
+            "object": 1612000006730,
+            "file": "93410/8806.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000006233,
+            "file": "93410/8309.jpg"
+          }
+        ]
+      },
+      "note": "Position de fin du trait : celle du début (46.27013, 6.43683 dans la fiche de terrain, 46.2701, 6.4268 sur EcoTaxa) tombe à terre, sous Thonon, faute de frappe probable. Volume filtré non donné : celui d'EcoTaxa (2 165 m³) vient de cette position fausse."
+    }
+  ],
+  "ecotaxa": {
+    "project": 16120,
+    "url": "https://ecotaxa.obs-vlfr.fr/prj/16120",
+    "vault": "https://ecotaxa.obs-vlfr.fr/vault/"
+  },
+  "license": "CC BY 4.0",
+  "description": "Plancton récolté au filet pendant l'Alpine Lake 2025 (2025-02-10 au 2025-02-15), dans le Haut-Lac, puis photographié au PlanktoScope : 13 échantillons. Les images ont été triées sur EcoTaxa (projet Sailowtech_Lake, n° 16120).\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.\n\nFilet de 32 cm de diamètre, maille 20 µm (récolte jusqu'à 200 µm).",
+  "submitted_by": null,
+  "submitted_at": "2026-12-21T11:32:57Z",
+  "issue": null,
+  "raw_file": null,
+  "original_name": null,
+  "checks": []
+}
