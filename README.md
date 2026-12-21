@@ -36,7 +36,7 @@ time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
 
 Quality flag: **1** good, **3** doubtful, **4** bad.
 
-The quantity labels in `variables.json` are in French; the site shows their English names
+The quantity labels in `variables.json` are in French, the site shows their English names
 (`js/i18n.js` in the site repository).
 
 ## Using the data
