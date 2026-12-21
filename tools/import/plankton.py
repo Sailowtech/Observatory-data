@@ -201,13 +201,9 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['catalogue']:
         print(json.dumps(catalogue(), ensure_ascii=False, indent=2))
     else:
+        # par défaut, campaigns/ du dépôt (le script est dans tools/import/)
         here = os.path.dirname(os.path.abspath(__file__))
-        if '--out' in sys.argv:
-            out = sys.argv[sys.argv.index('--out') + 1]
-        elif os.path.isdir(os.path.join(here, 'campaigns')):           # copie de travail : campaigns/ à côté
-            out = os.path.join(here, 'campaigns')
-        else:                                                           # dans le dépôt : tools/import/ -> campaigns/
-            out = os.path.join(here, '..', '..', 'campaigns')
+        out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(here, '..', '..', 'campaigns')
         if not os.path.isdir(out):
             sys.exit(f'Dossier de sortie introuvable : {out}')
         all_samples = api(f'samples/search?project_ids={PROJECT}&id_pattern=')
