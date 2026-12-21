@@ -151,7 +151,9 @@ GitHub's own mechanisms, set up once (see [Setup](#setup-once-by-an-administrato
    `verify.mjs` contained in the pull request), and a second validator could approve it. With it, an
    administrator must approve. The data folders have no owner: validators handle them alone.
    CODEOWNERS only names people, teams or e-mails, not roles: that is why the team exists.
-5. **The contribution bot** (`contribution.yml`). Its token (`GITHUB_TOKEN`) is created for each run
+5. **The bots** (`contribution.yml`, and `plankton.yml` for the daily plankton import, which only
+   rewrites the plankton campaigns and opens a pull request the same way).
+   **Contribution bot.** Its token (`GITHUB_TOKEN`) is created for each run
    and expires with it, is valid for this repository only, and cannot edit workflows. The bot only
    adds `campaigns/<id>/` on its own branch and opens a pull request; it reports the `verification`
    status itself, because a pull request opened with `GITHUB_TOKEN` does not trigger `verify.yml`.
@@ -232,7 +234,14 @@ python tools/import/plankton.py                 # rewrites campaigns/<id>/ for e
 python tools/import/plankton.py --out /tmp/pk   # writes elsewhere, to compare first
 ```
 
-Rerun it when more images have been checked on EcoTaxa, then open a pull request with the result.
+This runs **every day** on its own: `.github/workflows/plankton.yml` (4:00 UTC, or *Actions* >
+*Import plancton* > *Run workflow*) reruns the script and, if more images have been checked on
+EcoTaxa, opens or updates the pull request `import/plancton`, with a summary and the result of
+`tools/verify.mjs`. A validator reviews and merges it, as for any contribution: nothing is published
+without that. When nothing changed, it does nothing (the script keeps `submitted_at`, so the files
+only change when the data do). The run fails, and GitHub e-mails whoever last edited the workflow,
+if EcoTaxa uses a class unknown to `TAXA`; the summary lists the EcoTaxa samples that belong to no
+campaign yet.
 New plankton outings are added to the `CAMPAIGNS` list at the top of the script.
 
 ## Locally

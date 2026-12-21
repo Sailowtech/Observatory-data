@@ -182,6 +182,13 @@ def campaign(spec, all_samples, out_dir):
     }
     d = os.path.join(out_dir, spec['id'])
     os.makedirs(d, exist_ok=True)
+    # date de première publication : gardée d'une exécution à l'autre, pour que le
+    # fichier ne change que si les données d'EcoTaxa ont changé (import quotidien)
+    try:
+        with open(os.path.join(d, 'campaign.json'), encoding='utf-8') as f:
+            camp['submitted_at'] = json.load(f).get('submitted_at') or camp['submitted_at']
+    except (OSError, ValueError):
+        pass
     with open(os.path.join(d, 'campaign.json'), 'w', encoding='utf-8') as f:
         f.write(json.dumps(camp, ensure_ascii=False, indent=2) + '\n')
     with open(os.path.join(d, 'data.csv'), 'w', encoding='utf-8', newline='') as f:
@@ -209,3 +216,6 @@ if __name__ == '__main__':
         all_samples = api(f'samples/search?project_ids={PROJECT}&id_pattern=')
         for spec in CAMPAIGNS:
             campaign(spec, all_samples, out)
+        orphans = [s['orig_id'] for s in all_samples if not any(c['keep'](s['orig_id']) for c in CAMPAIGNS)]
+        if orphans:
+            print('Échantillons EcoTaxa rattachés à aucune campagne (à ajouter dans CAMPAIGNS) :', ', '.join(sorted(orphans)))

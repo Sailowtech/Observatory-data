@@ -1,0 +1,82 @@
+# Import quotidien du plancton : relance tools/import/plankton.py, qui relit sur EcoTaxa
+# les images validées par une personne. Si les campagnes de plancton ont changé, ouvre
+# (ou met à jour) une pull request « import/plancton » qu'un validateur relit et fusionne.
+# Rien n'est publié sans cette validation.
+name: Import plancton
+on:
+  schedule:
+    - cron: '0 4 * * *'      # chaque jour à 4 h UTC
+  workflow_dispatch:          # ou à la main : onglet Actions > Import plancton > Run workflow
+permissions:
+  contents: write
+  pull-requests: write
+  statuses: write
+concurrency:
+  group: import-plancton
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: import/plancton
+      SITE_DIR: site
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.SITE_REPO || 'Sailowtech/Observatory' }}
+          path: site
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+
+      - name: Relire EcoTaxa
+        run: python3 -X utf8 -I tools/import/plankton.py | tee import.txt
+
+      - name: Comparer
+        id: diff
+        run: |
+          if [ -z "$(git status --porcelain -- campaigns)" ]; then
+            echo "Aucun changement sur EcoTaxa depuis la dernière publication."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # une demande déjà ouverte avec exactement ce contenu : ne rien refaire
+          git add -A campaigns
+          if git fetch -q origin "$BRANCH" 2>/dev/null && git diff --cached --quiet FETCH_HEAD -- campaigns; then
+            echo "La demande ouverte contient déjà ces données."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Ouvrir ou mettre à jour la demande
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add campaigns
+          git commit -q -m "Plancton : nouvelles images validées sur EcoTaxa ($(date -u +%Y-%m-%d))"
+          git push -f origin "$BRANCH"
+          # une pull request ouverte avec GITHUB_TOKEN ne lance pas verify.yml : on vérifie ici
+          if node tools/verify.mjs origin/main > verify.txt 2>&1; then STATE=success; else STATE=failure; fi
+          cat verify.txt
+          {
+            echo "Import automatique depuis le [projet EcoTaxa Sailowtech_Lake](https://ecotaxa.obs-vlfr.fr/prj/16120) : seules les images **validées par une personne** sont comptées."
+            echo
+            echo '```'; cat import.txt; echo '```'
+            echo
+            echo "Fichiers modifiés :"; echo; echo '```'; git diff --stat origin/main -- campaigns; echo '```'
+            echo
+            echo "Vérification : $([ "$STATE" = success ] && echo 'tout est lisible ✅' || echo 'en échec ❌, voir le journal de l’Action')."
+            echo
+            echo "---"
+            echo "Pour valider : regardez les changements (onglet *Files changed*), puis **Merge**. Si une nouvelle sortie apparaît dans « rattachés à aucune campagne », ajoutez-la à CAMPAIGNS dans tools/import/plankton.py."
+          } > pr_body.md
+          URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
+          if [ -z "$URL" ]; then
+            gh pr create --base main --head "$BRANCH" --title "Plancton : nouvelles images validées sur EcoTaxa" --body-file pr_body.md
+          else
+            gh pr edit "$URL" --body-file pr_body.md
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" -f state=$STATE -f context=verification \
+            -f description="Import plancton vérifié par tools/verify.mjs" > /dev/null
+          [ "$STATE" = success ]
