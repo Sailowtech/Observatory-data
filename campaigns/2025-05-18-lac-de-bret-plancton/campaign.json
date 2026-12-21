@@ -31,6 +31,7 @@
     {
       "id": "Bret 1",
       "ecotaxa_sample": "Lake_Bret_1",
+      "ecotaxa_sample_id": 16120000016,
       "time_utc": "2025-05-18T10:20:00Z",
       "lat": 46.5168,
       "lon": 6.7743,
@@ -145,6 +146,7 @@
     {
       "id": "Bret 3",
       "ecotaxa_sample": "Lake_Bret_3",
+      "ecotaxa_sample_id": 16120000018,
       "time_utc": "2025-05-18T13:00:00Z",
       "lat": 46.509,
       "lon": 6.7701,
@@ -187,6 +189,7 @@
     {
       "id": "Bret 2",
       "ecotaxa_sample": "Lake_Bret_2",
+      "ecotaxa_sample_id": 16120000017,
       "time_utc": "2025-05-18T14:00:00Z",
       "lat": 46.5123,
       "lon": 6.7731,
@@ -258,7 +261,17 @@
   "ecotaxa": {
     "project": 16120,
     "url": "https://ecotaxa.obs-vlfr.fr/prj/16120",
-    "vault": "https://ecotaxa.obs-vlfr.fr/vault/"
+    "vault": "https://ecotaxa.obs-vlfr.fr/vault/",
+    "samples": [
+      "Lake_Bret_*"
+    ],
+    "label": "Bret",
+    "fixes": {},
+    "no_volume": [
+      "Bret 1",
+      "Bret 2",
+      "Bret 3"
+    ]
   },
   "license": "CC BY 4.0",
   "description": "Plancton récolté au filet le 18 mai 2025 au lac de Bret (Puidoux), depuis un paddle, puis photographié au PlanktoScope : 3 échantillons. Les images ont été triées sur EcoTaxa (projet Sailowtech_Lake, n° 16120).\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.\n\nTrès peu d'images de ces échantillons ont été vérifiées pour l'instant (environ 1 %) : les parts reposent sur peu d'organismes, à lire avec prudence. Elles seront complétées quand le tri avancera sur EcoTaxa.\n\nFilet de 32 cm de diamètre, maille 20 µm (récolte jusqu'à 200 µm), traits d'environ 3 minutes. Secchi : 1,5 m.",

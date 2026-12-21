@@ -1,0 +1,88 @@
+# Campagne de plancton proposée par le formulaire : lecture d'EcoTaxa, puis pull request
+# qu'un validateur relit (la sortie a-t-elle eu lieu ? les échantillons sont-ils les siens ?).
+# Sécurité : le contenu de l'issue n'est jamais inséré dans les commandes ; il est lu par
+# tools/import/plankton.py depuis le fichier de l'événement.
+name: Proposition plancton
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  statuses: write
+concurrency:
+  group: plancton-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  proposition:
+    if: github.event.issue.state == 'open' && (contains(github.event.issue.labels.*.name, 'plancton') || startsWith(github.event.issue.title, '[Plancton]'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.issue.number }}
+      SITE_DIR: site
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.SITE_REPO || 'Sailowtech/Observatory' }}
+          path: site
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - id: check
+        run: python3 -X utf8 -I tools/import/plankton.py --issue "$GITHUB_EVENT_PATH"
+
+      - name: Ouvrir ou mettre à jour la demande d'ajout
+        id: pr
+        if: steps.check.outputs.ok == 'true'
+        env:
+          ID: ${{ steps.check.outputs.id }}
+          BRANCH: ${{ steps.check.outputs.branch }}
+          AUTHOR: ${{ steps.check.outputs.author }}
+          AUTHOR_ID: ${{ steps.check.outputs.author_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add "campaigns/$ID"
+          git commit -q -F - <<MSG
+          $(cat pr_title.txt)
+
+          Proposée dans l'issue #$N.
+
+          Co-authored-by: $AUTHOR <$AUTHOR_ID+$AUTHOR@users.noreply.github.com>
+          MSG
+          # une pull request ouverte avec GITHUB_TOKEN ne lance pas verify.yml : on vérifie ici
+          if node tools/verify.mjs origin/main > verify.md 2>&1; then STATE=success; else STATE=failure; fi
+          cat verify.md
+          git push -f origin "$BRANCH"
+          { echo "Proposée par @$AUTHOR dans #$N."; echo; echo "Closes #$N"; echo; cat report.md; echo; cat verify.md; echo; echo "---"; echo "Pour valider : vérifiez que la sortie a bien eu lieu et que les échantillons sont les siens sur EcoTaxa (tableau ci-dessus), regardez les fichiers (onglet *Files changed*), puis **Merge**. La campagne apparaît sur le site environ une minute après."; } > pr_body.md
+          URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
+          if [ -z "$URL" ]; then
+            URL=$(gh pr create --base main --head "$BRANCH" --title "$(cat pr_title.txt)" --body-file pr_body.md)
+          else
+            gh pr edit "$URL" --title "$(cat pr_title.txt)" --body-file pr_body.md
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" -f state=$STATE -f context=verification \
+            -f description="Campagne de plancton vérifiée par tools/verify.mjs" > /dev/null
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "state=$STATE" >> "$GITHUB_OUTPUT"
+
+      - name: Bloquer une demande déjà ouverte si la proposition ne passe plus
+        if: steps.check.outputs.ok != 'true'
+        run: |
+          SHA=$(git ls-remote origin "refs/heads/plancton/issue-$N" | cut -f1)
+          if [ -n "$SHA" ]; then gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=failure -f context=verification -f description="La proposition ne passe plus la vérification" > /dev/null; fi
+
+      - name: Répondre dans l'issue
+        if: always() && steps.check.outcome == 'success'
+        env:
+          URL: ${{ steps.pr.outputs.url }}
+          STATE: ${{ steps.pr.outputs.state }}
+        run: |
+          cp report.md comment.md
+          if [ "$STATE" = failure ]; then printf '\n\n%s\n' "⚠️ La vérification des fichiers a trouvé un problème (voir la demande d’ajout) : un validateur va regarder." >> comment.md; fi
+          if [ -n "$URL" ]; then printf '\n\nDemande d’ajout : %s. Un validateur va la relire ; vous serez prévenu ici.\n' "$URL" >> comment.md; fi
+          gh issue comment "$N" --body-file comment.md

@@ -18,7 +18,8 @@ campaigns/<id>/campaign.json         information: instrument, calibration, licen
                                      (kind sample: samples analysed in a laboratory, with analytes = compounds looked for,
                                       samples = sheet of each sample; instrument_id = the sample's identifier;
                                       kind plankton: the same, for plankton imaged with the PlanktoScope and sorted on EcoTaxa,
-                                      values = % of each taxon among the organisms checked by a person, ecotaxa = project link)
+                                      values = % of each taxon among the organisms checked by a person;
+                                      ecotaxa = project, samples it takes, position fixes: see "Plankton from EcoTaxa")
 campaigns/<id>/data.csv              measurements in the standard format
 campaigns/<id>/original.csv          the file as it was submitted
 campaigns/<id>/route.csv             optional: the boat's route (leg,time_utc,lat,lon,source = gps or reconstruit)
@@ -63,6 +64,12 @@ The *Proposer des mesures* form can also be opened directly from the Issues tab.
    site about a minute later.
 
 If there is an error, the contributor edits their issue: the check runs again.
+
+**Plankton** sorted on EcoTaxa goes through its own form, *Proposer une campagne de plancton*
+(Issues tab > *New issue*): the outing's name, the EcoTaxa project and sample names, a description.
+The bot (`proposition-plancton.yml`) reads the samples on EcoTaxa and replies with a table (date,
+position on a map, images, share checked), then opens a pull request in the same way. See
+[Plankton from EcoTaxa](#plankton-from-ecotaxa).
 
 The GitHub forms and the bot's messages are in French, the association's working language.
 
@@ -151,8 +158,9 @@ GitHub's own mechanisms, set up once (see [Setup](#setup-once-by-an-administrato
    `verify.mjs` contained in the pull request), and a second validator could approve it. With it, an
    administrator must approve. The data folders have no owner: validators handle them alone.
    CODEOWNERS only names people, teams or e-mails, not roles: that is why the team exists.
-5. **The bots** (`contribution.yml`, and `plankton.yml` for the daily plankton import, which only
-   rewrites the plankton campaigns and opens a pull request the same way).
+5. **The bots** (`contribution.yml`; `proposition-plancton.yml` for plankton proposals and
+   `plankton.yml` for the daily plankton import, which only write plankton campaigns and open a pull
+   request the same way; the issue's content is read by `tools/import/plankton.py` from the event file).
    **Contribution bot.** Its token (`GITHUB_TOKEN`) is created for each run
    and expires with it, is valid for this repository only, and cannot edit workflows. The bot only
    adds `campaigns/<id>/` on its own branch and opens a pull request; it reports the `verification`
@@ -194,7 +202,7 @@ GitHub's own mechanisms, set up once (see [Setup](#setup-once-by-an-administrato
    - *Workflow permissions* = **Read and write permissions**, and tick **Allow GitHub Actions to
      create and approve pull requests**. The box stays greyed out in the repository until it is
      ticked for the organisation.
-4. **Labels**: create `contribution` and `signalement` (*Issues > Labels* tab).
+4. **Labels**: create `contribution`, `plancton` and `signalement` (*Issues > Labels* tab).
 5. **Teams** (*Organization > Teams > New team*, visibility *Visible*), then in this repository
    *Settings > Collaborators and teams*:
    - `validateurs`: **Write** role. Validators need no rights on the site repository.
@@ -226,28 +234,57 @@ If the site is somewhere other than `Sailowtech/Observatory`, set the repository
 ## Rebuilding a campaign from its source
 
 A campaign whose `campaign.json` has a `converter` field was built by that script, from a public source
-(its *Reproduce* tab on the site gives the link). The plankton campaigns come from the EcoTaxa project
-Sailowtech_Lake: only the images whose class was checked by a person are counted.
+(its *Reproduce* tab on the site gives the link).
 
 ```
-python tools/import/plankton.py                 # rewrites campaigns/<id>/ for each plankton campaign
+python tools/import/plankton.py                 # rewrites every plankton campaign from EcoTaxa
 python tools/import/plankton.py --out /tmp/pk   # writes elsewhere, to compare first
 ```
 
-This runs **every day** on its own: `.github/workflows/plankton.yml` (4:00 UTC, or *Actions* >
-*Import plancton* > *Run workflow*) reruns the script and, if more images have been checked on
-EcoTaxa, opens or updates the pull request `import/plancton`, with a summary and the result of
-`tools/verify.mjs`. A validator reviews and merges it, as for any contribution: nothing is published
-without that. When nothing changed, it does nothing (the script keeps `submitted_at`, so the files
-only change when the data do). The run fails, and GitHub e-mails whoever last edited the workflow,
-if EcoTaxa uses a class unknown to `TAXA`.
+### Plankton from EcoTaxa
 
-**A new outing** is never published on its own: its samples must first be added as a campaign in
-`CAMPAIGNS` (which samples belong to it, description, position fixes). Until then, the daily run
-opens an issue *Nouveaux échantillons EcoTaxa à rattacher* listing them, and mentions each sample
-only once (later ones are added as comments). Closing the issue without adding them, for test
-samples for instance, stops the reminders.
-New plankton outings are added to the `CAMPAIGNS` list at the top of the script.
+Only the images whose class was **checked by a person** on EcoTaxa are counted; the computer's
+predictions are not published. Each plankton campaign describes its own samples in the `ecotaxa`
+block of its `campaign.json`, written by people and editable by validators in a pull request:
+
+```json
+"ecotaxa": {
+  "project": 16120,
+  "samples": ["Lake_Bret_*"],
+  "label": "Bret",
+  "fixes": { "Bret 2": { "lat": 46.517, "lon": 6.774, "note": "position on EcoTaxa wrong, taken from the field sheet" } },
+  "no_volume": ["Bret 1"]
+}
+```
+
+- `samples`: names of the samples on EcoTaxa; `Name*` takes all those starting with `Name`.
+- `label`: shown before the short name (the sample name without that common start): `Bret 1`.
+- `fixes`: corrected positions, by short name; `no_volume`: filtered volumes from EcoTaxa set aside.
+
+The script only rewrites the samples, taxa and `data.csv`; the name, description, licence and this
+block stay as written.
+
+**A new outing**: anyone proposes it with the form *Proposer une campagne de plancton*. The EcoTaxa
+project must be visible to all visitors. The bot (`.github/workflows/proposition-plancton.yml`, in
+`tools/import/plankton.py --issue`) refuses a project it cannot read, names that match no sample,
+samples already published in another campaign, or samples with no checked organism yet; otherwise it
+writes `campaigns/<date>-<name>-plancton/` and opens a pull request. The **validator** checks that
+the outing took place (date, place, who was there), that these samples are its own on EcoTaxa, and
+that the positions are plausible (each one has a map link); fixes go in `ecotaxa.fixes`.
+
+**Every day** (`.github/workflows/plankton.yml`, 4:00 UTC, or *Actions* > *Import plancton* >
+*Run workflow*), the script reruns for all published plankton campaigns. If more images have been
+checked on EcoTaxa, it opens or updates the pull request `import/plancton`, with a summary and the
+result of `tools/verify.mjs`, which a validator merges. When nothing changed, it does nothing. Samples
+of the Sailowtech_Lake project that belong to no campaign are listed once each in an issue
+*Nouveaux échantillons EcoTaxa à rattacher*, pointing to the form; closing it without proposing them,
+for test samples for instance, stops the reminders.
+
+**What needs an administrator**: a class EcoTaxa uses that the Observatory does not know yet (the
+proposal and the daily run stop and say so). It is added to `TAXA`, `GROUP` and `LABEL` in the
+script, and to `variables.json` (`python tools/import/plankton.py catalogue` prints the lines). A
+new lake also needs its area in `zones.json`; until then, the check warns that the position is
+outside the known areas.
 
 ## Locally
 

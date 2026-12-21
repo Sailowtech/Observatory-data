@@ -1,5 +1,5 @@
 # Import quotidien du plancton : relance tools/import/plankton.py, qui relit sur EcoTaxa
-# les images validées par une personne. Si les campagnes de plancton ont changé, ouvre
+# les images validées par une personne, pour chaque campagne de plancton déjà publiée. Si les campagnes de plancton ont changé, ouvre
 # (ou met à jour) une pull request « import/plancton » qu'un validateur relit et fusionne.
 # Rien n'est publié sans cette validation. Les échantillons EcoTaxa rattachés à aucune
 # campagne sont signalés une fois chacun dans une issue « Nouveaux échantillons EcoTaxa à rattacher ».
@@ -58,7 +58,7 @@ jobs:
             echo
             sed 's/.*/- `&`/' new.txt
             echo
-            echo "Pour les publier, un administrateur ajoute la sortie dans \`CAMPAIGNS\` (en haut de \`tools/import/plankton.py\`) : identifiant, nom, règle qui reconnaît ces échantillons, description, corrections de position. L'import du lendemain crée la campagne dans sa pull request. Pour un nouveau lac, ajouter aussi sa zone dans \`zones.json\`."
+            echo "Pour les publier, n'importe qui peut proposer la sortie avec le formulaire [Proposer une campagne de plancton](https://github.com/$GITHUB_REPOSITORY/issues/new?template=plancton.yml) : nom, échantillons, description. Un validateur la relit ensuite. Si une proposition les couvre déjà (issue « [Plancton] » ouverte), il n'y a rien à faire."
             echo
             echo "S'ils ne doivent pas être publiés (essais, échantillons de test), fermez simplement cette issue : ils ne seront plus signalés."
           } > issue.md

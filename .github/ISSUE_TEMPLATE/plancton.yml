@@ -1,0 +1,47 @@
+name: Proposer une campagne de plancton
+description: Publier une sortie dont les images du PlanktoScope sont triées sur EcoTaxa. Un robot lit EcoTaxa, puis un validateur relit avant publication.
+title: "[Plancton] "
+labels: [plancton]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Les images doivent déjà être sur **EcoTaxa**, dans un projet visible par tous, et une partie au moins **validée par une personne** : seules les images validées sont comptées.
+        Un robot lit les échantillons sur EcoTaxa et répond ici. Si tout est bon, il ouvre une demande d’ajout qu’un validateur relit : il vérifie que la sortie a bien eu lieu et que les échantillons sont les bons. Ensuite, la campagne se met à jour toute seule chaque jour, au fil de la validation des images.
+  - type: input
+    id: nom
+    attributes: { label: Nom de la sortie, placeholder: "Léman, mars 2027 – plancton au large de Lausanne" }
+    validations: { required: true }
+  - type: input
+    id: organisation
+    attributes: { label: Organisation, placeholder: Sailowtech }
+    validations: { required: true }
+  - type: input
+    id: projet
+    attributes:
+      label: Projet EcoTaxa
+      description: "Le numéro dans l’adresse du projet (ecotaxa.obs-vlfr.fr/prj/16120 → 16120)."
+      value: "16120"
+    validations: { required: true }
+  - type: textarea
+    id: echantillons
+    attributes:
+      label: Échantillons sur EcoTaxa
+      description: "Leur nom sur EcoTaxa, un par ligne. Terminez par * pour prendre tous ceux qui commencent ainsi."
+      placeholder: |
+        Leman_Mars_2027_*
+    validations: { required: true }
+  - type: input
+    id: court
+    attributes:
+      label: Nom court des échantillons
+      description: "Facultatif : mot affiché devant le numéro sur le site (« Bret » donne Bret 1, Bret 2…). Sinon, le nom sans le début commun."
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "Lieu, bateau, filet (diamètre, maille), durée des traits, météo, qui était là. Les dates et positions sont lues sur EcoTaxa."
+    validations: { required: true }
+  - type: input
+    id: licence
+    attributes: { label: Licence, description: "CC BY 4.0 (citer la source) ou CC0 1.0 (aucune condition)", value: CC BY 4.0 }

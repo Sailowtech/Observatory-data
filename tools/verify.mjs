@@ -29,6 +29,16 @@ for (const id of new Set(changed.filter(f => f.startsWith('campaigns/')).map(f =
   const c = json(`${d}/campaign.json`); if (!c) continue;
   if (c.id && c.id !== id) err(`${d}/campaign.json`, `id « ${c.id} » différent du nom du dossier.`);
   if (!['profile', 'track', 'fixed', 'sample', 'plankton'].includes(c.kind)) err(`${d}/campaign.json`, 'kind doit valoir profile, track, fixed, sample ou plankton.');
+  if (c.kind === 'plankton' && c.converter) {
+    // bloc lu par l'import quotidien (tools/import/plankton.py) : il doit rester utilisable
+    const e = c.ecotaxa || {}, f = `${d}/campaign.json`;
+    if (!Number.isInteger(e.project)) err(f, 'ecotaxa.project doit être le numéro du projet EcoTaxa.');
+    if (!Array.isArray(e.samples) || !e.samples.length || e.samples.some(x => typeof x !== 'string' || !x.replace('*', '').trim()))
+      err(f, 'ecotaxa.samples doit lister les noms des échantillons sur EcoTaxa (« Nom* » pour tous ceux qui commencent par Nom).');
+    for (const [k, x] of Object.entries(e.fixes || {}))
+      if (typeof x !== 'object' || !(Math.abs(x.lat) <= 90) || !(Math.abs(x.lon) <= 180)) err(f, `ecotaxa.fixes.${k} : lat et lon (nombres) attendus.`);
+    if (e.no_volume != null && !Array.isArray(e.no_volume)) err(f, 'ecotaxa.no_volume doit être une liste de noms courts d’échantillons.');
+  }
   const table = Obs.readTable(fs.readFileSync(path.join(ROOT, d, 'data.csv'), 'utf8'));
   const checks = Obs.runChecks(table, c, cat, Z);
   if (checks.some(x => x.level === 'err')) err(`${d}/data.csv`, '\n' + checksMd(checks.filter(x => x.level !== 'ok')));

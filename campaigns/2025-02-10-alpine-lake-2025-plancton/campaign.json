@@ -37,6 +37,7 @@
     {
       "id": "A.1.1",
       "ecotaxa_sample": "AL2_2025_A.1.1",
+      "ecotaxa_sample_id": 16120000015,
       "time_utc": "2025-02-10T10:10:00Z",
       "lat": 46.5102,
       "lon": 6.5974,
@@ -137,6 +138,7 @@
     {
       "id": "E2",
       "ecotaxa_sample": "Leman feb_E2",
+      "ecotaxa_sample_id": 16120000008,
       "time_utc": "2025-02-11T13:13:00Z",
       "lat": 46.4119,
       "lon": 6.7234,
@@ -229,6 +231,7 @@
     {
       "id": "E1",
       "ecotaxa_sample": "Leman feb_E1",
+      "ecotaxa_sample_id": 16120000007,
       "time_utc": "2025-02-11T14:13:00Z",
       "lat": 46.3977,
       "lon": 6.7968,
@@ -323,6 +326,7 @@
     {
       "id": "D.3.1",
       "ecotaxa_sample": "AL2_2025_D.3.1",
+      "ecotaxa_sample_id": 16120000003,
       "time_utc": "2025-02-12T10:05:00Z",
       "lat": 46.4116,
       "lon": 6.8291,
@@ -421,6 +425,7 @@
     {
       "id": "D3",
       "ecotaxa_sample": "Leman feb_D3",
+      "ecotaxa_sample_id": 16120000012,
       "time_utc": "2025-02-12T10:56:00Z",
       "lat": 46.4096,
       "lon": 6.8098,
@@ -523,6 +528,7 @@
     {
       "id": "D2.2",
       "ecotaxa_sample": "Leman feb_D2.2",
+      "ecotaxa_sample_id": 16120000011,
       "time_utc": "2025-02-12T14:33:00Z",
       "lat": 46.4007,
       "lon": 6.8809,
@@ -591,6 +597,7 @@
     {
       "id": "D1",
       "ecotaxa_sample": "Leman feb_D1",
+      "ecotaxa_sample_id": 16120000004,
       "time_utc": "2025-02-12T15:19:00Z",
       "lat": 46.4003,
       "lon": 6.8696,
@@ -663,6 +670,7 @@
     {
       "id": "D4",
       "ecotaxa_sample": "Leman feb_D4",
+      "ecotaxa_sample_id": 16120000005,
       "time_utc": "2025-02-12T16:12:00Z",
       "lat": 46.3899,
       "lon": 6.8503,
@@ -721,6 +729,7 @@
     {
       "id": "D5.1",
       "ecotaxa_sample": "Leman feb_D5.1",
+      "ecotaxa_sample_id": 16120000013,
       "time_utc": "2025-02-13T09:38:00Z",
       "lat": 46.4034,
       "lon": 6.8496,
@@ -799,6 +808,7 @@
     {
       "id": "F4.2",
       "ecotaxa_sample": "Leman feb_F4.2",
+      "ecotaxa_sample_id": 16120000014,
       "time_utc": "2025-02-13T11:03:00Z",
       "lat": 46.4242,
       "lon": 6.8776,
@@ -909,6 +919,7 @@
     {
       "id": "C3",
       "ecotaxa_sample": "Leman feb_C3",
+      "ecotaxa_sample_id": 16120000010,
       "time_utc": "2025-02-14T11:02:00Z",
       "lat": 46.4381,
       "lon": 6.8966,
@@ -1029,6 +1040,7 @@
     {
       "id": "C1",
       "ecotaxa_sample": "Leman feb_C1",
+      "ecotaxa_sample_id": 16120000009,
       "time_utc": "2025-02-14T13:34:00Z",
       "lat": 46.4588,
       "lon": 6.8329,
@@ -1143,6 +1155,7 @@
     {
       "id": "G2",
       "ecotaxa_sample": "Leman feb_G2",
+      "ecotaxa_sample_id": 16120000006,
       "time_utc": "2025-02-15T14:31:00Z",
       "lat": 46.4586162,
       "lon": 6.6465089,
@@ -1228,7 +1241,22 @@
   "ecotaxa": {
     "project": 16120,
     "url": "https://ecotaxa.obs-vlfr.fr/prj/16120",
-    "vault": "https://ecotaxa.obs-vlfr.fr/vault/"
+    "vault": "https://ecotaxa.obs-vlfr.fr/vault/",
+    "samples": [
+      "Leman feb_*",
+      "AL2_2025_*"
+    ],
+    "label": null,
+    "fixes": {
+      "G2": {
+        "lat": 46.4586162,
+        "lon": 6.6465089,
+        "note": "Position de fin du trait : celle du début (46.27013, 6.43683 dans la fiche de terrain, 46.2701, 6.4268 sur EcoTaxa) tombe à terre, sous Thonon, faute de frappe probable. Volume filtré non donné : celui d'EcoTaxa (2 165 m³) vient de cette position fausse."
+      }
+    },
+    "no_volume": [
+      "G2"
+    ]
   },
   "license": "CC BY 4.0",
   "description": "Plancton récolté au filet pendant l'Alpine Lake 2025 (du 10 au 15 février 2025), dans le Haut-Lac, depuis le bateau LV1, puis photographié au PlanktoScope : 13 échantillons. Les images ont été triées sur EcoTaxa (projet Sailowtech_Lake, n° 16120).\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.\n\nFilet de 32 cm de diamètre, maille 20 µm (récolte jusqu'à 200 µm), traits de surface d'environ 10 minutes.",
