@@ -28,7 +28,7 @@ for (const id of new Set(changed.filter(f => f.startsWith('campaigns/')).map(f =
   if (!fs.existsSync(path.join(ROOT, d, 'campaign.json')) || !fs.existsSync(path.join(ROOT, d, 'data.csv'))) { err(d, 'il faut campaign.json et data.csv.'); continue; }
   const c = json(`${d}/campaign.json`); if (!c) continue;
   if (c.id && c.id !== id) err(`${d}/campaign.json`, `id « ${c.id} » différent du nom du dossier.`);
-  if (!['profile', 'track', 'fixed', 'sample'].includes(c.kind)) err(`${d}/campaign.json`, 'kind doit valoir profile, track, fixed ou sample.');
+  if (!['profile', 'track', 'fixed', 'sample', 'plankton'].includes(c.kind)) err(`${d}/campaign.json`, 'kind doit valoir profile, track, fixed, sample ou plankton.');
   const table = Obs.readTable(fs.readFileSync(path.join(ROOT, d, 'data.csv'), 'utf8'));
   const checks = Obs.runChecks(table, c, cat, Z);
   if (checks.some(x => x.level === 'err')) err(`${d}/data.csv`, '\n' + checksMd(checks.filter(x => x.level !== 'ok')));

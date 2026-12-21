@@ -1,7 +1,7 @@
 # Sailowtech Observatory data
 
 The measurements published on the [Sailowtech Observatory](https://sailowtech.github.io/Observatory/):
-campaigns (CTD profiles, tracks, lab samples) and continuous stations (weather, CO2), on Lake Geneva.
+campaigns (CTD profiles, tracks, lab samples, plankton) and continuous stations (weather, CO2), on Lake Geneva.
 
 Everything on the `main` branch has been checked automatically and reviewed by a validator.
 Every addition stays in the history: who proposed it, who validated it, and when.
@@ -14,7 +14,9 @@ zones.json                           known areas (a position outside them trigge
 sites.json                           regularly monitored sites (name, centre, radius in m): the site groups the measurements taken within their radius
 campaigns/<id>/campaign.json         information: instrument, calibration, licence, checks
                                      (kind sample: samples analysed in a laboratory, with analytes = compounds looked for,
-                                      samples = sheet of each sample; instrument_id = the sample's identifier)
+                                      samples = sheet of each sample; instrument_id = the sample's identifier;
+                                      kind plankton: the same, for plankton imaged with the PlanktoScope and sorted on EcoTaxa,
+                                      values = % of each taxon among the organisms checked by a person, ecotaxa = project link)
 campaigns/<id>/data.csv              measurements in the standard format
 campaigns/<id>/original.csv          the file as it was submitted
 campaigns/<id>/route.csv             optional: the boat's route (leg,time_utc,lat,lon,source = gps or reconstruit)

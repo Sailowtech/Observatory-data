@@ -1,0 +1,270 @@
+{
+  "id": "2025-05-18-lac-de-bret-plancton",
+  "name": "Lac de Bret – plancton au PlanktoScope",
+  "organization": "Sailowtech",
+  "kind": "plankton",
+  "method": "imaging",
+  "instrument": "PlanktoScope (imagerie), tri des images sur EcoTaxa",
+  "serial_number": null,
+  "calibration_date": null,
+  "matrix": "plankton",
+  "analytes": [
+    "asterionella",
+    "fragilaria_crotonensis",
+    "dinobryon",
+    "mallomonas",
+    "ceratium",
+    "pediastrum",
+    "zooplankton"
+  ],
+  "groups": {
+    "asterionella": "Diatomées",
+    "fragilaria_crotonensis": "Diatomées",
+    "dinobryon": "Chrysophycées",
+    "mallomonas": "Chrysophycées",
+    "ceratium": "Dinoflagellés",
+    "pediastrum": "Algues vertes",
+    "zooplankton": "Zooplancton"
+  },
+  "samples": [
+    {
+      "id": "Bret 1",
+      "ecotaxa_sample": "Lake_Bret_1",
+      "time_utc": "2025-05-18T10:20:00Z",
+      "lat": 46.5168,
+      "lon": 6.7743,
+      "images_total": 11216,
+      "images_validated": 119,
+      "organisms_validated": 119,
+      "volume_filtered_l": null,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 1.0,
+      "images": {
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000041510,
+            "file": "101956/3138.jpg"
+          },
+          {
+            "object": 1612000041558,
+            "file": "101956/3186.jpg"
+          },
+          {
+            "object": 1612000041631,
+            "file": "101956/3259.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000041655,
+            "file": "101956/3283.jpg"
+          },
+          {
+            "object": 1612000042111,
+            "file": "101956/3739.jpg"
+          },
+          {
+            "object": 1612000042197,
+            "file": "101956/3825.jpg"
+          }
+        ],
+        "asterionella": [
+          {
+            "object": 1612000041780,
+            "file": "101956/3408.jpg"
+          },
+          {
+            "object": 1612000042600,
+            "file": "101956/4228.jpg"
+          },
+          {
+            "object": 1612000043486,
+            "file": "101956/5114.jpg"
+          }
+        ],
+        "mallomonas": [
+          {
+            "object": 1612000042094,
+            "file": "101956/3722.jpg"
+          },
+          {
+            "object": 1612000043083,
+            "file": "101956/4711.jpg"
+          },
+          {
+            "object": 1612000043453,
+            "file": "101956/5081.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000042184,
+            "file": "101956/3812.jpg"
+          },
+          {
+            "object": 1612000042425,
+            "file": "101956/4053.jpg"
+          },
+          {
+            "object": 1612000043010,
+            "file": "101956/4638.jpg"
+          }
+        ],
+        "dinobryon": [
+          {
+            "object": 1612000042613,
+            "file": "101956/4241.jpg"
+          },
+          {
+            "object": 1612000042750,
+            "file": "101956/4378.jpg"
+          },
+          {
+            "object": 1612000043222,
+            "file": "101956/4850.jpg"
+          }
+        ],
+        "pediastrum": [
+          {
+            "object": 1612000043014,
+            "file": "101956/4642.jpg"
+          },
+          {
+            "object": 1612000043106,
+            "file": "101956/4734.jpg"
+          },
+          {
+            "object": 1612000043195,
+            "file": "101956/4823.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "Bret 3",
+      "ecotaxa_sample": "Lake_Bret_3",
+      "time_utc": "2025-05-18T13:00:00Z",
+      "lat": 46.509,
+      "lon": 6.7701,
+      "images_total": 599,
+      "images_validated": 5,
+      "organisms_validated": 5,
+      "volume_filtered_l": null,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 1.0,
+      "images": {
+        "pediastrum": [
+          {
+            "object": 1612000057168,
+            "file": "101959/1182.jpg"
+          }
+        ],
+        "asterionella": [
+          {
+            "object": 1612000057297,
+            "file": "101959/1311.jpg"
+          },
+          {
+            "object": 1612000057569,
+            "file": "101959/1604.jpg"
+          },
+          {
+            "object": 1612000057723,
+            "file": "101959/1758.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000057355,
+            "file": "101959/1369.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "Bret 2",
+      "ecotaxa_sample": "Lake_Bret_2",
+      "time_utc": "2025-05-18T14:00:00Z",
+      "lat": 46.5123,
+      "lon": 6.7731,
+      "images_total": 4498,
+      "images_validated": 23,
+      "organisms_validated": 23,
+      "volume_filtered_l": null,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 1.0,
+      "images": {
+        "zooplankton": [
+          {
+            "object": 1612000052783,
+            "file": "101957/7195.jpg"
+          },
+          {
+            "object": 1612000053236,
+            "file": "101957/7648.jpg"
+          }
+        ],
+        "asterionella": [
+          {
+            "object": 1612000052858,
+            "file": "101957/7270.jpg"
+          },
+          {
+            "object": 1612000054612,
+            "file": "101958/7699.jpg"
+          },
+          {
+            "object": 1612000054918,
+            "file": "101958/8005.jpg"
+          }
+        ],
+        "dinobryon": [
+          {
+            "object": 1612000053273,
+            "file": "101957/7685.jpg"
+          },
+          {
+            "object": 1612000053957,
+            "file": "101958/7044.jpg"
+          },
+          {
+            "object": 1612000054170,
+            "file": "101958/7257.jpg"
+          }
+        ],
+        "pediastrum": [
+          {
+            "object": 1612000054338,
+            "file": "101958/7425.jpg"
+          },
+          {
+            "object": 1612000055739,
+            "file": "101958/8826.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000054402,
+            "file": "101958/7489.jpg"
+          }
+        ]
+      },
+      "note": null
+    }
+  ],
+  "ecotaxa": {
+    "project": 16120,
+    "url": "https://ecotaxa.obs-vlfr.fr/prj/16120",
+    "vault": "https://ecotaxa.obs-vlfr.fr/vault/"
+  },
+  "license": "CC BY 4.0",
+  "description": "Plancton récolté au filet le 18 mai 2025 au lac de Bret (Puidoux), depuis un paddle, puis photographié au PlanktoScope : 3 échantillons. Les images ont été triées sur EcoTaxa (projet Sailowtech_Lake, n° 16120).\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.\n\nTrès peu d'images de ces échantillons ont été vérifiées pour l'instant (environ 1 %) : les parts reposent sur peu d'organismes, à lire avec prudence. Elles seront complétées quand le tri avancera sur EcoTaxa.\n\nFilet de 32 cm de diamètre, maille 20 µm (récolte jusqu'à 200 µm), traits d'environ 3 minutes. Secchi : 1,5 m.",
+  "submitted_by": null,
+  "submitted_at": "2026-12-21T11:43:18Z",
+  "issue": null,
+  "raw_file": null,
+  "original_name": null,
+  "checks": []
+}
