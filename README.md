@@ -24,6 +24,7 @@ stations/<name>/station.json         position, instruments and their calibration
 stations/<name>/data/YYYY-MM.csv     raw measurements sent by the station
 stations/<name>/flags.csv            periods set aside by a validator
 tools/                               scripts of the Actions
+tools/import/plankton.py             rebuilds the plankton campaigns from EcoTaxa (Python 3, no account needed)
 ```
 
 Standard format of a campaign (one row per measurement, times in UTC):
@@ -127,6 +128,20 @@ only touch the data folders, and every file must be readable.
 
 If the site is somewhere other than `Sailowtech/Observatory`, set the repository variable `SITE_REPO`
 (*Settings > Secrets and variables > Actions > Variables*).
+
+## Rebuilding a campaign from its source
+
+A campaign whose `campaign.json` has a `converter` field was built by that script, from a public source
+(its *Reproduce* tab on the site gives the link). The plankton campaigns come from the EcoTaxa project
+Sailowtech_Lake: only the images whose class was checked by a person are counted.
+
+```
+python tools/import/plankton.py                 # rewrites campaigns/<id>/ for each plankton campaign
+python tools/import/plankton.py --out /tmp/pk   # writes elsewhere, to compare first
+```
+
+Rerun it when more images have been checked on EcoTaxa, then open a pull request with the result.
+New plankton outings are added to the `CAMPAIGNS` list at the top of the script.
 
 ## Locally
 

@@ -4,6 +4,7 @@
   "organization": "Sailowtech",
   "kind": "plankton",
   "method": "imaging",
+  "converter": "tools/import/plankton.py",
   "instrument": "PlanktoScope (imagerie), tri des images sur EcoTaxa",
   "serial_number": null,
   "calibration_date": null,
