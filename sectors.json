@@ -1,6 +1,6 @@
 [
-  {"id": "petit-lac", "name": "Petit-Lac", "zone": "Léman", "polygon": [[6.1, 46.17], [6.31, 46.17], [6.31, 46.48], [6.1, 46.48]]},
-  {"id": "morges-lausanne", "name": "Morges – Lausanne", "zone": "Léman", "polygon": [[6.45, 46.475], [6.7, 46.475], [6.7, 46.54], [6.45, 46.54]]},
-  {"id": "centre", "name": "Centre du Léman", "zone": "Léman", "polygon": [[6.31, 46.34], [6.7, 46.34], [6.7, 46.475], [6.45, 46.475], [6.45, 46.5], [6.31, 46.5]]},
-  {"id": "haut-lac", "name": "Haut-Lac", "zone": "Léman", "polygon": [[6.7, 46.36], [6.95, 46.36], [6.95, 46.52], [6.7, 46.52]]}
+  {"id": "petit-lac", "name": "Petit-Lac", "zone": "Léman", "label": [6.22, 46.3], "polygon": [[6.1, 46.17], [6.31, 46.17], [6.31, 46.48], [6.1, 46.48]]},
+  {"id": "morges-lausanne", "name": "Morges – Lausanne", "zone": "Léman", "label": [6.55, 46.495], "polygon": [[6.45, 46.475], [6.7, 46.475], [6.7, 46.54], [6.45, 46.54]]},
+  {"id": "centre", "name": "Centre du Léman", "zone": "Léman", "label": [6.5, 46.43], "polygon": [[6.31, 46.34], [6.7, 46.34], [6.7, 46.475], [6.45, 46.475], [6.45, 46.5], [6.31, 46.5]]},
+  {"id": "haut-lac", "name": "Haut-Lac", "zone": "Léman", "label": [6.83, 46.425], "polygon": [[6.7, 46.36], [6.95, 46.36], [6.95, 46.52], [6.7, 46.52]]}
 ]

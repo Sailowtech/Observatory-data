@@ -16,6 +16,8 @@ zones.json                           known areas (a position outside them trigge
 sites.json                           regularly monitored sites (name, centre, radius in m): the site groups the measurements (CTD profiles, samples, plankton) taken within their radius
 sectors.json                         parts of a lake (name, zone, polygon): they only group the measurements on the wide map;
                                      polygons must not overlap
+                                     (in both files, `label` places the label on the water; in zones.json, `group` gathers
+                                     several lakes under one label, such as Suisse, on the widest map)
 campaigns/<id>/campaign.json         information: instrument, calibration, licence, checks
                                      (kind sample: samples analysed in a laboratory, with analytes = compounds looked for,
                                       samples = sheet of each sample; instrument_id = the sample's identifier;
