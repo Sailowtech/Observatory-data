@@ -20,7 +20,15 @@
     "name": "Au large du Bouveret",
     "lat": 46.408,
     "lon": 6.8455,
-    "radius_m": 600,
+    "radius_m": 1000,
     "description": "Haut-Lac, environ 2 km au large du Bouveret, près du delta du Rhône : lieu de l'Alpine Lake."
+  },
+  {
+    "id": "lac-de-bret",
+    "name": "Lac de Bret",
+    "lat": 46.5127,
+    "lon": 6.7725,
+    "radius_m": 600,
+    "description": "Petit lac de Puidoux, au-dessus de Lavaux : prélèvements de plancton depuis un paddle."
   }
 ]

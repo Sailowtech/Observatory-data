@@ -135,7 +135,9 @@ writeJSON(path.join(OUT, 'index.json'), {
   commit: (() => { try { return git('rev-parse', 'HEAD'); } catch { return null; } })(),
   variables, zones: readJSON(path.join(ROOT, 'zones.json')), campaigns, stations,
   // lieux suivis régulièrement : le site y rattache les mesures faites dans leur rayon
-  sites: fs.existsSync(path.join(ROOT, 'sites.json')) ? readJSON(path.join(ROOT, 'sites.json')) : []
+  sites: fs.existsSync(path.join(ROOT, 'sites.json')) ? readJSON(path.join(ROOT, 'sites.json')) : [],
+  // secteurs d'un lac : regroupent les mesures sur la carte en vue large
+  sectors: fs.existsSync(path.join(ROOT, 'sectors.json')) ? readJSON(path.join(ROOT, 'sectors.json')) : []
 });
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html><meta charset="utf-8"><title>Données du Sailowtech Observatory</title>

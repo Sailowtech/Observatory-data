@@ -13,7 +13,9 @@ How the repository is protected is described in [Security and permissions](#secu
 ```
 variables.json                       catalogue: name, unit, plausible range, largest jump
 zones.json                           known areas (a position outside them triggers a warning)
-sites.json                           regularly monitored sites (name, centre, radius in m): the site groups the measurements taken within their radius
+sites.json                           regularly monitored sites (name, centre, radius in m): the site groups the measurements (CTD profiles, samples, plankton) taken within their radius
+sectors.json                         parts of a lake (name, zone, polygon): they only group the measurements on the wide map;
+                                     polygons must not overlap
 campaigns/<id>/campaign.json         information: instrument, calibration, licence, checks
                                      (kind sample: samples analysed in a laboratory, with analytes = compounds looked for,
                                       samples = sheet of each sample; instrument_id = the sample's identifier;
@@ -153,7 +155,7 @@ GitHub's own mechanisms, set up once (see [Setup](#setup-once-by-an-administrato
    readable: format, dates, units against the catalogue, positions in a known area. A broken
    `campaign.json` would otherwise make the whole publication fail.
 4. **Code owners** (`.github/CODEOWNERS`). `.github/`, `tools/`, `variables.json`, `zones.json`,
-   `sites.json`, `README.md`, `.gitignore` and `LICENSE` belong to `observatory-admins`. Without it, a validator
+   `sites.json`, `sectors.json`, `README.md`, `.gitignore` and `LICENSE` belong to `observatory-admins`. Without it, a validator
    could change a script *and* the check in the same pull request (the check runs the version of
    `verify.mjs` contained in the pull request), and a second validator could approve it. With it, an
    administrator must approve. The data folders have no owner: validators handle them alone.
@@ -302,7 +304,7 @@ Two different licences apply in this repository:
 
 - **The data** (`campaigns/`, `stations/`): each dataset has its own licence, given in its
   `campaign.json` or `station.json` (`license` field), mostly **CC BY 4.0** (free reuse, citing the
-  source) or **CC0 1.0**. The catalogue files (`variables.json`, `zones.json`, `sites.json`) are
+  source) or **CC0 1.0**. The catalogue files (`variables.json`, `zones.json`, `sites.json`, `sectors.json`) are
   under CC BY 4.0.
 - **The code** (`tools/`, `.github/`): [MIT licence](LICENSE).
 
