@@ -8,7 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const TITLE = 'Nouveaux échantillons EcoTaxa à rattacher';
-const HOME_PROJECT = 16120;           // le même que dans tools/import/plankton.py
+const HOME_PROJECT = JSON.parse(readFileSync(new URL('../settings.json', import.meta.url), 'utf8')).ecotaxa_project;
 const BOT = 'github-actions[bot]';    // on ne modifie que les textes écrits par le robot
 const LINE = /^- `([^`]+)`[ \t]*(?=\r?$)/gm;   // un échantillon pas encore barré
 

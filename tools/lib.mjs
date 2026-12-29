@@ -25,6 +25,15 @@ export const writeJSON = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: 
 export const catalogue = () => Object.fromEntries(readJSON(path.join(ROOT, 'variables.json')).map(v => [v.name, v]));
 export const zones = () => readJSON(path.join(ROOT, 'zones.json'));
 
+export const settings = () => readJSON(path.join(ROOT, 'settings.json'));
+
+// Licence de settings.json citée dans le texte, sans tenir compte du numéro de version ; sinon la première.
+// La même règle que pick_license dans tools/import/plankton.py.
+export function pickLicense(text) {
+  const key = l => l.replace(/\s[\d.]+$/, '').toLowerCase(), all = settings().licenses;
+  return [...all].sort((a, b) => key(b).length - key(a).length).find(l => String(text || '').toLowerCase().includes(key(l))) || all[0];
+}
+
 export const slugify = (s, n = 40) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, n).replace(/-$/, '');
 
@@ -51,7 +60,7 @@ export function normalizeMeta(m) {
   const flat = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const k = flat(m.kind);
   const kind = /^(prof|ctd)/.test(k) ? 'profile' : /^(traj|track|bateau)/.test(k) ? 'track' : /^(stat|fix|meteo|co2)/.test(k) ? 'fixed' : null;
-  const license = /cc0/.test(flat(m.license)) ? 'CC0 1.0' : 'CC BY 4.0';
+  const license = pickLicense(m.license);
   let cal = String(m.calibration_date || '').trim();
   const d = cal.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
   if (d) cal = `${d[3]}-${d[2].padStart(2, '0')}-${d[1].padStart(2, '0')}`;

@@ -11,13 +11,16 @@ How the repository is protected is described in [Security and permissions](#secu
 ## Content
 
 ```
-variables.json                       catalogue: name, unit, plausible range, largest jump
+settings.json                        our EcoTaxa project and the licences offered in the forms
+variables.json                       catalogue: French and English names (label_en when it differs), unit, plausible range,
+                                     largest jump; for plankton, the group and the EcoTaxa class numbers (ecotaxa)
 zones.json                           known areas (a position outside them triggers a warning)
 sites.json                           regularly monitored sites (name, centre, radius in m): the site groups the measurements (CTD profiles, samples, plankton) taken within their radius
 sectors.json                         parts of a lake (name, zone, polygon): they only group the measurements on the wide map;
                                      polygons must not overlap
                                      (in both files, `label` places the label on the water; in zones.json, `group` gathers
-                                     several lakes under one label, such as Suisse, on the widest map)
+                                     several lakes under one label, such as Suisse, on the widest map;
+                                     `name_en` and `group_en` are the English names)
 campaigns/<id>/campaign.json         information: instrument, calibration, licence, checks
                                      (kind sample: samples analysed in a laboratory, with analytes = compounds looked for,
                                       samples = sheet of each sample; instrument_id = the sample's identifier;
@@ -45,8 +48,9 @@ time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
 
 Quality flag: **1** good, **3** doubtful, **4** bad.
 
-The quantity labels in `variables.json` are in French; the site shows their English names
-(`js/i18n.js` in the site repository).
+Each list is written once, here; the site and the scripts read it. The GitHub forms cannot: they repeat the
+EcoTaxa project number and the licences of `settings.json`. `tools/lists.mjs` compares them, and stops the
+publication if one was forgotten.
 
 ## Using the data
 
@@ -156,7 +160,7 @@ GitHub's own mechanisms, set up once (see [Setup](#setup-once-by-an-administrato
    outside the data folders (tools, workflows, catalogue, README) and checks that every data file is
    readable: format, dates, units against the catalogue, positions in a known area. A broken
    `campaign.json` would otherwise make the whole publication fail.
-4. **Code owners** (`.github/CODEOWNERS`). `.github/`, `tools/`, `variables.json`, `zones.json`,
+4. **Code owners** (`.github/CODEOWNERS`). `.github/`, `tools/`, `settings.json`, `variables.json`, `zones.json`,
    `sites.json`, `sectors.json`, `README.md`, `.gitignore` and `LICENSE` belong to `observatory-admins`. Without it, a validator
    could change a script *and* the check in the same pull request (the check runs the version of
    `verify.mjs` contained in the pull request), and a second validator could approve it. With it, an
@@ -288,8 +292,9 @@ for test samples for instance, stops the reminders. Once samples are published, 
 crosses them out in that issue, and closes it when none are left (`tools/orphan-issue.mjs`).
 
 **What needs an administrator**: a class EcoTaxa uses that the Observatory does not know yet (the
-proposal and the daily run stop and say so). It is added to `TAXA`, `GROUP` and `LABEL` in the
-script, and to `variables.json` (`python tools/import/plankton.py catalogue` prints the lines). A
+proposal and the daily run stop and say so). Add a line for it in
+`variables.json` (copy a neighbouring species), or its number to the `ecotaxa` list of an existing line;
+nothing else to change. A class that is not an organism goes in `NOT_COUNTED` in the script. A
 new lake also needs its area in `zones.json`; until then, the check warns that the position is
 outside the known areas.
 
@@ -308,7 +313,7 @@ Two different licences apply in this repository:
 
 - **The data** (`campaigns/`, `stations/`): each dataset has its own licence, given in its
   `campaign.json` or `station.json` (`license` field), mostly **CC BY 4.0** (free reuse, citing the
-  source) or **CC0 1.0**. The catalogue files (`variables.json`, `zones.json`, `sites.json`, `sectors.json`) are
+  source) or **CC0 1.0**. The catalogue files (`settings.json`, `variables.json`, `zones.json`, `sites.json`, `sectors.json`) are
   under CC BY 4.0.
 - **The code** (`tools/`, `.github/`): [MIT licence](LICENSE).
 

@@ -12,6 +12,7 @@
 /tools/                  @Sailowtech/observatory-admins
 
 # Catalogue et référentiels partagés par toutes les campagnes
+/settings.json           @Sailowtech/observatory-admins
 /variables.json          @Sailowtech/observatory-admins
 /zones.json              @Sailowtech/observatory-admins
 /sites.json              @Sailowtech/observatory-admins

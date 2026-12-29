@@ -1,6 +1,6 @@
 """Convertit des échantillons de plancton imagés au PlanktoScope et triés sur EcoTaxa en campagnes Observatory.
 
-Source : un projet EcoTaxa public (Sailowtech_Lake, n° 16120, pour nos sorties), lu par l'API publique d'EcoTaxa
+Source : un projet EcoTaxa public (le nôtre, Sailowtech_Lake, est dans settings.json), lu par l'API publique d'EcoTaxa
 (pas besoin de compte). Seuls les objets VALIDÉS par une personne sont pris : les classes prédites par l'ordinateur
 et non relues ne sont pas assez fiables pour être publiées comme données.
 
@@ -22,7 +22,6 @@ taxons et data.csv.
 Usage, depuis la racine du dépôt de données (Python 3, bibliothèque standard, connexion internet) :
         python tools/import/plankton.py                 met à jour toutes les campagnes de plancton
         python tools/import/plankton.py --out DOSSIER   écrit ailleurs (pour comparer avant de remplacer)
-        python tools/import/plankton.py catalogue       affiche les entrées à mettre dans variables.json
         --orphans FICHIER                               écrit aussi les échantillons rattachés à aucune campagne
                                                         qui ont au moins une image vérifiée
         python tools/import/plankton.py --issue EVENEMENT.json
@@ -34,7 +33,6 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 
 API = 'https://ecotaxa.obs-vlfr.fr/api/'
-HOME_PROJECT = 16120          # projet de l'association : ses échantillons sans campagne sont signalés
 IMAGES_PER_TAXON = 3
 CONVERTER = 'tools/import/plankton.py'
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -47,25 +45,21 @@ COMMON_VALUES = (
     "ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. "
     "Ce sont des proportions, pas des concentrations.")
 
+def read(name):
+    with open(os.path.join(ROOT, name), encoding='utf-8') as f:
+        return json.load(f)
+
+
+SETTINGS = read('settings.json')
+HOME_PROJECT = SETTINGS['ecotaxa_project']    # projet de l'association : ses échantillons sans campagne sont signalés
+
+# Espèces : variables.json est la seule liste (« ecotaxa » = numéros des classes EcoTaxa comptées dans cette ligne)
+SPECIES = [v for v in read('variables.json') if v.get('ecotaxa')]
+GROUP = {v['name']: v['taxon_group'] for v in SPECIES}
+# Classes qui ne sont pas des organismes : bulle, filament, flou, agrégats, reflet
+NOT_COUNTED = [85060, 93724, 93733, 93738, 93755]
 # Classe EcoTaxa -> variable du catalogue Observatory (None = pas un organisme, exclu)
-TAXA = {
-    28208: 'asterionella', 55540: 'fragilaria_crotonensis', 28290: 'aulacoseira', 28189: 'diatoma',
-    55482: 'diatoma_tenuis', 28117: 'tabellaria',
-    17572: 'dinobryon', 17562: 'uroglena', 17605: 'mallomonas', 13673: 'synurales',
-    85708: 'ceratium', 31777: 'gymnodinium', 93566: 'dinoflagellate_other', 93567: 'dinoflagellate_other',
-    12461: 'staurastrum', 15230: 'pediastrum',
-    94601: 'zooplankton',
-    85060: None, 93724: None, 93733: None, 93738: None, 93755: None,   # bulle, filament, flou, agrégats, reflet
-}
-GROUP = {'asterionella': 'Diatomées', 'fragilaria_crotonensis': 'Diatomées', 'aulacoseira': 'Diatomées', 'diatoma': 'Diatomées',
-         'diatoma_tenuis': 'Diatomées', 'tabellaria': 'Diatomées', 'dinobryon': 'Chrysophycées', 'uroglena': 'Chrysophycées',
-         'mallomonas': 'Chrysophycées', 'synurales': 'Chrysophycées', 'ceratium': 'Dinoflagellés', 'gymnodinium': 'Dinoflagellés',
-         'dinoflagellate_other': 'Dinoflagellés', 'staurastrum': 'Algues vertes', 'pediastrum': 'Algues vertes', 'zooplankton': 'Zooplancton'}
-LABEL = {'asterionella': 'Asterionella', 'fragilaria_crotonensis': 'Fragilaria crotonensis', 'aulacoseira': 'Aulacoseira',
-         'diatoma': 'Diatoma', 'diatoma_tenuis': 'Diatoma tenuis', 'tabellaria': 'Tabellaria', 'dinobryon': 'Dinobryon',
-         'uroglena': 'Uroglena', 'mallomonas': 'Mallomonas', 'synurales': 'Synurales (autres)', 'ceratium': 'Ceratium',
-         'gymnodinium': 'Gymnodinium', 'dinoflagellate_other': 'Autres dinoflagellés', 'staurastrum': 'Staurastrum',
-         'pediastrum': 'Pediastrum', 'zooplankton': 'Zooplancton'}
+TAXA = {**{k: None for k in NOT_COUNTED}, **{k: v['name'] for v in SPECIES for k in v['ecotaxa']}}
 
 
 def swiss_to_utc(date, time):
@@ -148,7 +142,7 @@ def build(eco):
         unknown = {o['taxon'] for o in V} - set(TAXA)
         if unknown:
             raise Problem(f"{s['orig_id']} : classes EcoTaxa encore inconnues de l'Observatory ({', '.join(map(str, sorted(unknown)))}). "
-                          "Un administrateur doit les ajouter dans TAXA (tools/import/plankton.py) et dans variables.json")
+                          "Un administrateur doit les ajouter dans variables.json (champ « ecotaxa » de l'espèce)")
         living = [o for o in V if TAXA[o['taxon']]]
         if not living:
             skipped.append(s['orig_id'])
@@ -185,7 +179,7 @@ def build(eco):
         raise Problem("aucun organisme validé par une personne dans ces échantillons : validez d'abord des images sur EcoTaxa")
     meta.sort(key=lambda m: (m['time_utc'], m['id']))
     rows.sort(key=lambda r: (r[0], r[8], -r[5]))
-    return meta, rows, [v for v in LABEL if v in seen], skipped
+    return meta, rows, [v for v in GROUP if v in seen], skipped
 
 
 def write(camp, rows, out_dir):
@@ -222,12 +216,6 @@ def update(camp, out_dir):
     print(f"{camp['id']}: {len(rows)} valeurs, {len(meta)} échantillons, {len(analytes)} taxons\n")
 
 
-# Entrées à ajouter au catalogue (variables.json du dépôt de données)
-def catalogue():
-    return [{'name': v, 'label': LABEL[v], 'unit': '%', 'min_value': 0, 'max_value': 100, 'max_step': None,
-             'medium': 'sample', 'group': 'Plancton', 'taxon_group': GROUP[v]} for v in LABEL]
-
-
 # ---------- Proposition d'une campagne par le formulaire GitHub (une issue) ----------
 
 FIELDS = {'Nom de la sortie': 'name', 'Organisation': 'organization', 'Projet EcoTaxa': 'project',
@@ -249,6 +237,14 @@ def parse_issue(body):
 def slugify(s, n=40):
     s = unicodedata.normalize('NFD', s or '').encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:n].rstrip('-')
+
+
+def pick_license(text):
+    """Licence de settings.json citée dans le texte, sans tenir compte du numéro de version ; sinon la première.
+    La même règle que pickLicense dans tools/lib.mjs."""
+    key = lambda l: re.sub(r'\s[\d.]+$', '', l).lower()
+    found = [l for l in sorted(SETTINGS['licenses'], key=lambda l: -len(key(l))) if key(l) in (text or '').lower()]
+    return (found or SETTINGS['licenses'])[0]
 
 
 def day(iso):
@@ -289,14 +285,14 @@ def propose(event_path):
         errors.append("l'organisation est vide.")
     proj = re.sub(r'\D', '', f.get('project') or '')
     if not proj:
-        errors.append('numéro de projet EcoTaxa manquant (le nombre dans l’adresse du projet, ex. 16120).')
+        errors.append('numéro de projet EcoTaxa manquant (le nombre dans l’adresse du projet).')
     patterns = [l.strip().strip('`').strip() for l in (f.get('samples') or '').splitlines()]
     patterns = [re.sub(r'^[-*•]\s+', '', l) for l in patterns if l]
     if not patterns:
         errors.append('aucun échantillon donné.')
     if any(pat in ('*', '') for pat in patterns):
         errors.append('« * » seul prendrait tout le projet : donnez le début du nom des échantillons, par exemple « Lake_Bret_* ».')
-    license = 'CC0 1.0' if 'cc0' in (f.get('license') or '').lower() else 'CC BY 4.0'
+    license = pick_license(f.get('license'))
     eco = {'project': int(proj) if proj else None, 'url': project_url(proj), 'vault': 'https://ecotaxa.obs-vlfr.fr/vault/',
            'samples': patterns, 'label': (f.get('label') or '').strip() or None, 'fixes': {}, 'no_volume': []}
     head = '## Vérification automatique\n\n'
@@ -374,9 +370,7 @@ def propose(event_path):
 
 if __name__ == '__main__':
     try:
-        if sys.argv[1:] == ['catalogue']:
-            print(json.dumps(catalogue(), ensure_ascii=False, indent=2))
-        elif '--issue' in sys.argv:
+        if '--issue' in sys.argv:
             propose(sys.argv[sys.argv.index('--issue') + 1])
         else:
             out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else CAMPAIGNS_DIR

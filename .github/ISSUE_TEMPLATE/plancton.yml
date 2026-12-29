@@ -20,7 +20,7 @@ body:
     id: projet
     attributes:
       label: Projet EcoTaxa
-      description: "Le numéro dans l’adresse du projet (ecotaxa.obs-vlfr.fr/prj/16120 → 16120)."
+      description: "Le numéro dans l’adresse du projet (ecotaxa.obs-vlfr.fr/prj/…)."
       value: "16120"
     validations: { required: true }
   - type: textarea

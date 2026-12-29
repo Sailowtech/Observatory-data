@@ -1,5 +1,5 @@
 // Prépare les fichiers publiés (GitHub Pages) que le site lit :
-//   index.json                       catalogue, zones, lieux, campagnes (avec positions), stations (avec dernières valeurs)
+//   index.json                       réglages, catalogue, zones, lieux, campagnes (avec positions), stations (avec dernières valeurs)
 //   campaigns/<id>/data.csv          mesures d'une campagne (+ fichier d'origine)
 //   stations/<slug>/<AAAA-MM>.csv    mesures d'une station, avec drapeau qualité calculé ici
 //
@@ -11,7 +11,11 @@
 // Utilisation :  node tools/build.mjs            (écrit dans _site/, ou dans OUT)
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, loadObs, readJSON, writeJSON, readCsv, csvLine, git } from './lib.mjs';
+import { ROOT, loadObs, readJSON, writeJSON, readCsv, csvLine, git, settings } from './lib.mjs';
+import { listProblems } from './lists.mjs';
+
+const wrong = listProblems();
+if (wrong.length) { console.error('Listes à corriger avant de publier :\n- ' + wrong.join('\n- ')); process.exit(1); }
 
 const OUT = path.resolve(ROOT, process.env.OUT || '_site');
 const Obs = loadObs();
@@ -133,6 +137,7 @@ for (const slug of ls(path.join(ROOT, 'stations'))) {
 writeJSON(path.join(OUT, 'index.json'), {
   generated_at: new Date().toISOString(),
   commit: (() => { try { return git('rev-parse', 'HEAD'); } catch { return null; } })(),
+  settings: settings(),       // projet EcoTaxa et licences proposés par les formulaires du site
   variables, zones: readJSON(path.join(ROOT, 'zones.json')), campaigns, stations,
   // lieux suivis régulièrement : le site y rattache les mesures faites dans leur rayon
   sites: fs.existsSync(path.join(ROOT, 'sites.json')) ? readJSON(path.join(ROOT, 'sites.json')) : [],

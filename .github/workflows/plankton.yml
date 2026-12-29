@@ -46,6 +46,7 @@ jobs:
         run: |
           [ -s "$RUNNER_TEMP/orphans.txt" ] || exit 0
           TITLE="Nouveaux échantillons EcoTaxa à rattacher"
+          PROJECT=$(jq .ecotaxa_project settings.json)
           cd "$RUNNER_TEMP"
           # échantillons déjà cités dans une de ces issues, ouverte ou fermée : on ne les répète pas
           gh issue list -R "$GITHUB_REPOSITORY" --state all --limit 100 --search "in:title \"$TITLE\"" \
@@ -60,7 +61,7 @@ jobs:
           done < orphans.txt
           if [ ! -s new.txt ]; then echo "Échantillons sans campagne déjà signalés."; exit 0; fi
           {
-            echo "L'import quotidien a trouvé sur [EcoTaxa](https://ecotaxa.obs-vlfr.fr/prj/16120) des échantillons rattachés à aucune campagne. Ils ne sont **pas publiés** tant qu'ils n'en ont pas :"
+            echo "L'import quotidien a trouvé sur [EcoTaxa](https://ecotaxa.obs-vlfr.fr/prj/$PROJECT) des échantillons rattachés à aucune campagne. Ils ne sont **pas publiés** tant qu'ils n'en ont pas :"
             echo
             sed 's/.*/- `&`/' new.txt
             echo
@@ -99,7 +100,7 @@ jobs:
           if node tools/verify.mjs origin/main > verify.txt 2>&1; then STATE=success; else STATE=failure; fi
           cat verify.txt
           {
-            echo "Import automatique depuis le [projet EcoTaxa Sailowtech_Lake](https://ecotaxa.obs-vlfr.fr/prj/16120) : seules les images **validées par une personne** sont comptées."
+            echo "Import automatique depuis le [projet EcoTaxa de Sailowtech](https://ecotaxa.obs-vlfr.fr/prj/$(jq .ecotaxa_project settings.json)) : seules les images **validées par une personne** sont comptées."
             echo
             echo '```'; cat import.txt; echo '```'
             echo
@@ -108,7 +109,7 @@ jobs:
             echo "Vérification : $([ "$STATE" = success ] && echo 'tout est lisible ✅' || echo 'en échec ❌, voir le journal de l’Action')."
             echo
             echo "---"
-            echo "Pour valider : regardez les changements (onglet *Files changed*), puis **Merge**. Si une nouvelle sortie apparaît dans « rattachés à aucune campagne », ajoutez-la à CAMPAIGNS dans tools/import/plankton.py."
+            echo "Pour valider : regardez les changements (onglet *Files changed*), puis **Merge**. Si une nouvelle sortie apparaît dans « rattachés à aucune campagne », proposez-la avec le formulaire « Proposer une campagne de plancton »."
           } > pr_body.md
           URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
           if [ -z "$URL" ]; then
