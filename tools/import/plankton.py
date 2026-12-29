@@ -13,6 +13,7 @@ Chaque campagne de plancton décrit elle-même ses échantillons, dans le bloc �
     samples    noms des échantillons sur EcoTaxa ; « Nom* » = tous ceux qui commencent par « Nom »
     label      texte mis devant le nom court affiché (le nom moins le début commun), ex. « Bret »
     fixes      corrections de position : {"G2": {"lat": .., "lon": .., "note": ".."}}
+               ou tri inachevé, affiché en avertissement : {"Bret 3": {"sorting": {"fr": "..", "en": ".."}}}
     no_volume  échantillons dont le volume filtré d'EcoTaxa est écarté
 Ce bloc, le nom, la description et la licence sont écrits par une personne (formulaire « Proposer une
 campagne de plancton », puis relecture d'un validateur) ; le script ne réécrit que les échantillons, les
@@ -177,6 +178,7 @@ def build(eco):
             'volume_filtered_l': None if sid in no_volume else num(fc.get('total_volume')),
             'net_opening_mm': num(fc.get('gear_net_opening')), 'boat_speed_kn': num(fc.get('speed_through_water')),
             'images': dict(imgs), 'note': note,
+            **({'sorting': fx['sorting']} if fx.get('sorting') else {}),
         })
         print(f"{sid:8} {tu}  {len(living):5} organismes validés sur {total:6} images ({100 * st['nb_validated'] / total:.0f} % validées)")
     if not meta:

@@ -263,7 +263,8 @@ block of its `campaign.json`, written by people and editable by validators in a 
 
 - `samples`: names of the samples on EcoTaxa; `Name*` takes all those starting with `Name`.
 - `label`: shown before the short name (the sample name without that common start): `Bret 1`.
-- `fixes`: corrected positions, by short name; `no_volume`: filtered volumes from EcoTaxa set aside.
+- `fixes`: corrected positions, by short name, or `sorting` (`{ "fr": "…", "en": "…" }`), a warning shown
+  on the site while an unfinished sorting makes the shares misleading; `no_volume`: filtered volumes from EcoTaxa set aside.
 
 The script only rewrites the samples, taxa and `data.csv`; the name, description, licence and this
 block stay as written.
