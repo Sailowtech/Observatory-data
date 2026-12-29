@@ -1,0 +1,297 @@
+{
+  "id": "2024-11-16-leman-novembre-2024-plancton",
+  "name": "Léman, novembre 2024 – plancton au large de Saint-Sulpice et de Morges",
+  "organization": "Sailowtech",
+  "kind": "plankton",
+  "method": "imaging",
+  "converter": "tools/import/plankton.py",
+  "instrument": "PlanktoScope (imagerie), tri des images sur EcoTaxa",
+  "serial_number": null,
+  "calibration_date": null,
+  "matrix": "plankton",
+  "analytes": [
+    "asterionella",
+    "fragilaria_crotonensis",
+    "diatoma_tenuis",
+    "tabellaria",
+    "dinobryon",
+    "mallomonas",
+    "ceratium",
+    "staurastrum",
+    "zooplankton"
+  ],
+  "groups": {
+    "asterionella": "Diatomées",
+    "fragilaria_crotonensis": "Diatomées",
+    "diatoma_tenuis": "Diatomées",
+    "tabellaria": "Diatomées",
+    "dinobryon": "Chrysophycées",
+    "mallomonas": "Chrysophycées",
+    "ceratium": "Dinoflagellés",
+    "staurastrum": "Algues vertes",
+    "zooplankton": "Zooplancton"
+  },
+  "samples": [
+    {
+      "id": "Nov 1",
+      "ecotaxa_sample": "Leman_Nov_2024_echantillon1",
+      "ecotaxa_sample_id": 16120000002,
+      "time_utc": "2024-11-16T13:12:00Z",
+      "lat": 46.4992,
+      "lon": 6.5609,
+      "images_total": 472,
+      "images_validated": 319,
+      "organisms_validated": 311,
+      "volume_filtered_l": null,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 0.8,
+      "images": {
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000000964,
+            "file": "93393/6368.jpg"
+          },
+          {
+            "object": 1612000000965,
+            "file": "93393/6369.jpg"
+          },
+          {
+            "object": 1612000000967,
+            "file": "93393/6371.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000000966,
+            "file": "93393/6370.jpg"
+          },
+          {
+            "object": 1612000000971,
+            "file": "93393/6375.jpg"
+          },
+          {
+            "object": 1612000000972,
+            "file": "93393/6376.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000000968,
+            "file": "93393/6372.jpg"
+          },
+          {
+            "object": 1612000001107,
+            "file": "93393/6511.jpg"
+          },
+          {
+            "object": 1612000001115,
+            "file": "93393/6519.jpg"
+          }
+        ],
+        "asterionella": [
+          {
+            "object": 1612000000981,
+            "file": "93393/6385.jpg"
+          },
+          {
+            "object": 1612000000986,
+            "file": "93393/6390.jpg"
+          },
+          {
+            "object": 1612000001005,
+            "file": "93393/6409.jpg"
+          }
+        ],
+        "dinobryon": [
+          {
+            "object": 1612000000984,
+            "file": "93393/6388.jpg"
+          },
+          {
+            "object": 1612000000991,
+            "file": "93393/6395.jpg"
+          },
+          {
+            "object": 1612000000996,
+            "file": "93393/6400.jpg"
+          }
+        ],
+        "mallomonas": [
+          {
+            "object": 1612000001004,
+            "file": "93393/6408.jpg"
+          },
+          {
+            "object": 1612000001033,
+            "file": "93393/6437.jpg"
+          },
+          {
+            "object": 1612000001044,
+            "file": "93393/6448.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000001086,
+            "file": "93393/6490.jpg"
+          },
+          {
+            "object": 1612000001174,
+            "file": "93393/6578.jpg"
+          },
+          {
+            "object": 1612000001308,
+            "file": "93393/6712.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000001105,
+            "file": "93393/6509.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000001199,
+            "file": "93393/6603.jpg"
+          }
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "Nov 5",
+      "ecotaxa_sample": "Leman_Nov_2024_echantillon5",
+      "ecotaxa_sample_id": 16120000001,
+      "time_utc": "2024-11-17T13:35:00Z",
+      "lat": 46.5031,
+      "lon": 6.512,
+      "images_total": 963,
+      "images_validated": 478,
+      "organisms_validated": 454,
+      "volume_filtered_l": null,
+      "net_opening_mm": 320.0,
+      "boat_speed_kn": 4.0,
+      "images": {
+        "asterionella": [
+          {
+            "object": 1612000000003,
+            "file": "93393/5370.jpg"
+          },
+          {
+            "object": 1612000000111,
+            "file": "93393/5478.jpg"
+          },
+          {
+            "object": 1612000000216,
+            "file": "93393/5583.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000000004,
+            "file": "93393/5371.jpg"
+          },
+          {
+            "object": 1612000000008,
+            "file": "93393/5375.jpg"
+          },
+          {
+            "object": 1612000000010,
+            "file": "93393/5377.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000000007,
+            "file": "93393/5374.jpg"
+          },
+          {
+            "object": 1612000000018,
+            "file": "93393/5385.jpg"
+          },
+          {
+            "object": 1612000000020,
+            "file": "93393/5387.jpg"
+          }
+        ],
+        "dinobryon": [
+          {
+            "object": 1612000000012,
+            "file": "93393/5379.jpg"
+          },
+          {
+            "object": 1612000000017,
+            "file": "93393/5384.jpg"
+          },
+          {
+            "object": 1612000000019,
+            "file": "93393/5386.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000000026,
+            "file": "93393/5393.jpg"
+          },
+          {
+            "object": 1612000000126,
+            "file": "93393/5493.jpg"
+          },
+          {
+            "object": 1612000000148,
+            "file": "93393/5515.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000000049,
+            "file": "93393/5416.jpg"
+          },
+          {
+            "object": 1612000000177,
+            "file": "93393/5544.jpg"
+          },
+          {
+            "object": 1612000000208,
+            "file": "93393/5575.jpg"
+          }
+        ],
+        "mallomonas": [
+          {
+            "object": 1612000000052,
+            "file": "93393/5419.jpg"
+          },
+          {
+            "object": 1612000000082,
+            "file": "93393/5449.jpg"
+          },
+          {
+            "object": 1612000000137,
+            "file": "93393/5504.jpg"
+          }
+        ]
+      },
+      "note": null
+    }
+  ],
+  "ecotaxa": {
+    "project": 16120,
+    "url": "https://ecotaxa.obs-vlfr.fr/prj/16120",
+    "vault": "https://ecotaxa.obs-vlfr.fr/vault/",
+    "samples": [
+      "Leman_Nov_2024_echantillon*"
+    ],
+    "label": "Nov",
+    "fixes": {},
+    "no_volume": []
+  },
+  "license": "CC BY 4.0",
+  "description": "Plancton récolté au filet les 16 et 17 novembre 2024 sur le Léman, au large de Saint-Sulpice et de Morges, à bord du LucVoile, puis photographié au PlanktoScope : 2 échantillons. Les images ont été triées sur EcoTaxa (projet Sailowtech_Lake, n° 16120).\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.\n\nFilet de 32 cm de diamètre, maille 50 µm : plus grosse que pour Alpine Lake 2025 et le lac de Bret (20 µm). Les organismes les plus petits ne sont pas retenus, donc les proportions ne se comparent pas directement à celles de ces deux campagnes. Durée des traits non notée.\n\nCinq échantillons étaient prévus, deux sont publiés (n° 1 et 5) : les n° 3 et 4 n'ont presque pas d'images vérifiées et le n° 2 n'est pas sur EcoTaxa. L'heure et la position de l'échantillon 1 viennent d'EcoTaxa ; la fiche de terrain en donne d'autres (10 h 12, environ 1,4 km plus loin).",
+  "submitted_by": null,
+  "submitted_at": "2026-12-29T10:56:39Z",
+  "issue": null,
+  "raw_file": null,
+  "original_name": null,
+  "checks": []
+}
