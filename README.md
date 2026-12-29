@@ -283,7 +283,8 @@ result of `tools/verify.mjs`, which a validator merges. When nothing changed, it
 of the Sailowtech_Lake project that belong to no campaign are listed once each in an issue
 *Nouveaux échantillons EcoTaxa à rattacher*, pointing to the form, as soon as at least one of their
 images has been checked by a person (before that, they could not be proposed anyway); closing it without proposing them,
-for test samples for instance, stops the reminders.
+for test samples for instance, stops the reminders. Once samples are published, the daily run
+crosses them out in that issue, and closes it when none are left (`tools/orphan-issue.mjs`).
 
 **What needs an administrator**: a class EcoTaxa uses that the Observatory does not know yet (the
 proposal and the daily run stop and say so). It is added to `TAXA`, `GROUP` and `LABEL` in the

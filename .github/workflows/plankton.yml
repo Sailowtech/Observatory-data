@@ -3,6 +3,7 @@
 # (ou met à jour) une pull request « import/plancton » qu'un validateur relit et fusionne.
 # Rien n'est publié sans cette validation. Les échantillons EcoTaxa rattachés à aucune
 # campagne, dès qu'une de leurs images est vérifiée, sont signalés une fois chacun dans une issue « Nouveaux échantillons EcoTaxa à rattacher ».
+# Une fois publiés, ils y sont barrés, et l'issue se ferme quand il n'en reste plus (tools/orphan-issue.mjs).
 name: Import plancton
 on:
   schedule:
@@ -32,6 +33,11 @@ jobs:
           path: site
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+
+      # avant l'import : seules comptent les campagnes déjà publiées sur main
+      - name: Barrer les échantillons publiés dans l'issue
+        continue-on-error: true      # un échec ici ne doit pas bloquer l'import
+        run: node tools/orphan-issue.mjs
 
       - name: Relire EcoTaxa
         run: python3 -X utf8 -I tools/import/plankton.py --orphans "$RUNNER_TEMP/orphans.txt" | tee import.txt
