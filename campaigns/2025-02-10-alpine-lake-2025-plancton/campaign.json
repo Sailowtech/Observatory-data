@@ -47,9 +47,9 @@
       "lat": 46.5102,
       "lon": 6.5974,
       "images_total": 3028,
-      "images_validated": 2531,
+      "images_validated": 2532,
       "images_to_check": 480,
-      "organisms_validated": 2523,
+      "organisms_validated": 2524,
       "volume_filtered_l": 28531.0,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.15,
@@ -353,9 +353,9 @@
       "lat": 46.4116,
       "lon": 6.8291,
       "images_total": 2545,
-      "images_validated": 2372,
+      "images_validated": 2374,
       "images_to_check": 157,
-      "organisms_validated": 2369,
+      "organisms_validated": 2371,
       "volume_filtered_l": 15573.0,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.6,
@@ -1231,9 +1231,9 @@
       "lat": 46.4586162,
       "lon": 6.6465089,
       "images_total": 1713,
-      "images_validated": 1225,
+      "images_validated": 1313,
       "images_to_check": 100,
-      "organisms_validated": 1218,
+      "organisms_validated": 1305,
       "volume_filtered_l": null,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.5,
@@ -1248,8 +1248,8 @@
             "file": "93410/7470.jpg"
           },
           {
-            "object": 1612000005396,
-            "file": "93410/7472.jpg"
+            "object": 1612000005395,
+            "file": "93410/7471.jpg"
           }
         ],
         "staurastrum": [
