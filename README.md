@@ -270,8 +270,9 @@ block of its `campaign.json`, written by people and editable by validators in a 
 - `names`: the name shown for each sample: lake, year, number within that year (`Bret 25-1`). The next outing of the
   year on the same lake carries on the numbering. The EcoTaxa name stays in the sample panel.
 - `label`: for samples missing from `names`, shown before the end of their EcoTaxa name.
-- `fixes`: corrected positions, by shown name, or `sorting` (`{ "fr": "…", "en": "…" }`), a warning shown
-  on the site while an unfinished sorting makes the shares misleading; `no_volume`: filtered volumes from EcoTaxa set aside.
+- `fixes`: corrected positions, by shown name, or `sorting` (`{ "fr": "…", "en": "…" }`), an optional reason
+  added to the site's *Sorting in progress* warning. That warning is automatic: it shows while more than 5 % of a sample's images
+  are still waiting for a person on EcoTaxa (`images_to_check`), and goes away by itself; `no_volume`: filtered volumes from EcoTaxa set aside.
 - `date`: the real day of the outing (`YYYY-MM-DD`), when the one on EcoTaxa is wrong; the times are kept.
 
 Next to that block, `net_mesh_um` is the mesh of the net in µm (`null` if unknown). The site shows it in a small bubble on each ring of the map: two outings
