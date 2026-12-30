@@ -1,6 +1,6 @@
 time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
-2025-02-10T10:10:00Z,46.5102,6.5974,,asterionella,87.91,%,1,Léman 25-1
-2025-02-10T10:10:00Z,46.5102,6.5974,,fragilaria_crotonensis,6.98,%,1,Léman 25-1
+2025-02-10T10:10:00Z,46.5102,6.5974,,asterionella,87.92,%,1,Léman 25-1
+2025-02-10T10:10:00Z,46.5102,6.5974,,fragilaria_crotonensis,6.97,%,1,Léman 25-1
 2025-02-10T10:10:00Z,46.5102,6.5974,,diatoma_tenuis,3.8,%,1,Léman 25-1
 2025-02-10T10:10:00Z,46.5102,6.5974,,tabellaria,0.52,%,1,Léman 25-1
 2025-02-10T10:10:00Z,46.5102,6.5974,,ceratium,0.4,%,1,Léman 25-1
@@ -19,9 +19,9 @@ time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
 2025-02-11T14:13:00Z,46.3977,6.7968,,staurastrum,0.28,%,1,Léman 25-3
 2025-02-11T14:13:00Z,46.3977,6.7968,,tabellaria,0.14,%,1,Léman 25-3
 2025-02-11T14:13:00Z,46.3977,6.7968,,ceratium,0.14,%,1,Léman 25-3
-2025-02-12T10:05:00Z,46.4116,6.8291,,asterionella,94.3,%,1,Léman 25-4
+2025-02-12T10:05:00Z,46.4116,6.8291,,asterionella,94.31,%,1,Léman 25-4
 2025-02-12T10:05:00Z,46.4116,6.8291,,fragilaria_crotonensis,3.71,%,1,Léman 25-4
-2025-02-12T10:05:00Z,46.4116,6.8291,,diatoma_tenuis,1.06,%,1,Léman 25-4
+2025-02-12T10:05:00Z,46.4116,6.8291,,diatoma_tenuis,1.05,%,1,Léman 25-4
 2025-02-12T10:05:00Z,46.4116,6.8291,,mallomonas,0.63,%,1,Léman 25-4
 2025-02-12T10:05:00Z,46.4116,6.8291,,ceratium,0.21,%,1,Léman 25-4
 2025-02-12T10:05:00Z,46.4116,6.8291,,diatoma,0.04,%,1,Léman 25-4
@@ -75,9 +75,9 @@ time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
 2025-02-14T13:34:00Z,46.4588,6.8329,,aulacoseira,0.28,%,1,Léman 25-12
 2025-02-14T13:34:00Z,46.4588,6.8329,,staurastrum,0.21,%,1,Léman 25-12
 2025-02-14T13:34:00Z,46.4588,6.8329,,tabellaria,0.11,%,1,Léman 25-12
-2025-02-15T14:31:00Z,46.4586162,6.6465089,,asterionella,94.33,%,1,Léman 25-13
-2025-02-15T14:31:00Z,46.4586162,6.6465089,,fragilaria_crotonensis,3.61,%,1,Léman 25-13
-2025-02-15T14:31:00Z,46.4586162,6.6465089,,diatoma_tenuis,1.56,%,1,Léman 25-13
-2025-02-15T14:31:00Z,46.4586162,6.6465089,,tabellaria,0.33,%,1,Léman 25-13
+2025-02-15T14:31:00Z,46.4586162,6.6465089,,asterionella,94.64,%,1,Léman 25-13
+2025-02-15T14:31:00Z,46.4586162,6.6465089,,fragilaria_crotonensis,3.37,%,1,Léman 25-13
+2025-02-15T14:31:00Z,46.4586162,6.6465089,,diatoma_tenuis,1.53,%,1,Léman 25-13
+2025-02-15T14:31:00Z,46.4586162,6.6465089,,tabellaria,0.31,%,1,Léman 25-13
 2025-02-15T14:31:00Z,46.4586162,6.6465089,,staurastrum,0.08,%,1,Léman 25-13
 2025-02-15T14:31:00Z,46.4586162,6.6465089,,ceratium,0.08,%,1,Léman 25-13

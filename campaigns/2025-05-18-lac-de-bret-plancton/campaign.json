@@ -237,9 +237,9 @@
       "lat": 46.509,
       "lon": 6.7701,
       "images_total": 599,
-      "images_validated": 406,
+      "images_validated": 407,
       "images_to_check": 135,
-      "organisms_validated": 275,
+      "organisms_validated": 276,
       "volume_filtered_l": null,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.0,
@@ -286,6 +286,20 @@
             "file": "101959/1180.jpg"
           }
         ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000057165,
+            "file": "101959/1179.jpg"
+          },
+          {
+            "object": 1612000057283,
+            "file": "101959/1297.jpg"
+          },
+          {
+            "object": 1612000057415,
+            "file": "101959/1429.jpg"
+          }
+        ],
         "pediastrum": [
           {
             "object": 1612000057168,
@@ -312,20 +326,6 @@
           {
             "object": 1612000057387,
             "file": "101959/1401.jpg"
-          }
-        ],
-        "diatoma_tenuis": [
-          {
-            "object": 1612000057283,
-            "file": "101959/1297.jpg"
-          },
-          {
-            "object": 1612000057415,
-            "file": "101959/1429.jpg"
-          },
-          {
-            "object": 1612000057422,
-            "file": "101959/1436.jpg"
           }
         ],
         "fragilaria_crotonensis": [
