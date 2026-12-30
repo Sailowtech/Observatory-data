@@ -323,6 +323,8 @@ def propose(event_path):
     intro = (f"Plancton récolté au filet {dates}, puis photographié au PlanktoScope : {len(meta)} échantillon"
              f"{'s' if len(meta) > 1 else ''}. Les images ont été triées sur EcoTaxa (projet {title}, n° {eco['project']}).")
     desc = (f.get('description') or '').strip()
+    m = re.search(r'maille\D{0,15}(\d{1,4})\s*[µμu]m', desc, re.I)      # le site l'affiche pour comparer les sorties
+    mesh = int(m.group(1)) if m else None
     slug = slugify(name)
     cid = f"{t0[:10]}-{slug}{'' if 'plancton' in slug else '-plancton'}"
     existing = os.path.join(CAMPAIGNS_DIR, cid, 'campaign.json')
@@ -335,6 +337,7 @@ def propose(event_path):
         'kind': 'plankton', 'method': 'imaging', 'converter': CONVERTER,
         'instrument': 'PlanktoScope (imagerie), tri des images sur EcoTaxa',
         'serial_number': None, 'calibration_date': None, 'matrix': 'plankton',
+        'net_mesh_um': mesh,
         'analytes': analytes, 'groups': {v: GROUP[v] for v in analytes}, 'samples': meta,
         'ecotaxa': eco, 'license': license,
         'description': '\n\n'.join(x for x in (intro, COMMON_VALUES, desc) if x),
@@ -357,7 +360,9 @@ def propose(event_path):
            "Ils seront ajoutés par l'import quotidien quand des images seront validées.\n\n" if skipped else '') +
           "**À vérifier par le validateur** : que cette sortie a bien eu lieu (date, lieu, qui y était), que ces "
           "échantillons sont bien les siens sur EcoTaxa, et que les positions sont plausibles (liens de la carte). "
-          "Une position ou un volume à corriger se règle dans `ecotaxa.fixes` et `ecotaxa.no_volume` du campaign.json.\n\n"
+          "Une position ou un volume à corriger se règle dans `ecotaxa.fixes` et `ecotaxa.no_volume` du campaign.json. "
+          + (f"Maille du filet lue dans la description : {mesh} µm (`net_mesh_um`).\n\n" if mesh else
+             "Maille du filet non trouvée dans la description : à demander, puis à écrire en µm dans `net_mesh_um`.\n\n") +
           f"Les fichiers sont prêts dans `campaigns/{cid}/`. Ensuite, la campagne se met à jour chaque jour avec les "
           "nouvelles images validées sur EcoTaxa.\n")
     output('id', cid)

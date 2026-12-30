@@ -33,6 +33,7 @@ for (const id of new Set(changed.filter(f => f.startsWith('campaigns/')).map(f =
   if (c.kind === 'plankton' && c.converter) {
     // bloc lu par l'import quotidien (tools/import/plankton.py) : il doit rester utilisable
     const e = c.ecotaxa || {}, f = `${d}/campaign.json`;
+    if (c.net_mesh_um != null && !(c.net_mesh_um > 0 && c.net_mesh_um < 2000)) err(f, 'net_mesh_um : maille du filet en µm (un nombre) attendue.');
     if (!Number.isInteger(e.project)) err(f, 'ecotaxa.project doit être le numéro du projet EcoTaxa.');
     if (!Array.isArray(e.samples) || !e.samples.length || e.samples.some(x => typeof x !== 'string' || !x.replace('*', '').trim()))
       err(f, 'ecotaxa.samples doit lister les noms des échantillons sur EcoTaxa (« Nom* » pour tous ceux qui commencent par Nom).');

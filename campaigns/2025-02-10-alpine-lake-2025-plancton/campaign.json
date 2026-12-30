@@ -9,6 +9,7 @@
   "serial_number": null,
   "calibration_date": null,
   "matrix": "plankton",
+  "net_mesh_um": 20,
   "analytes": [
     "asterionella",
     "fragilaria_crotonensis",
