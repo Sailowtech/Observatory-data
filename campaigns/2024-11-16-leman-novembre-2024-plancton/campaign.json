@@ -41,8 +41,8 @@
       "lat": 46.4992,
       "lon": 6.5609,
       "images_total": 472,
-      "images_validated": 319,
-      "organisms_validated": 311,
+      "images_validated": 365,
+      "organisms_validated": 322,
       "volume_filtered_l": null,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.8,
@@ -168,8 +168,8 @@
       "lat": 46.5031,
       "lon": 6.512,
       "images_total": 963,
-      "images_validated": 478,
-      "organisms_validated": 454,
+      "images_validated": 883,
+      "organisms_validated": 579,
       "volume_filtered_l": null,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 4.0,
@@ -180,12 +180,12 @@
             "file": "93393/5370.jpg"
           },
           {
-            "object": 1612000000111,
-            "file": "93393/5478.jpg"
+            "object": 1612000000028,
+            "file": "93393/5395.jpg"
           },
           {
-            "object": 1612000000216,
-            "file": "93393/5583.jpg"
+            "object": 1612000000038,
+            "file": "93393/5405.jpg"
           }
         ],
         "fragilaria_crotonensis": [
@@ -198,8 +198,8 @@
             "file": "93393/5375.jpg"
           },
           {
-            "object": 1612000000010,
-            "file": "93393/5377.jpg"
+            "object": 1612000000009,
+            "file": "93393/5376.jpg"
           }
         ],
         "ceratium": [
@@ -236,12 +236,12 @@
             "file": "93393/5393.jpg"
           },
           {
-            "object": 1612000000126,
-            "file": "93393/5493.jpg"
+            "object": 1612000000032,
+            "file": "93393/5399.jpg"
           },
           {
-            "object": 1612000000148,
-            "file": "93393/5515.jpg"
+            "object": 1612000000039,
+            "file": "93393/5406.jpg"
           }
         ],
         "diatoma_tenuis": [
