@@ -41,6 +41,7 @@ for (const id of new Set(changed.filter(f => f.startsWith('campaigns/')).map(f =
       // une note « tri en cours » (sorting) seule n'a pas besoin de position
       if (!x || typeof x !== 'object' || ((x.lat != null || x.lon != null || !x.sorting) && !(typeof x.lat === 'number' && typeof x.lon === 'number' && Math.abs(x.lat) <= 90 && Math.abs(x.lon) <= 180)))
         err(f, `ecotaxa.fixes.${k} : lat et lon (nombres) attendus.`);
+    if (e.date != null && !(/^\d{4}-\d{2}-\d{2}$/.test(e.date) && !isNaN(Date.parse(e.date)))) err(f, 'ecotaxa.date : jour de la sortie attendu (AAAA-MM-JJ).');
     if (e.no_volume != null && !Array.isArray(e.no_volume)) err(f, 'ecotaxa.no_volume doit être une liste de noms courts d’échantillons.');
   }
   const table = Obs.readTable(fs.readFileSync(path.join(ROOT, d, 'data.csv'), 'utf8'));

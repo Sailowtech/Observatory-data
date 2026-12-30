@@ -1,0 +1,1137 @@
+{
+  "id": "2026-03-22-leman-mars-2026-plancton",
+  "name": "Léman, mars 2026 – plancton au large de Saint-Sulpice (date à confirmer)",
+  "organization": "Sailowtech",
+  "kind": "plankton",
+  "method": "imaging",
+  "converter": "tools/import/plankton.py",
+  "instrument": "PlanktoScope (imagerie), tri des images sur EcoTaxa",
+  "serial_number": null,
+  "calibration_date": null,
+  "matrix": "plankton",
+  "net_mesh_um": null,
+  "analytes": [
+    "asterionella",
+    "fragilaria_crotonensis",
+    "aulacoseira",
+    "diatoma_tenuis",
+    "tabellaria",
+    "dinobryon",
+    "uroglena",
+    "synurales",
+    "ceratium",
+    "gymnodinium",
+    "dinoflagellate_other",
+    "staurastrum",
+    "zooplankton"
+  ],
+  "groups": {
+    "asterionella": "Diatomées",
+    "fragilaria_crotonensis": "Diatomées",
+    "aulacoseira": "Diatomées",
+    "diatoma_tenuis": "Diatomées",
+    "tabellaria": "Diatomées",
+    "dinobryon": "Chrysophycées",
+    "uroglena": "Chrysophycées",
+    "synurales": "Chrysophycées",
+    "ceratium": "Dinoflagellés",
+    "gymnodinium": "Dinoflagellés",
+    "dinoflagellate_other": "Dinoflagellés",
+    "staurastrum": "Algues vertes",
+    "zooplankton": "Zooplancton"
+  },
+  "samples": [
+    {
+      "id": "Kilian 1_1",
+      "ecotaxa_sample": "Kilian sample 1_1",
+      "ecotaxa_sample_id": 16120000019,
+      "time_utc": "2026-03-22T11:42:00Z",
+      "lat": 46.4887,
+      "lon": 6.5692,
+      "images_total": 23033,
+      "images_validated": 5003,
+      "organisms_validated": 2360,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "diatoma_tenuis": [
+          {
+            "object": 1612000057753,
+            "file": "143516/6068.jpg"
+          },
+          {
+            "object": 1612000057773,
+            "file": "143516/6088.jpg"
+          },
+          {
+            "object": 1612000057775,
+            "file": "143516/6090.jpg"
+          }
+        ],
+        "asterionella": [
+          {
+            "object": 1612000057763,
+            "file": "143516/6078.jpg"
+          },
+          {
+            "object": 1612000057811,
+            "file": "143516/6126.jpg"
+          },
+          {
+            "object": 1612000057812,
+            "file": "143516/6127.jpg"
+          }
+        ],
+        "gymnodinium": [
+          {
+            "object": 1612000057767,
+            "file": "143516/6082.jpg"
+          },
+          {
+            "object": 1612000058155,
+            "file": "143516/6470.jpg"
+          },
+          {
+            "object": 1612000058168,
+            "file": "143516/6483.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000057774,
+            "file": "143516/6089.jpg"
+          },
+          {
+            "object": 1612000057795,
+            "file": "143516/6110.jpg"
+          },
+          {
+            "object": 1612000057841,
+            "file": "143516/6156.jpg"
+          }
+        ],
+        "aulacoseira": [
+          {
+            "object": 1612000057829,
+            "file": "143516/6144.jpg"
+          },
+          {
+            "object": 1612000057831,
+            "file": "143516/6146.jpg"
+          },
+          {
+            "object": 1612000057851,
+            "file": "143516/6166.jpg"
+          }
+        ],
+        "dinobryon": [
+          {
+            "object": 1612000057867,
+            "file": "143516/6182.jpg"
+          },
+          {
+            "object": 1612000058012,
+            "file": "143516/6327.jpg"
+          },
+          {
+            "object": 1612000058329,
+            "file": "143516/6644.jpg"
+          }
+        ],
+        "dinoflagellate_other": [
+          {
+            "object": 1612000057890,
+            "file": "143516/6205.jpg"
+          },
+          {
+            "object": 1612000057942,
+            "file": "143516/6257.jpg"
+          },
+          {
+            "object": 1612000058153,
+            "file": "143516/6468.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000057958,
+            "file": "143516/6273.jpg"
+          },
+          {
+            "object": 1612000058825,
+            "file": "143516/7140.jpg"
+          },
+          {
+            "object": 1612000058921,
+            "file": "143516/7236.jpg"
+          }
+        ],
+        "synurales": [
+          {
+            "object": 1612000057969,
+            "file": "143516/6284.jpg"
+          },
+          {
+            "object": 1612000058017,
+            "file": "143516/6332.jpg"
+          },
+          {
+            "object": 1612000058048,
+            "file": "143516/6363.jpg"
+          }
+        ],
+        "uroglena": [
+          {
+            "object": 1612000059227,
+            "file": "143516/7542.jpg"
+          },
+          {
+            "object": 1612000070838,
+            "file": "143687/0069.jpg"
+          },
+          {
+            "object": 1612000074647,
+            "file": "143812/0172.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000062736,
+            "file": "143654/3602.jpg"
+          },
+          {
+            "object": 1612000063283,
+            "file": "143654/4649.jpg"
+          },
+          {
+            "object": 1612000066973,
+            "file": "143686/6141.jpg"
+          }
+        ]
+      },
+      "note": null,
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    },
+    {
+      "id": "Kilian 2_1",
+      "ecotaxa_sample": "Kilian sample 2_1",
+      "ecotaxa_sample_id": 16120000020,
+      "time_utc": "2026-03-22T12:05:00Z",
+      "lat": 46.4862,
+      "lon": 6.574,
+      "images_total": 18974,
+      "images_validated": 574,
+      "organisms_validated": 412,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "aulacoseira": [
+          {
+            "object": 1612000080798,
+            "file": "144286/5280.jpg"
+          },
+          {
+            "object": 1612000080859,
+            "file": "144286/5341.jpg"
+          },
+          {
+            "object": 1612000081072,
+            "file": "144286/5554.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000080820,
+            "file": "144286/5302.jpg"
+          },
+          {
+            "object": 1612000080921,
+            "file": "144286/5403.jpg"
+          },
+          {
+            "object": 1612000081395,
+            "file": "144286/5877.jpg"
+          }
+        ],
+        "asterionella": [
+          {
+            "object": 1612000080886,
+            "file": "144286/5368.jpg"
+          },
+          {
+            "object": 1612000081592,
+            "file": "144286/6074.jpg"
+          },
+          {
+            "object": 1612000081833,
+            "file": "144286/6315.jpg"
+          }
+        ],
+        "dinoflagellate_other": [
+          {
+            "object": 1612000080894,
+            "file": "144286/5376.jpg"
+          },
+          {
+            "object": 1612000081105,
+            "file": "144286/5587.jpg"
+          },
+          {
+            "object": 1612000081445,
+            "file": "144286/5927.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000080900,
+            "file": "144286/5382.jpg"
+          },
+          {
+            "object": 1612000081020,
+            "file": "144286/5502.jpg"
+          },
+          {
+            "object": 1612000081404,
+            "file": "144286/5886.jpg"
+          }
+        ],
+        "synurales": [
+          {
+            "object": 1612000081137,
+            "file": "144286/5619.jpg"
+          },
+          {
+            "object": 1612000081525,
+            "file": "144286/6007.jpg"
+          },
+          {
+            "object": 1612000081556,
+            "file": "144286/6038.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000081438,
+            "file": "144286/5920.jpg"
+          },
+          {
+            "object": 1612000081485,
+            "file": "144286/5967.jpg"
+          },
+          {
+            "object": 1612000081916,
+            "file": "144286/6398.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000082679,
+            "file": "144286/7161.jpg"
+          }
+        ],
+        "dinobryon": [
+          {
+            "object": 1612000083175,
+            "file": "144286/7657.jpg"
+          },
+          {
+            "object": 1612000084792,
+            "file": "144286/9274.jpg"
+          },
+          {
+            "object": 1612000085729,
+            "file": "144287/0211.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000084461,
+            "file": "144286/8943.jpg"
+          },
+          {
+            "object": 1612000087260,
+            "file": "144287/1742.jpg"
+          },
+          {
+            "object": 1612000091290,
+            "file": "144287/5772.jpg"
+          }
+        ],
+        "gymnodinium": [
+          {
+            "object": 1612000088359,
+            "file": "144287/2841.jpg"
+          },
+          {
+            "object": 1612000093803,
+            "file": "144287/8367.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000089185,
+            "file": "144287/3667.jpg"
+          }
+        ],
+        "uroglena": [
+          {
+            "object": 1612000095105,
+            "file": "144287/9669.jpg"
+          },
+          {
+            "object": 1612000095409,
+            "file": "144287/9973.jpg"
+          },
+          {
+            "object": 1612000096067,
+            "file": "144288/0631.jpg"
+          }
+        ]
+      },
+      "note": null,
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    },
+    {
+      "id": "Kilian 3_1",
+      "ecotaxa_sample": "Kilian sample 3_1",
+      "ecotaxa_sample_id": 16120000021,
+      "time_utc": "2026-03-22T12:17:00Z",
+      "lat": 46.4815,
+      "lon": 6.5863,
+      "images_total": 25521,
+      "images_validated": 337,
+      "organisms_validated": 268,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "dinoflagellate_other": [
+          {
+            "object": 1612000099970,
+            "file": "144288/4578.jpg"
+          },
+          {
+            "object": 1612000100329,
+            "file": "144288/4937.jpg"
+          },
+          {
+            "object": 1612000100854,
+            "file": "144288/5462.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000100107,
+            "file": "144288/4715.jpg"
+          },
+          {
+            "object": 1612000101043,
+            "file": "144288/5651.jpg"
+          },
+          {
+            "object": 1612000102407,
+            "file": "144288/7015.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000100178,
+            "file": "144288/4786.jpg"
+          },
+          {
+            "object": 1612000101342,
+            "file": "144288/5950.jpg"
+          },
+          {
+            "object": 1612000101454,
+            "file": "144288/6062.jpg"
+          }
+        ],
+        "asterionella": [
+          {
+            "object": 1612000100463,
+            "file": "144288/5071.jpg"
+          },
+          {
+            "object": 1612000100607,
+            "file": "144288/5215.jpg"
+          },
+          {
+            "object": 1612000101156,
+            "file": "144288/5764.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000100623,
+            "file": "144288/5231.jpg"
+          },
+          {
+            "object": 1612000101846,
+            "file": "144288/6454.jpg"
+          },
+          {
+            "object": 1612000103009,
+            "file": "144288/7617.jpg"
+          }
+        ],
+        "gymnodinium": [
+          {
+            "object": 1612000100960,
+            "file": "144288/5568.jpg"
+          }
+        ],
+        "synurales": [
+          {
+            "object": 1612000101297,
+            "file": "144288/5905.jpg"
+          },
+          {
+            "object": 1612000101602,
+            "file": "144288/6210.jpg"
+          },
+          {
+            "object": 1612000101988,
+            "file": "144288/6596.jpg"
+          }
+        ],
+        "aulacoseira": [
+          {
+            "object": 1612000101906,
+            "file": "144288/6514.jpg"
+          },
+          {
+            "object": 1612000102094,
+            "file": "144288/6702.jpg"
+          },
+          {
+            "object": 1612000102245,
+            "file": "144288/6853.jpg"
+          }
+        ],
+        "uroglena": [
+          {
+            "object": 1612000107441,
+            "file": "144289/2049.jpg"
+          }
+        ],
+        "dinobryon": [
+          {
+            "object": 1612000112267,
+            "file": "144289/6875.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000117797,
+            "file": "144290/2426.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000119143,
+            "file": "144290/3772.jpg"
+          },
+          {
+            "object": 1612000123565,
+            "file": "144290/8194.jpg"
+          }
+        ]
+      },
+      "note": "Latitude corrigée : EcoTaxa indique 46,0000 N, un point hors du lac. La latitude 46,4815 N est estimée entre les échantillons 2 et 4 ; la longitude est celle d'EcoTaxa.",
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    },
+    {
+      "id": "Kilian 4_1",
+      "ecotaxa_sample": "Kilian sample 4_1",
+      "ecotaxa_sample_id": 16120000022,
+      "time_utc": "2026-03-22T12:29:00Z",
+      "lat": 46.4762,
+      "lon": 6.6,
+      "images_total": 16193,
+      "images_validated": 235,
+      "organisms_validated": 166,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "diatoma_tenuis": [
+          {
+            "object": 1612000125328,
+            "file": "144291/0015.jpg"
+          },
+          {
+            "object": 1612000125539,
+            "file": "144291/0226.jpg"
+          },
+          {
+            "object": 1612000125683,
+            "file": "144291/0370.jpg"
+          }
+        ],
+        "synurales": [
+          {
+            "object": 1612000125377,
+            "file": "144291/0064.jpg"
+          },
+          {
+            "object": 1612000125399,
+            "file": "144291/0086.jpg"
+          },
+          {
+            "object": 1612000125625,
+            "file": "144291/0312.jpg"
+          }
+        ],
+        "dinoflagellate_other": [
+          {
+            "object": 1612000125435,
+            "file": "144291/0122.jpg"
+          },
+          {
+            "object": 1612000125501,
+            "file": "144291/0188.jpg"
+          },
+          {
+            "object": 1612000125700,
+            "file": "144291/0387.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000125436,
+            "file": "144291/0123.jpg"
+          },
+          {
+            "object": 1612000125467,
+            "file": "144291/0154.jpg"
+          },
+          {
+            "object": 1612000125478,
+            "file": "144291/0165.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000125549,
+            "file": "144291/0236.jpg"
+          }
+        ],
+        "dinobryon": [
+          {
+            "object": 1612000125660,
+            "file": "144291/0347.jpg"
+          },
+          {
+            "object": 1612000125965,
+            "file": "144291/0652.jpg"
+          },
+          {
+            "object": 1612000126179,
+            "file": "144291/0866.jpg"
+          }
+        ],
+        "tabellaria": [
+          {
+            "object": 1612000126661,
+            "file": "144291/1348.jpg"
+          }
+        ],
+        "aulacoseira": [
+          {
+            "object": 1612000129502,
+            "file": "144291/4189.jpg"
+          },
+          {
+            "object": 1612000133982,
+            "file": "144291/8753.jpg"
+          },
+          {
+            "object": 1612000141149,
+            "file": "144292/5920.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000135014,
+            "file": "144291/9785.jpg"
+          },
+          {
+            "object": 1612000135059,
+            "file": "144291/9830.jpg"
+          },
+          {
+            "object": 1612000137325,
+            "file": "144292/2096.jpg"
+          }
+        ],
+        "uroglena": [
+          {
+            "object": 1612000137229,
+            "file": "144292/2000.jpg"
+          }
+        ]
+      },
+      "note": null,
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    },
+    {
+      "id": "Kilian 5_1",
+      "ecotaxa_sample": "Kilian sample 5_1",
+      "ecotaxa_sample_id": 16120000023,
+      "time_utc": "2026-03-22T12:38:00Z",
+      "lat": 46.4747,
+      "lon": 6.6057,
+      "images_total": 17870,
+      "images_validated": 36,
+      "organisms_validated": 33,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "dinoflagellate_other": [
+          {
+            "object": 1612000142394,
+            "file": "144292/7278.jpg"
+          },
+          {
+            "object": 1612000142420,
+            "file": "144292/7304.jpg"
+          },
+          {
+            "object": 1612000142494,
+            "file": "144292/7378.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000142515,
+            "file": "144292/7399.jpg"
+          },
+          {
+            "object": 1612000142820,
+            "file": "144292/7704.jpg"
+          },
+          {
+            "object": 1612000143020,
+            "file": "144292/7904.jpg"
+          }
+        ],
+        "fragilaria_crotonensis": [
+          {
+            "object": 1612000144186,
+            "file": "144292/9070.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000145187,
+            "file": "144293/0071.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000157634,
+            "file": "144294/2518.jpg"
+          }
+        ]
+      },
+      "note": null,
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    },
+    {
+      "id": "Kilian 6_1",
+      "ecotaxa_sample": "Kilian sample 6_1",
+      "ecotaxa_sample_id": 16120000024,
+      "time_utc": "2026-03-22T13:32:00Z",
+      "lat": 46.475,
+      "lon": 6.619,
+      "images_total": 9120,
+      "images_validated": 23,
+      "organisms_validated": 20,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "dinoflagellate_other": [
+          {
+            "object": 1612000160177,
+            "file": "144294/5212.jpg"
+          },
+          {
+            "object": 1612000160195,
+            "file": "144294/5230.jpg"
+          },
+          {
+            "object": 1612000160931,
+            "file": "144294/5983.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000160502,
+            "file": "144294/5554.jpg"
+          },
+          {
+            "object": 1612000163613,
+            "file": "144294/8665.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000163004,
+            "file": "144294/8056.jpg"
+          }
+        ]
+      },
+      "note": null,
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    },
+    {
+      "id": "Kilian 7_1",
+      "ecotaxa_sample": "Kilian sample 7_1",
+      "ecotaxa_sample_id": 16120000025,
+      "time_utc": "2026-03-22T13:44:00Z",
+      "lat": 46.4732,
+      "lon": 6.6192,
+      "images_total": 13393,
+      "images_validated": 29,
+      "organisms_validated": 23,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "dinoflagellate_other": [
+          {
+            "object": 1612000169259,
+            "file": "144334/8477.jpg"
+          },
+          {
+            "object": 1612000169978,
+            "file": "144334/9196.jpg"
+          },
+          {
+            "object": 1612000170667,
+            "file": "144334/9885.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000170944,
+            "file": "144335/0162.jpg"
+          },
+          {
+            "object": 1612000175580,
+            "file": "144335/4798.jpg"
+          },
+          {
+            "object": 1612000179517,
+            "file": "144335/8735.jpg"
+          }
+        ],
+        "gymnodinium": [
+          {
+            "object": 1612000171695,
+            "file": "144335/0913.jpg"
+          }
+        ],
+        "uroglena": [
+          {
+            "object": 1612000176200,
+            "file": "144335/5418.jpg"
+          },
+          {
+            "object": 1612000180691,
+            "file": "144335/9909.jpg"
+          }
+        ]
+      },
+      "note": null,
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    },
+    {
+      "id": "Kilian 8_1",
+      "ecotaxa_sample": "Kilian sample 8_1",
+      "ecotaxa_sample_id": 16120000026,
+      "time_utc": "2026-03-22T13:55:00Z",
+      "lat": 46.4698,
+      "lon": 6.6283,
+      "images_total": 10247,
+      "images_validated": 83,
+      "organisms_validated": 68,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "dinoflagellate_other": [
+          {
+            "object": 1612000182488,
+            "file": "144336/7399.jpg"
+          },
+          {
+            "object": 1612000182587,
+            "file": "144336/7498.jpg"
+          },
+          {
+            "object": 1612000182637,
+            "file": "144336/7548.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000182855,
+            "file": "144336/7766.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000184079,
+            "file": "144336/8990.jpg"
+          },
+          {
+            "object": 1612000189172,
+            "file": "144337/4083.jpg"
+          },
+          {
+            "object": 1612000190613,
+            "file": "144337/5524.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000185142,
+            "file": "144337/0053.jpg"
+          }
+        ]
+      },
+      "note": null,
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    },
+    {
+      "id": "Kilian 9_1",
+      "ecotaxa_sample": "Kilian sample 9_1",
+      "ecotaxa_sample_id": 16120000027,
+      "time_utc": "2026-03-22T14:07:00Z",
+      "lat": 46.4667,
+      "lon": 6.61,
+      "images_total": 10270,
+      "images_validated": 55,
+      "organisms_validated": 51,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "dinoflagellate_other": [
+          {
+            "object": 1612000192184,
+            "file": "144356/4148.jpg"
+          },
+          {
+            "object": 1612000192248,
+            "file": "144356/4212.jpg"
+          },
+          {
+            "object": 1612000192788,
+            "file": "144356/4752.jpg"
+          }
+        ],
+        "gymnodinium": [
+          {
+            "object": 1612000192305,
+            "file": "144356/4269.jpg"
+          },
+          {
+            "object": 1612000202214,
+            "file": "144357/4178.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000192545,
+            "file": "144356/4509.jpg"
+          },
+          {
+            "object": 1612000196537,
+            "file": "144356/8501.jpg"
+          },
+          {
+            "object": 1612000198560,
+            "file": "144357/0524.jpg"
+          }
+        ]
+      },
+      "note": null,
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    },
+    {
+      "id": "Kilian 10_1",
+      "ecotaxa_sample": "Kilian sample 10_1",
+      "ecotaxa_sample_id": 16120000028,
+      "time_utc": "2026-03-22T14:17:00Z",
+      "lat": 46.4587,
+      "lon": 6.6072,
+      "images_total": 27789,
+      "images_validated": 50,
+      "organisms_validated": 45,
+      "volume_filtered_l": null,
+      "net_opening_mm": null,
+      "boat_speed_kn": null,
+      "images": {
+        "dinoflagellate_other": [
+          {
+            "object": 1612000202947,
+            "file": "144357/8041.jpg"
+          },
+          {
+            "object": 1612000203108,
+            "file": "144357/8202.jpg"
+          },
+          {
+            "object": 1612000203262,
+            "file": "144357/8356.jpg"
+          }
+        ],
+        "ceratium": [
+          {
+            "object": 1612000206502,
+            "file": "144358/1596.jpg"
+          }
+        ],
+        "staurastrum": [
+          {
+            "object": 1612000207151,
+            "file": "144358/2245.jpg"
+          },
+          {
+            "object": 1612000216451,
+            "file": "144359/1545.jpg"
+          }
+        ],
+        "synurales": [
+          {
+            "object": 1612000225562,
+            "file": "144360/0656.jpg"
+          }
+        ]
+      },
+      "note": null,
+      "sorting": {
+        "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+        "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+      }
+    }
+  ],
+  "ecotaxa": {
+    "project": 16120,
+    "url": "https://ecotaxa.obs-vlfr.fr/prj/16120",
+    "vault": "https://ecotaxa.obs-vlfr.fr/vault/",
+    "samples": [
+      "Kilian sample *"
+    ],
+    "label": "Kilian",
+    "date": "2026-03-22",
+    "fixes": {
+      "Kilian 1_1": {
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      },
+      "Kilian 2_1": {
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      },
+      "Kilian 3_1": {
+        "lat": 46.4815,
+        "lon": 6.5863,
+        "note": "Latitude corrigée : EcoTaxa indique 46,0000 N, un point hors du lac. La latitude 46,4815 N est estimée entre les échantillons 2 et 4 ; la longitude est celle d'EcoTaxa.",
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      },
+      "Kilian 4_1": {
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      },
+      "Kilian 5_1": {
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      },
+      "Kilian 6_1": {
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      },
+      "Kilian 7_1": {
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      },
+      "Kilian 8_1": {
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      },
+      "Kilian 9_1": {
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      },
+      "Kilian 10_1": {
+        "sorting": {
+          "fr": "seule une petite partie des images est vérifiée, sans doute surtout certaines catégories. Les parts sont provisoires et vont beaucoup changer.",
+          "en": "only a small part of the images has been checked, probably some categories more than others. The shares are provisional and will change a lot."
+        }
+      }
+    },
+    "no_volume": []
+  },
+  "license": "CC BY 4.0",
+  "description": "Plancton récolté sur le Léman, du large de Saint-Sulpice vers le milieu du lac, depuis le bateau « Luc », puis photographié au PlanktoScope : 10 échantillons (« Kilian sample 1_1 » à « 10_1 » sur EcoTaxa, projet Sailowtech_Lake, n° 16120).\n\nDate à confirmer : EcoTaxa indique le 22 mars 2016. L'année est corrigée en 2026, car les images portent des dates du 22 au 24 avril 2026 ; 2016 est probablement une faute de frappe. Les heures sont celles d'EcoTaxa.\n\nPosition corrigée : l'échantillon 3 est à 46,0000 N, 6,5863 E sur EcoTaxa, hors du lac. Sa latitude est remplacée par 46,4815 N, estimée entre les échantillons 2 et 4 ; elle est donc approximative.\n\nFilet : la maille n'est pas connue, ni l'ouverture ni le volume filtré. La comparaison avec les autres sorties est donc à faire avec prudence.\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.\n\nLe tri est à peine commencé, sauf pour l'échantillon 1 : les parts sont provisoires et vont beaucoup changer.",
+  "submitted_by": null,
+  "submitted_at": "2026-12-30T00:00:00Z",
+  "issue": null,
+  "raw_file": null,
+  "original_name": null,
+  "checks": []
+}

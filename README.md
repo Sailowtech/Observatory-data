@@ -269,8 +269,9 @@ block of its `campaign.json`, written by people and editable by validators in a 
 - `label`: shown before the short name (the sample name without that common start): `Bret 1`.
 - `fixes`: corrected positions, by short name, or `sorting` (`{ "fr": "…", "en": "…" }`), a warning shown
   on the site while an unfinished sorting makes the shares misleading; `no_volume`: filtered volumes from EcoTaxa set aside.
+- `date`: the real day of the outing (`YYYY-MM-DD`), when the one on EcoTaxa is wrong; the times are kept.
 
-Next to that block, `net_mesh_um` is the mesh of the net in µm. The site shows it in a small bubble on each ring of the map: two outings
+Next to that block, `net_mesh_um` is the mesh of the net in µm (`null` if unknown). The site shows it in a small bubble on each ring of the map: two outings
 made with different nets do not catch the same organisms.
 
 The script only rewrites the samples, taxa and `data.csv`; the name, description, licence and this

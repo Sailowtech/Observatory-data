@@ -14,6 +14,7 @@ Chaque campagne de plancton décrit elle-même ses échantillons, dans le bloc �
     label      texte mis devant le nom court affiché (le nom moins le début commun), ex. « Bret »
     fixes      corrections de position : {"G2": {"lat": .., "lon": .., "note": ".."}}
                ou tri inachevé, affiché en avertissement : {"Bret 3": {"sorting": {"fr": "..", "en": ".."}}}
+    date       vrai jour de la sortie (AAAA-MM-JJ) quand celui d'EcoTaxa est faux ; les heures sont gardées
     no_volume  échantillons dont le volume filtré d'EcoTaxa est écarté
 Ce bloc, le nom, la description et la licence sont écrits par une personne (formulaire « Proposer une
 campagne de plancton », puis relecture d'un validateur) ; le script ne réécrit que les échantillons, les
@@ -152,7 +153,7 @@ def build(eco):
         st = stats[s['sampleid']]
         total = st['nb_validated'] + st['nb_predicted'] + st['nb_dubious'] + st.get('nb_unclassified', 0)
         first = min((o['date'], o['time'] or '00:00:00') for o in V)
-        tu = swiss_to_utc(*first).strftime('%Y-%m-%dT%H:%M:%SZ')
+        tu = swiss_to_utc(eco.get('date') or first[0], first[1]).strftime('%Y-%m-%dT%H:%M:%SZ')
         sid = short_name(s['orig_id'], eco)
         fx = fixes.get(sid) or {}
         lat, lon, note = fx.get('lat', d['latitude']), fx.get('lon', d['longitude']), fx.get('note')
