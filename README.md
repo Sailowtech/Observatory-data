@@ -270,7 +270,7 @@ block of its `campaign.json`, written by people and editable by validators in a 
 - `fixes`: corrected positions, by short name, or `sorting` (`{ "fr": "…", "en": "…" }`), a warning shown
   on the site while an unfinished sorting makes the shares misleading; `no_volume`: filtered volumes from EcoTaxa set aside.
 
-Next to that block, `net_mesh_um` is the mesh of the net in µm. The site writes it under the rings of the map: two outings
+Next to that block, `net_mesh_um` is the mesh of the net in µm. The site shows it in a small bubble on each ring of the map: two outings
 made with different nets do not catch the same organisms.
 
 The script only rewrites the samples, taxa and `data.csv`; the name, description, licence and this
