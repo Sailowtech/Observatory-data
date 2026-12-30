@@ -13,9 +13,11 @@
   "analytes": [
     "asterionella",
     "fragilaria_crotonensis",
+    "aulacoseira",
     "diatoma",
     "diatoma_tenuis",
     "tabellaria",
+    "pennales",
     "dinobryon",
     "mallomonas",
     "ceratium",
@@ -25,9 +27,11 @@
   "groups": {
     "asterionella": "Diatomées",
     "fragilaria_crotonensis": "Diatomées",
+    "aulacoseira": "Diatomées",
     "diatoma": "Diatomées",
     "diatoma_tenuis": "Diatomées",
     "tabellaria": "Diatomées",
+    "pennales": "Diatomées",
     "dinobryon": "Chrysophycées",
     "mallomonas": "Chrysophycées",
     "ceratium": "Dinoflagellés",
@@ -43,8 +47,8 @@
       "lat": 46.5102,
       "lon": 6.5974,
       "images_total": 3028,
-      "images_validated": 2480,
-      "organisms_validated": 2472,
+      "images_validated": 2531,
+      "organisms_validated": 2523,
       "volume_filtered_l": 28531.0,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.15,
@@ -59,8 +63,8 @@
             "file": "95911/6569.jpg"
           },
           {
-            "object": 1612000035987,
-            "file": "95911/6571.jpg"
+            "object": 1612000035986,
+            "file": "95911/6570.jpg"
           }
         ],
         "fragilaria_crotonensis": [
@@ -89,6 +93,20 @@
           {
             "object": 1612000036064,
             "file": "95911/6648.jpg"
+          }
+        ],
+        "aulacoseira": [
+          {
+            "object": 1612000036030,
+            "file": "95911/6614.jpg"
+          },
+          {
+            "object": 1612000036037,
+            "file": "95911/6621.jpg"
+          },
+          {
+            "object": 1612000036386,
+            "file": "95911/8270.jpg"
           }
         ],
         "tabellaria": [
@@ -814,8 +832,8 @@
       "lat": 46.4242,
       "lon": 6.8776,
       "images_total": 5337,
-      "images_validated": 1865,
-      "organisms_validated": 1792,
+      "images_validated": 2258,
+      "organisms_validated": 2185,
       "volume_filtered_l": 34646.0,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.5,
@@ -848,6 +866,20 @@
             "file": "95448/0657.jpg"
           }
         ],
+        "diatoma": [
+          {
+            "object": 1612000026352,
+            "file": "95448/2010.jpg"
+          },
+          {
+            "object": 1612000026426,
+            "file": "95448/2084.jpg"
+          },
+          {
+            "object": 1612000026632,
+            "file": "95448/2390.jpg"
+          }
+        ],
         "tabellaria": [
           {
             "object": 1612000026359,
@@ -868,26 +900,36 @@
             "file": "95448/2043.jpg"
           },
           {
-            "object": 1612000027930,
-            "file": "95448/3188.jpg"
+            "object": 1612000026473,
+            "file": "95448/2131.jpg"
           },
           {
-            "object": 1612000028002,
-            "file": "95448/3260.jpg"
+            "object": 1612000027419,
+            "file": "95448/1877.jpg"
           }
         ],
-        "diatoma": [
+        "aulacoseira": [
           {
-            "object": 1612000026632,
-            "file": "95448/2390.jpg"
+            "object": 1612000026415,
+            "file": "95448/2073.jpg"
           },
           {
-            "object": 1612000027068,
-            "file": "95448/3026.jpg"
+            "object": 1612000026811,
+            "file": "95448/2669.jpg"
           },
           {
-            "object": 1612000027073,
-            "file": "95448/3031.jpg"
+            "object": 1612000027697,
+            "file": "95448/2655.jpg"
+          }
+        ],
+        "pennales": [
+          {
+            "object": 1612000027022,
+            "file": "95448/2980.jpg"
+          },
+          {
+            "object": 1612000032164,
+            "file": "95448/7422.jpg"
           }
         ],
         "ceratium": [
@@ -908,6 +950,12 @@
           {
             "object": 1612000031117,
             "file": "95448/6375.jpg"
+          }
+        ],
+        "zooplankton": [
+          {
+            "object": 1612000032647,
+            "file": "95448/7905.jpg"
           }
         ]
       },
@@ -1042,8 +1090,8 @@
       "lat": 46.4588,
       "lon": 6.8329,
       "images_total": 3548,
-      "images_validated": 2785,
-      "organisms_validated": 2752,
+      "images_validated": 2841,
+      "organisms_validated": 2808,
       "volume_filtered_l": 113342.0,
       "net_opening_mm": 320.0,
       "boat_speed_kn": null,
@@ -1082,12 +1130,12 @@
             "file": "93780/5639.jpg"
           },
           {
-            "object": 1612000009886,
-            "file": "93780/7470.jpg"
+            "object": 1612000009809,
+            "file": "93780/7393.jpg"
           },
           {
-            "object": 1612000009965,
-            "file": "93780/7549.jpg"
+            "object": 1612000009815,
+            "file": "93780/7399.jpg"
           }
         ],
         "diatoma_tenuis": [
@@ -1130,6 +1178,20 @@
           {
             "object": 1612000010713,
             "file": "93780/8897.jpg"
+          }
+        ],
+        "aulacoseira": [
+          {
+            "object": 1612000010719,
+            "file": "93780/8903.jpg"
+          },
+          {
+            "object": 1612000010796,
+            "file": "93780/9080.jpg"
+          },
+          {
+            "object": 1612000010798,
+            "file": "93780/9082.jpg"
           }
         ],
         "tabellaria": [
