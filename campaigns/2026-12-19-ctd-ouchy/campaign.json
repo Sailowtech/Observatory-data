@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-19-ctd-ouchy",
+  "name": "CTD Ouchy",
+  "organization": "Sailowtech",
+  "kind": "profile",
+  "instrument": "CTD Sailowtech TEST2",
+  "serial_number": null,
+  "calibration_date": "2026-12-19",
+  "license": "CC BY 4.0",
+  "description": "Pas de vent",
+  "submitted_by": "saraaa-dive",
+  "submitted_at": "2026-12-30T18:51:42Z",
+  "issue": 4,
+  "raw_file": "original.csv",
+  "original_name": null,
+  "checks": [
+    {
+      "level": "ok",
+      "text": "Format standard reconnu : 28 mesures."
+    },
+    {
+      "level": "ok",
+      "text": "Dates : 19 déc. 2026, 10:10 UTC → 19 déc. 2026, 10:16 UTC."
+    },
+    {
+      "level": "ok",
+      "text": "1 position(s), toutes dans une zone connue (Léman)."
+    },
+    {
+      "level": "ok",
+      "text": "Variables et unités conformes : température de l’eau, conductivité."
+    },
+    {
+      "level": "ok",
+      "text": "Étalonné 0 mois avant les mesures."
+    },
+    {
+      "level": "ok",
+      "text": "Licence CC BY 4.0 : réutilisation libre avec citation."
+    }
+  ]
+}
