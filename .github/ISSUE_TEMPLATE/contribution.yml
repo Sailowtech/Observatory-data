@@ -29,14 +29,14 @@ body:
     attributes: { label: Numéro de série }
   - type: input
     id: etalonnage
-    attributes: { label: Dernier étalonnage, description: "Date au format AAAA-MM-JJ", placeholder: 2026-06-20 }
+    attributes: { label: Dernier étalonnage, description: "Date au format AAAA-MM-JJ", placeholder: "2026-06-20" }
     validations: { required: true }
   - type: input
     id: licence
     attributes: { label: Licence, description: "CC BY 4.0 (citer la source) ou CC0 1.0 (aucune condition)", value: CC BY 4.0 }
   - type: textarea
     id: description
-    attributes: { label: Description, description: Conditions de mesure, météo, remarques. }
+    attributes: { label: Description, description: "Conditions de mesure, météo, remarques." }
   - type: input
     id: lat
     attributes: { label: Latitude par défaut, description: "Seulement si le fichier n’a pas de position. Degrés décimaux.", placeholder: "46.4880" }
