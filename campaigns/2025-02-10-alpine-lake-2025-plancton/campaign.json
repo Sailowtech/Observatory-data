@@ -40,7 +40,7 @@
   },
   "samples": [
     {
-      "id": "A.1.1",
+      "id": "Léman 25-1",
       "ecotaxa_sample": "AL2_2025_A.1.1",
       "ecotaxa_sample_id": 16120000015,
       "time_utc": "2025-02-10T10:10:00Z",
@@ -155,7 +155,7 @@
       "note": null
     },
     {
-      "id": "E2",
+      "id": "Léman 25-2",
       "ecotaxa_sample": "Leman feb_E2",
       "ecotaxa_sample_id": 16120000008,
       "time_utc": "2025-02-11T13:13:00Z",
@@ -248,7 +248,7 @@
       "note": null
     },
     {
-      "id": "E1",
+      "id": "Léman 25-3",
       "ecotaxa_sample": "Leman feb_E1",
       "ecotaxa_sample_id": 16120000007,
       "time_utc": "2025-02-11T14:13:00Z",
@@ -343,7 +343,7 @@
       "note": null
     },
     {
-      "id": "D.3.1",
+      "id": "Léman 25-4",
       "ecotaxa_sample": "AL2_2025_D.3.1",
       "ecotaxa_sample_id": 16120000003,
       "time_utc": "2025-02-12T10:05:00Z",
@@ -442,7 +442,7 @@
       "note": null
     },
     {
-      "id": "D3",
+      "id": "Léman 25-5",
       "ecotaxa_sample": "Leman feb_D3",
       "ecotaxa_sample_id": 16120000012,
       "time_utc": "2025-02-12T10:56:00Z",
@@ -545,7 +545,7 @@
       "note": null
     },
     {
-      "id": "D2.2",
+      "id": "Léman 25-6",
       "ecotaxa_sample": "Leman feb_D2.2",
       "ecotaxa_sample_id": 16120000011,
       "time_utc": "2025-02-12T14:33:00Z",
@@ -614,7 +614,7 @@
       "note": null
     },
     {
-      "id": "D1",
+      "id": "Léman 25-7",
       "ecotaxa_sample": "Leman feb_D1",
       "ecotaxa_sample_id": 16120000004,
       "time_utc": "2025-02-12T15:19:00Z",
@@ -687,7 +687,7 @@
       "note": null
     },
     {
-      "id": "D4",
+      "id": "Léman 25-8",
       "ecotaxa_sample": "Leman feb_D4",
       "ecotaxa_sample_id": 16120000005,
       "time_utc": "2025-02-12T16:12:00Z",
@@ -746,7 +746,7 @@
       "note": null
     },
     {
-      "id": "D5.1",
+      "id": "Léman 25-9",
       "ecotaxa_sample": "Leman feb_D5.1",
       "ecotaxa_sample_id": 16120000013,
       "time_utc": "2025-02-13T09:38:00Z",
@@ -825,7 +825,7 @@
       "note": null
     },
     {
-      "id": "F4.2",
+      "id": "Léman 25-10",
       "ecotaxa_sample": "Leman feb_F4.2",
       "ecotaxa_sample_id": 16120000014,
       "time_utc": "2025-02-13T11:03:00Z",
@@ -962,7 +962,7 @@
       "note": null
     },
     {
-      "id": "C3",
+      "id": "Léman 25-11",
       "ecotaxa_sample": "Leman feb_C3",
       "ecotaxa_sample_id": 16120000010,
       "time_utc": "2025-02-14T11:02:00Z",
@@ -1083,7 +1083,7 @@
       "note": null
     },
     {
-      "id": "C1",
+      "id": "Léman 25-12",
       "ecotaxa_sample": "Leman feb_C1",
       "ecotaxa_sample_id": 16120000009,
       "time_utc": "2025-02-14T13:34:00Z",
@@ -1212,7 +1212,7 @@
       "note": null
     },
     {
-      "id": "G2",
+      "id": "Léman 25-13",
       "ecotaxa_sample": "Leman feb_G2",
       "ecotaxa_sample_id": 16120000006,
       "time_utc": "2025-02-15T14:31:00Z",
@@ -1305,16 +1305,31 @@
       "Leman feb_*",
       "AL2_2025_*"
     ],
-    "label": null,
+    "label": "Léman 25",
+    "names": {
+      "AL2_2025_A.1.1": "Léman 25-1",
+      "Leman feb_E2": "Léman 25-2",
+      "Leman feb_E1": "Léman 25-3",
+      "AL2_2025_D.3.1": "Léman 25-4",
+      "Leman feb_D3": "Léman 25-5",
+      "Leman feb_D2.2": "Léman 25-6",
+      "Leman feb_D1": "Léman 25-7",
+      "Leman feb_D4": "Léman 25-8",
+      "Leman feb_D5.1": "Léman 25-9",
+      "Leman feb_F4.2": "Léman 25-10",
+      "Leman feb_C3": "Léman 25-11",
+      "Leman feb_C1": "Léman 25-12",
+      "Leman feb_G2": "Léman 25-13"
+    },
     "fixes": {
-      "G2": {
+      "Léman 25-13": {
         "lat": 46.4586162,
         "lon": 6.6465089,
         "note": "Position de fin du trait : celle du début (46.27013, 6.43683 dans la fiche de terrain, 46.2701, 6.4268 sur EcoTaxa) tombe à terre, sous Thonon, faute de frappe probable. Volume filtré non donné : celui d'EcoTaxa (2 165 m³) vient de cette position fausse."
       }
     },
     "no_volume": [
-      "G2"
+      "Léman 25-13"
     ]
   },
   "license": "CC BY 4.0",

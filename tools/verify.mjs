@@ -37,6 +37,9 @@ for (const id of new Set(changed.filter(f => f.startsWith('campaigns/')).map(f =
     if (!Number.isInteger(e.project)) err(f, 'ecotaxa.project doit être le numéro du projet EcoTaxa.');
     if (!Array.isArray(e.samples) || !e.samples.length || e.samples.some(x => typeof x !== 'string' || !x.replace('*', '').trim()))
       err(f, 'ecotaxa.samples doit lister les noms des échantillons sur EcoTaxa (« Nom* » pour tous ceux qui commencent par Nom).');
+    const names = Object.values(e.names || {});
+    if (names.some(x => typeof x !== 'string' || !x.trim()) || new Set(names).size < names.length)
+      err(f, 'ecotaxa.names : un nom affiché différent pour chaque échantillon attendu.');
     for (const [k, x] of Object.entries(e.fixes || {}))
       // une note « tri en cours » (sorting) seule n'a pas besoin de position
       if (!x || typeof x !== 'object' || ((x.lat != null || x.lon != null || !x.sorting) && !(typeof x.lat === 'number' && typeof x.lon === 'number' && Math.abs(x.lat) <= 90 && Math.abs(x.lon) <= 180)))

@@ -12,8 +12,10 @@ Chaque campagne de plancton décrit elle-même ses échantillons, dans le bloc �
     project    n° du projet EcoTaxa
     samples    noms des échantillons sur EcoTaxa ; « Nom* » = tous ceux qui commencent par « Nom »
     label      texte mis devant le nom court affiché (le nom moins le début commun), ex. « Bret »
-    fixes      corrections de position : {"G2": {"lat": .., "lon": .., "note": ".."}}
-               ou tri inachevé, affiché en avertissement : {"Bret 3": {"sorting": {"fr": "..", "en": ".."}}}
+    names      noms affichés, un par échantillon : {"Lake_Bret_1": "Bret 25-1"} (lac, année, numéro dans l'année) ;
+               sans nom ici, c'est label + reste du nom EcoTaxa
+    fixes      par nom affiché, corrections de position : {"Léman 25-13": {"lat": .., "lon": .., "note": ".."}}
+               ou tri inachevé, affiché en avertissement : {"Bret 25-3": {"sorting": {"fr": "..", "en": ".."}}}
     date       vrai jour de la sortie (AAAA-MM-JJ) quand celui d'EcoTaxa est faux ; les heures sont gardées
     no_volume  échantillons dont le volume filtré d'EcoTaxa est écarté
 Ce bloc, le nom, la description et la licence sont écrits par une personne (formulaire « Proposer une
@@ -111,6 +113,8 @@ def match(name, patterns):
 
 
 def short_name(name, eco):
+    if name in (eco.get('names') or {}):
+        return eco['names'][name]
     rest = match(name, eco['samples'])
     label = (eco.get('label') or '').strip()
     if not rest:
@@ -155,6 +159,8 @@ def build(eco):
         first = min((o['date'], o['time'] or '00:00:00') for o in V)
         tu = swiss_to_utc(eco.get('date') or first[0], first[1]).strftime('%Y-%m-%dT%H:%M:%SZ')
         sid = short_name(s['orig_id'], eco)
+        if any(m['id'] == sid for m in meta):
+            raise Problem(f"deux échantillons s'appellent « {sid} » : changez ecotaxa.names dans campaign.json")
         fx = fixes.get(sid) or {}
         lat, lon, note = fx.get('lat', d['latitude']), fx.get('lon', d['longitude']), fx.get('note')
         if lat is None or lon is None:
@@ -296,7 +302,7 @@ def propose(event_path):
         errors.append('« * » seul prendrait tout le projet : donnez le début du nom des échantillons, par exemple « Lake_Bret_* ».')
     license = pick_license(f.get('license'))
     eco = {'project': int(proj) if proj else None, 'url': project_url(proj), 'vault': 'https://ecotaxa.obs-vlfr.fr/vault/',
-           'samples': patterns, 'label': (f.get('label') or '').strip() or None, 'fixes': {}, 'no_volume': []}
+           'samples': patterns, 'label': (f.get('label') or '').strip() or None, 'names': {}, 'fixes': {}, 'no_volume': []}
     head = '## Vérification automatique\n\n'
     if errors:
         return report(head + '\n'.join(f'- ❌ {e}' for e in errors) +

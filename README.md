@@ -260,14 +260,17 @@ block of its `campaign.json`, written by people and editable by validators in a 
   "project": 16120,
   "samples": ["Lake_Bret_*"],
   "label": "Bret",
-  "fixes": { "Bret 2": { "lat": 46.517, "lon": 6.774, "note": "position on EcoTaxa wrong, taken from the field sheet" } },
-  "no_volume": ["Bret 1"]
+  "names": { "Lake_Bret_1": "Bret 25-1", "Lake_Bret_2": "Bret 25-2" },
+  "fixes": { "Bret 25-2": { "lat": 46.517, "lon": 6.774, "note": "position on EcoTaxa wrong, taken from the field sheet" } },
+  "no_volume": ["Bret 25-1"]
 }
 ```
 
 - `samples`: names of the samples on EcoTaxa; `Name*` takes all those starting with `Name`.
-- `label`: shown before the short name (the sample name without that common start): `Bret 1`.
-- `fixes`: corrected positions, by short name, or `sorting` (`{ "fr": "…", "en": "…" }`), a warning shown
+- `names`: the name shown for each sample: lake, year, number within that year (`Bret 25-1`). The next outing of the
+  year on the same lake carries on the numbering. The EcoTaxa name stays in the sample panel.
+- `label`: for samples missing from `names`, shown before the end of their EcoTaxa name.
+- `fixes`: corrected positions, by shown name, or `sorting` (`{ "fr": "…", "en": "…" }`), a warning shown
   on the site while an unfinished sorting makes the shares misleading; `no_volume`: filtered volumes from EcoTaxa set aside.
 - `date`: the real day of the outing (`YYYY-MM-DD`), when the one on EcoTaxa is wrong; the times are kept.
 

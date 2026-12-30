@@ -34,7 +34,7 @@
   },
   "samples": [
     {
-      "id": "Nov 1",
+      "id": "Léman 24-1",
       "ecotaxa_sample": "Leman_Nov_2024_echantillon1",
       "ecotaxa_sample_id": 16120000002,
       "time_utc": "2024-11-16T13:12:00Z",
@@ -161,7 +161,7 @@
       "note": null
     },
     {
-      "id": "Nov 5",
+      "id": "Léman 24-2",
       "ecotaxa_sample": "Leman_Nov_2024_echantillon5",
       "ecotaxa_sample_id": 16120000001,
       "time_utc": "2024-11-17T13:35:00Z",
@@ -283,7 +283,11 @@
     "samples": [
       "Leman_Nov_2024_echantillon*"
     ],
-    "label": "Nov",
+    "label": "Léman 24",
+    "names": {
+      "Leman_Nov_2024_echantillon1": "Léman 24-1",
+      "Leman_Nov_2024_echantillon5": "Léman 24-2"
+    },
     "fixes": {},
     "no_volume": []
   },

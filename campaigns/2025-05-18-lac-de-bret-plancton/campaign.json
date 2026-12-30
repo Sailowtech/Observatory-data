@@ -40,7 +40,7 @@
   },
   "samples": [
     {
-      "id": "Bret 1",
+      "id": "Bret 25-1",
       "ecotaxa_sample": "Lake_Bret_1",
       "ecotaxa_sample_id": 16120000016,
       "time_utc": "2025-05-18T10:20:00Z",
@@ -229,7 +229,7 @@
       }
     },
     {
-      "id": "Bret 3",
+      "id": "Bret 25-3",
       "ecotaxa_sample": "Lake_Bret_3",
       "ecotaxa_sample_id": 16120000018,
       "time_utc": "2025-05-18T13:00:00Z",
@@ -352,7 +352,7 @@
       }
     },
     {
-      "id": "Bret 2",
+      "id": "Bret 25-2",
       "ecotaxa_sample": "Lake_Bret_2",
       "ecotaxa_sample_id": 16120000017,
       "time_utc": "2025-05-18T14:00:00Z",
@@ -512,21 +512,26 @@
     "samples": [
       "Lake_Bret_*"
     ],
-    "label": "Bret",
+    "label": "Bret 25",
+    "names": {
+      "Lake_Bret_1": "Bret 25-1",
+      "Lake_Bret_2": "Bret 25-2",
+      "Lake_Bret_3": "Bret 25-3"
+    },
     "fixes": {
-      "Bret 1": {
+      "Bret 25-1": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, pas au hasard. Les parts dépendent encore des catégories déjà relues et vont changer.",
           "en": "the images are checked category by category, not at random. The shares still depend on which categories have been checked and will change."
         }
       },
-      "Bret 2": {
+      "Bret 25-2": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, pas au hasard. Les parts dépendent encore des catégories déjà relues et vont changer.",
           "en": "the images are checked category by category, not at random. The shares still depend on which categories have been checked and will change."
         }
       },
-      "Bret 3": {
+      "Bret 25-3": {
         "sorting": {
           "fr": "une partie des images reste à vérifier. Les parts peuvent encore changer.",
           "en": "some of the images still have to be checked. The shares may still change."
@@ -534,13 +539,13 @@
       }
     },
     "no_volume": [
-      "Bret 1",
-      "Bret 2",
-      "Bret 3"
+      "Bret 25-1",
+      "Bret 25-2",
+      "Bret 25-3"
     ]
   },
   "license": "CC BY 4.0",
-  "description": "Plancton récolté au filet le 18 mai 2025 au lac de Bret (Puidoux), depuis un paddle, puis photographié au PlanktoScope : 3 échantillons. Les images ont été triées sur EcoTaxa (projet Sailowtech_Lake, n° 16120).\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.\n\nLe tri n'est pas terminé. Pour Bret 1 et Bret 2, les images sont vérifiées catégorie par catégorie, pas au hasard : leurs parts dépendent encore des catégories déjà relues et vont changer. Bret 3 est trié en partie. Les diatomées isolées en forme de bâtonnet, difficiles à identifier sur les images, sont comptées ensemble (diatomées pennées). Les parts seront complétées quand le tri avancera sur EcoTaxa.\n\nFilet de 32 cm de diamètre, maille 20 µm (récolte jusqu'à 200 µm), traits d'environ 3 minutes. Secchi : 1,5 m.",
+  "description": "Plancton récolté au filet le 18 mai 2025 au lac de Bret (Puidoux), depuis un paddle, puis photographié au PlanktoScope : 3 échantillons. Les images ont été triées sur EcoTaxa (projet Sailowtech_Lake, n° 16120).\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.\n\nLe tri n'est pas terminé. Pour Bret 25-1 et Bret 25-2, les images sont vérifiées catégorie par catégorie, pas au hasard : leurs parts dépendent encore des catégories déjà relues et vont changer. Bret 25-3 est trié en partie. Les diatomées isolées en forme de bâtonnet, difficiles à identifier sur les images, sont comptées ensemble (diatomées pennées). Les parts seront complétées quand le tri avancera sur EcoTaxa.\n\nFilet de 32 cm de diamètre, maille 20 µm (récolte jusqu'à 200 µm), traits d'environ 3 minutes. Secchi : 1,5 m.",
   "submitted_by": null,
   "submitted_at": "2026-12-21T11:43:18Z",
   "issue": null,
