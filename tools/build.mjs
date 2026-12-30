@@ -63,7 +63,9 @@ for (const id of ls(path.join(ROOT, 'campaigns'))) {
     }
     route = [...legs.values()].filter(l => l.coords.length > 1);
   }
-  campaigns.push({ ...c, id, published_at: firstCommit(`campaigns/${id}/campaign.json`), n: rows.length, positions: [...g.values()], ...(route ? { route } : {}) });
+  // Nombre de descentes de sonde, compté comme sur le site (plusieurs descentes possibles à une même position)
+  const profiles = c.kind === 'profile' ? { profiles: Obs.countCasts(rows.map(r => ({ ...r, time: r.time_utc }))) } : {};
+  campaigns.push({ ...c, ...profiles, id, published_at: firstCommit(`campaigns/${id}/campaign.json`), n: rows.length, positions: [...g.values()], ...(route ? { route } : {}) });
 }
 
 // ---------------------------------------------------------------- stations
