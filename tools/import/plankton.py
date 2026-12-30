@@ -56,8 +56,9 @@ HOME_PROJECT = SETTINGS['ecotaxa_project']    # projet de l'association : ses é
 # Espèces : variables.json est la seule liste (« ecotaxa » = numéros des classes EcoTaxa comptées dans cette ligne)
 SPECIES = [v for v in read('variables.json') if v.get('ecotaxa')]
 GROUP = {v['name']: v['taxon_group'] for v in SPECIES}
-# Classes qui ne sont pas des organismes : bulle, filament, flou, agrégats, reflet
-NOT_COUNTED = [85060, 93724, 93733, 93738, 93755]
+# Classes qui ne comptent pas pour un organisme : bulle, filament, flou, agrégats, reflet, et « multiple » (plusieurs
+# objets sur la même image)
+NOT_COUNTED = [85060, 93724, 93733, 93738, 93755, 85079]
 # Classe EcoTaxa -> variable du catalogue Observatory (None = pas un organisme, exclu)
 TAXA = {**{k: None for k in NOT_COUNTED}, **{k: v['name'] for v in SPECIES for k in v['ecotaxa']}}
 
