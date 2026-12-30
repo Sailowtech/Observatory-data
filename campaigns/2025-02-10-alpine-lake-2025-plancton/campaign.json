@@ -42,9 +42,9 @@
       "time_utc": "2025-02-10T10:10:00Z",
       "lat": 46.5102,
       "lon": 6.5974,
-      "images_total": 5456,
-      "images_validated": 2705,
-      "organisms_validated": 2699,
+      "images_total": 3028,
+      "images_validated": 2480,
+      "organisms_validated": 2472,
       "volume_filtered_l": 28531.0,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.15,
@@ -55,12 +55,12 @@
             "file": "95911/6568.jpg"
           },
           {
-            "object": 1612000035991,
-            "file": "95911/6575.jpg"
+            "object": 1612000035985,
+            "file": "95911/6569.jpg"
           },
           {
-            "object": 1612000035994,
-            "file": "95911/6578.jpg"
+            "object": 1612000035987,
+            "file": "95911/6571.jpg"
           }
         ],
         "fragilaria_crotonensis": [
@@ -87,8 +87,8 @@
             "file": "95911/6599.jpg"
           },
           {
-            "object": 1612000036092,
-            "file": "95911/7676.jpg"
+            "object": 1612000036064,
+            "file": "95911/6648.jpg"
           }
         ],
         "tabellaria": [
@@ -125,12 +125,12 @@
             "file": "95911/8178.jpg"
           },
           {
-            "object": 1612000038694,
-            "file": "95911/9878.jpg"
-          },
-          {
             "object": 1612000040349,
             "file": "95912/1533.jpg"
+          },
+          {
+            "object": 1612000040364,
+            "file": "95912/1548.jpg"
           }
         ]
       },
@@ -813,25 +813,25 @@
       "time_utc": "2025-02-13T11:03:00Z",
       "lat": 46.4242,
       "lon": 6.8776,
-      "images_total": 9774,
-      "images_validated": 974,
-      "organisms_validated": 973,
+      "images_total": 5337,
+      "images_validated": 1865,
+      "organisms_validated": 1792,
       "volume_filtered_l": 34646.0,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.5,
       "images": {
         "asterionella": [
           {
-            "object": 1612000026219,
-            "file": "95448/0577.jpg"
+            "object": 1612000026210,
+            "file": "95448/0568.jpg"
           },
           {
-            "object": 1612000026230,
-            "file": "95448/0588.jpg"
+            "object": 1612000026211,
+            "file": "95448/0569.jpg"
           },
           {
-            "object": 1612000026233,
-            "file": "95448/0591.jpg"
+            "object": 1612000026215,
+            "file": "95448/0573.jpg"
           }
         ],
         "fragilaria_crotonensis": [
@@ -848,6 +848,34 @@
             "file": "95448/0657.jpg"
           }
         ],
+        "tabellaria": [
+          {
+            "object": 1612000026359,
+            "file": "95448/2017.jpg"
+          },
+          {
+            "object": 1612000026910,
+            "file": "95448/2768.jpg"
+          },
+          {
+            "object": 1612000027683,
+            "file": "95448/2641.jpg"
+          }
+        ],
+        "diatoma_tenuis": [
+          {
+            "object": 1612000026385,
+            "file": "95448/2043.jpg"
+          },
+          {
+            "object": 1612000027930,
+            "file": "95448/3188.jpg"
+          },
+          {
+            "object": 1612000028002,
+            "file": "95448/3260.jpg"
+          }
+        ],
         "diatoma": [
           {
             "object": 1612000026632,
@@ -862,56 +890,24 @@
             "file": "95448/3031.jpg"
           }
         ],
-        "diatoma_tenuis": [
-          {
-            "object": 1612000027930,
-            "file": "95448/3188.jpg"
-          },
-          {
-            "object": 1612000028552,
-            "file": "95448/3810.jpg"
-          },
-          {
-            "object": 1612000028576,
-            "file": "95448/3834.jpg"
-          }
-        ],
         "ceratium": [
           {
             "object": 1612000028748,
             "file": "95448/4006.jpg"
           },
           {
-            "object": 1612000030148,
-            "file": "95448/5406.jpg"
-          },
-          {
             "object": 1612000030539,
             "file": "95448/5797.jpg"
-          }
-        ],
-        "tabellaria": [
-          {
-            "object": 1612000030518,
-            "file": "95448/5776.jpg"
           },
           {
-            "object": 1612000031818,
-            "file": "95448/7076.jpg"
-          },
-          {
-            "object": 1612000033890,
-            "file": "95448/9148.jpg"
+            "object": 1612000033914,
+            "file": "95448/9172.jpg"
           }
         ],
         "staurastrum": [
           {
             "object": 1612000031117,
             "file": "95448/6375.jpg"
-          },
-          {
-            "object": 1612000032517,
-            "file": "95448/7775.jpg"
           }
         ]
       },
@@ -1045,25 +1041,25 @@
       "time_utc": "2025-02-14T13:34:00Z",
       "lat": 46.4588,
       "lon": 6.8329,
-      "images_total": 5696,
-      "images_validated": 3013,
-      "organisms_validated": 2997,
+      "images_total": 3548,
+      "images_validated": 2785,
+      "organisms_validated": 2752,
       "volume_filtered_l": 113342.0,
       "net_opening_mm": 320.0,
       "boat_speed_kn": null,
       "images": {
         "asterionella": [
           {
-            "object": 1612000009694,
-            "file": "93780/5578.jpg"
+            "object": 1612000009684,
+            "file": "93780/5568.jpg"
           },
           {
-            "object": 1612000009696,
-            "file": "93780/5580.jpg"
+            "object": 1612000009685,
+            "file": "93780/5569.jpg"
           },
           {
-            "object": 1612000009705,
-            "file": "93780/5589.jpg"
+            "object": 1612000009686,
+            "file": "93780/5570.jpg"
           }
         ],
         "fragilaria_crotonensis": [
@@ -1104,8 +1100,8 @@
             "file": "93780/7802.jpg"
           },
           {
-            "object": 1612000010580,
-            "file": "93780/8564.jpg"
+            "object": 1612000010428,
+            "file": "93780/8412.jpg"
           }
         ],
         "staurastrum": [
@@ -1142,12 +1138,12 @@
             "file": "93780/9031.jpg"
           },
           {
-            "object": 1612000012009,
-            "file": "93780/9293.jpg"
+            "object": 1612000011948,
+            "file": "93780/9032.jpg"
           },
           {
-            "object": 1612000013747,
-            "file": "93781/1131.jpg"
+            "object": 1612000012009,
+            "file": "93780/9293.jpg"
           }
         ]
       },

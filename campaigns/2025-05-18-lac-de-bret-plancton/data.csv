@@ -1,14 +1,14 @@
 time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
-2025-05-18T10:20:00Z,46.5168,6.7743,,dinobryon,73.14,%,1,Bret 1
-2025-05-18T10:20:00Z,46.5168,6.7743,,zooplankton,14.65,%,1,Bret 1
-2025-05-18T10:20:00Z,46.5168,6.7743,,pennales,3.8,%,1,Bret 1
-2025-05-18T10:20:00Z,46.5168,6.7743,,asterionella,3.22,%,1,Bret 1
-2025-05-18T10:20:00Z,46.5168,6.7743,,fragilaria_crotonensis,2.48,%,1,Bret 1
+2025-05-18T10:20:00Z,46.5168,6.7743,,dinobryon,73.2,%,1,Bret 1
+2025-05-18T10:20:00Z,46.5168,6.7743,,zooplankton,14.6,%,1,Bret 1
+2025-05-18T10:20:00Z,46.5168,6.7743,,pennales,3.79,%,1,Bret 1
+2025-05-18T10:20:00Z,46.5168,6.7743,,asterionella,3.21,%,1,Bret 1
+2025-05-18T10:20:00Z,46.5168,6.7743,,fragilaria_crotonensis,2.47,%,1,Bret 1
 2025-05-18T10:20:00Z,46.5168,6.7743,,pediastrum,1.54,%,1,Bret 1
 2025-05-18T10:20:00Z,46.5168,6.7743,,diatoma_tenuis,0.51,%,1,Bret 1
 2025-05-18T10:20:00Z,46.5168,6.7743,,ceratium,0.2,%,1,Bret 1
 2025-05-18T10:20:00Z,46.5168,6.7743,,staurastrum,0.2,%,1,Bret 1
-2025-05-18T10:20:00Z,46.5168,6.7743,,unicellular,0.14,%,1,Bret 1
+2025-05-18T10:20:00Z,46.5168,6.7743,,unicellular,0.15,%,1,Bret 1
 2025-05-18T10:20:00Z,46.5168,6.7743,,diatoma,0.08,%,1,Bret 1
 2025-05-18T10:20:00Z,46.5168,6.7743,,mallomonas,0.05,%,1,Bret 1
 2025-05-18T13:00:00Z,46.509,6.7701,,dinobryon,74.55,%,1,Bret 3
@@ -20,8 +20,8 @@ time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
 2025-05-18T13:00:00Z,46.509,6.7701,,fragilaria_crotonensis,0.36,%,1,Bret 3
 2025-05-18T13:00:00Z,46.509,6.7701,,staurastrum,0.36,%,1,Bret 3
 2025-05-18T13:00:00Z,46.509,6.7701,,diatoma,0.36,%,1,Bret 3
-2025-05-18T14:00:00Z,46.5123,6.7731,,dinobryon,88.65,%,1,Bret 2
-2025-05-18T14:00:00Z,46.5123,6.7731,,pennales,5.68,%,1,Bret 2
+2025-05-18T14:00:00Z,46.5123,6.7731,,dinobryon,88.66,%,1,Bret 2
+2025-05-18T14:00:00Z,46.5123,6.7731,,pennales,5.67,%,1,Bret 2
 2025-05-18T14:00:00Z,46.5123,6.7731,,asterionella,2.77,%,1,Bret 2
 2025-05-18T14:00:00Z,46.5123,6.7731,,zooplankton,1.39,%,1,Bret 2
 2025-05-18T14:00:00Z,46.5123,6.7731,,pediastrum,0.61,%,1,Bret 2
