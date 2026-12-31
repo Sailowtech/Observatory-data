@@ -41,9 +41,11 @@ for (const id of new Set(changed.filter(f => f.startsWith('campaigns/')).map(f =
     if (names.some(x => typeof x !== 'string' || !x.trim()) || new Set(names).size < names.length)
       err(f, 'ecotaxa.names : un nom affiché différent pour chaque échantillon attendu.');
     for (const [k, x] of Object.entries(e.fixes || {}))
-      // une note « tri en cours » (sorting) seule n'a pas besoin de position
-      if (!x || typeof x !== 'object' || ((x.lat != null || x.lon != null || !x.sorting) && !(typeof x.lat === 'number' && typeof x.lon === 'number' && Math.abs(x.lat) <= 90 && Math.abs(x.lon) <= 180)))
+      // lat et lon vont ensemble ; une correction sans position (note, tri en cours, volume, ouverture du filet) est permise
+      if (!x || typeof x !== 'object' || ((x.lat != null || x.lon != null) && !(typeof x.lat === 'number' && typeof x.lon === 'number' && Math.abs(x.lat) <= 90 && Math.abs(x.lon) <= 180)))
         err(f, `ecotaxa.fixes.${k} : lat et lon (nombres) attendus.`);
+      else if (['volume_filtered_l', 'net_opening_mm'].some(k2 => x[k2] != null && !(x[k2] > 0)))
+        err(f, `ecotaxa.fixes.${k} : volume_filtered_l (litres) et net_opening_mm (mm) doivent être des nombres positifs.`);
     if (e.date != null && !(/^\d{4}-\d{2}-\d{2}$/.test(e.date) && !isNaN(Date.parse(e.date)))) err(f, 'ecotaxa.date : jour de la sortie attendu (AAAA-MM-JJ).');
     if (e.no_volume != null && !Array.isArray(e.no_volume)) err(f, 'ecotaxa.no_volume doit être une liste de noms courts d’échantillons.');
   }

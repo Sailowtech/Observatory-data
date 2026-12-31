@@ -1,6 +1,6 @@
 {
   "id": "2026-03-22-leman-mars-2026-plancton",
-  "name": "Léman, mars 2026 – plancton au large de Saint-Sulpice (date à confirmer)",
+  "name": "Léman, mars 2026 – plancton au large de Saint-Sulpice",
   "organization": "Sailowtech",
   "kind": "plankton",
   "method": "imaging",
@@ -9,7 +9,7 @@
   "serial_number": null,
   "calibration_date": null,
   "matrix": "plankton",
-  "net_mesh_um": null,
+  "net_mesh_um": 20,
   "analytes": [
     "asterionella",
     "fragilaria_crotonensis",
@@ -56,8 +56,8 @@
       "images_validated": 10482,
       "images_to_check": 12417,
       "organisms_validated": 7444,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 8804.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "diatoma_tenuis": [
@@ -266,8 +266,8 @@
       "images_validated": 7163,
       "images_to_check": 11779,
       "organisms_validated": 6343,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 8804.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "asterionella": [
@@ -478,8 +478,8 @@
       "images_validated": 8036,
       "images_to_check": 17477,
       "organisms_validated": 7238,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 12199.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "asterionella": [
@@ -655,7 +655,7 @@
           }
         ]
       },
-      "note": "Latitude corrigée : EcoTaxa indique 46,0000 N, un point hors du lac. La latitude 46,4815 N est estimée entre les échantillons 26-2 et 26-4 ; la longitude est celle d'EcoTaxa.",
+      "note": "Latitude corrigée : EcoTaxa indique 46,0000 N, un point hors du lac. La latitude 46,4815 N est estimée entre les échantillons 26-2 et 26-4 ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 200 m. La longitude est celle d'EcoTaxa.",
       "sorting": {
         "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
         "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
@@ -672,8 +672,8 @@
       "images_validated": 6508,
       "images_to_check": 9677,
       "organisms_validated": 6398,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 8281.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "asterionella": [
@@ -864,8 +864,8 @@
       "images_validated": 6491,
       "images_to_check": 11375,
       "organisms_validated": 6438,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 8641.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "fragilaria_crotonensis": [
@@ -1020,8 +1020,8 @@
       "images_validated": 2565,
       "images_to_check": 6554,
       "organisms_validated": 2520,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 15509.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "fragilaria_crotonensis": [
@@ -1164,8 +1164,8 @@
       "images_validated": 4520,
       "images_to_check": 8869,
       "organisms_validated": 4475,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 12668.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "dinobryon": [
@@ -1324,8 +1324,8 @@
       "images_validated": 3387,
       "images_to_check": 6856,
       "organisms_validated": 3261,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 6382.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "fragilaria_crotonensis": [
@@ -1461,7 +1461,7 @@
           }
         ]
       },
-      "note": null,
+      "note": "Position à confirmer : celle affichée vient d'EcoTaxa ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 1 km de là.",
       "sorting": {
         "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
         "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
@@ -1478,8 +1478,8 @@
       "images_validated": 2961,
       "images_to_check": 7307,
       "organisms_validated": 2838,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 9244.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "asterionella": [
@@ -1633,7 +1633,7 @@
           }
         ]
       },
-      "note": null,
+      "note": "Position à confirmer : celle affichée vient d'EcoTaxa ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 750 m de là.",
       "sorting": {
         "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
         "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
@@ -1650,8 +1650,8 @@
       "images_validated": 2727,
       "images_to_check": 25062,
       "organisms_validated": 2706,
-      "volume_filtered_l": null,
-      "net_opening_mm": null,
+      "volume_filtered_l": 8804.0,
+      "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
         "fragilaria_crotonensis": [
@@ -1822,70 +1822,92 @@
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 8804,
+        "net_opening_mm": 350
       },
       "Léman 26-2": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 8804,
+        "net_opening_mm": 350
       },
       "Léman 26-3": {
         "lat": 46.4815,
         "lon": 6.5863,
-        "note": "Latitude corrigée : EcoTaxa indique 46,0000 N, un point hors du lac. La latitude 46,4815 N est estimée entre les échantillons 26-2 et 26-4 ; la longitude est celle d'EcoTaxa.",
+        "note": "Latitude corrigée : EcoTaxa indique 46,0000 N, un point hors du lac. La latitude 46,4815 N est estimée entre les échantillons 26-2 et 26-4 ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 200 m. La longitude est celle d'EcoTaxa.",
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 12199,
+        "net_opening_mm": 350
       },
       "Léman 26-4": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 8281,
+        "net_opening_mm": 350
       },
       "Léman 26-5": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 8641,
+        "net_opening_mm": 350
       },
       "Léman 26-6": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 15509,
+        "net_opening_mm": 350
       },
       "Léman 26-7": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 12668,
+        "net_opening_mm": 350
       },
       "Léman 26-8": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 6382,
+        "net_opening_mm": 350,
+        "note": "Position à confirmer : celle affichée vient d'EcoTaxa ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 1 km de là."
       },
       "Léman 26-9": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 9244,
+        "net_opening_mm": 350,
+        "note": "Position à confirmer : celle affichée vient d'EcoTaxa ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 750 m de là."
       },
       "Léman 26-10": {
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
-        }
+        },
+        "volume_filtered_l": 8804,
+        "net_opening_mm": 350
       }
     },
     "no_volume": []
   },
   "license": "CC BY 4.0",
-  "description": "Plancton récolté sur le Léman, du large de Saint-Sulpice vers le milieu du lac, depuis le bateau « Luc », puis photographié au PlanktoScope : 10 échantillons (« Kilian sample 1_1 » à « 10_1 » sur EcoTaxa, projet Sailowtech_Lake, n° 16120).\n\nDate à confirmer : EcoTaxa indique le 22 mars 2016. L'année est corrigée en 2026, car les images portent des dates du 22 au 24 avril 2026 ; 2016 est probablement une faute de frappe. Les heures sont celles d'EcoTaxa.\n\nPosition corrigée : l'échantillon 26-3 est à 46,0000 N, 6,5863 E sur EcoTaxa, hors du lac. Sa latitude est remplacée par 46,4815 N, estimée entre les échantillons 26-2 et 26-4 ; elle est donc approximative.\n\nFilet : la maille n'est pas connue, ni l'ouverture ni le volume filtré. La comparaison avec les autres sorties est donc à faire avec prudence.\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.",
+  "description": "Plancton récolté sur le Léman, du large de Saint-Sulpice vers le milieu du lac, depuis le bateau « Luc », puis photographié au PlanktoScope : 10 échantillons (« Kilian sample 1_1 » à « 10_1 » sur EcoTaxa, projet Sailowtech_Lake, n° 16120).\n\nSource : ces échantillons ont été récoltés pour le travail de Bachelor de Kilian Sanchez Jaquet (Université de Lausanne, 2026), « Étude sur la variabilité du phytoplancton en surface sur le Léman au printemps ». Il confirme la date du 22 mars 2026 (EcoTaxa indique 2016 par erreur). Les heures sont celles d'EcoTaxa.\n\nPositions : l'échantillon 26-3 est à 46,0000 N sur EcoTaxa, hors du lac. Sa latitude est remplacée par 46,4815 N, estimée entre les échantillons 26-2 et 26-4 ; la carte du travail de Bachelor le place à environ 200 m de là. Pour les échantillons 26-8 et 26-9, cette carte donne une position différente de celle d'EcoTaxa, d'environ 1 km et 750 m : à confirmer.\n\nFilet de 35 cm de diamètre, maille 20 µm, comme pour Alpine Lake 2025 et le lac de Bret. Traits en surface (1 m de profondeur au plus), 2 minutes à la dérive. Le volume filtré est calculé à partir de la distance parcourue, d'après les positions GPS de début et de fin.\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.",
   "submitted_by": null,
   "submitted_at": "2026-12-30T00:00:00Z",
   "issue": null,

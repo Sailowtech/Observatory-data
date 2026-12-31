@@ -16,6 +16,7 @@ Chaque campagne de plancton décrit elle-même ses échantillons, dans le bloc �
                sans nom ici, c'est label + reste du nom EcoTaxa
     fixes      par nom affiché, corrections de position : {"Léman 25-13": {"lat": .., "lon": .., "note": ".."}}
                ou raison d'un tri inachevé, ajoutée à l'avertissement automatique du site : {"Bret 25-3": {"sorting": {"fr": "..", "en": ".."}}}
+               ou ce qui manque sur EcoTaxa : volume_filtered_l (litres), net_opening_mm (diamètre du filet), note
     date       vrai jour de la sortie (AAAA-MM-JJ) quand celui d'EcoTaxa est faux ; les heures sont gardées
     no_volume  échantillons dont le volume filtré d'EcoTaxa est écarté
 Ce bloc, le nom, la description et la licence sont écrits par une personne (formulaire « Proposer une
@@ -178,8 +179,8 @@ def build(eco):
             'id': sid, 'ecotaxa_sample': s['orig_id'], 'ecotaxa_sample_id': s['sampleid'], 'time_utc': tu, 'lat': lat, 'lon': lon,
             'images_total': total, 'images_validated': st['nb_validated'],
             'images_to_check': st['nb_predicted'] + st.get('nb_unclassified', 0), 'organisms_validated': len(living),
-            'volume_filtered_l': None if sid in no_volume else num(fc.get('total_volume')),
-            'net_opening_mm': num(fc.get('gear_net_opening')), 'boat_speed_kn': num(fc.get('speed_through_water')),
+            'volume_filtered_l': None if sid in no_volume else num(fx.get('volume_filtered_l', fc.get('total_volume'))),
+            'net_opening_mm': num(fx.get('net_opening_mm', fc.get('gear_net_opening'))), 'boat_speed_kn': num(fc.get('speed_through_water')),
             'images': dict(imgs), 'note': note,
             **({'sorting': fx['sorting']} if fx.get('sorting') else {}),
         })
