@@ -97,6 +97,8 @@ They review and merge data; changes to the tools need an administrator (see belo
   ```
 
   Empty `variable` = all the station's quantities. `flag` 1 restores measurements.
+- **Naming the people behind a campaign**: add `"authors": ["Sanchez Jaquet, K."]` to its `campaign.json` (optional,
+  written as in a citation). They come before the organisation in the text of the *Cite* button.
 - **Adding a station or an instrument**: create or edit `stations/<name>/station.json` in
   a pull request:
 

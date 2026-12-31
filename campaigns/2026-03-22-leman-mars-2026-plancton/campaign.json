@@ -2,6 +2,9 @@
   "id": "2026-03-22-leman-mars-2026-plancton",
   "name": "Léman, mars 2026 – plancton au large de Saint-Sulpice",
   "organization": "Sailowtech",
+  "authors": [
+    "Sanchez Jaquet, K."
+  ],
   "kind": "plankton",
   "method": "imaging",
   "converter": "tools/import/plankton.py",
