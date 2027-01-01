@@ -45,6 +45,8 @@
       "images_to_check": 38,
       "organisms_validated": 322,
       "volume_filtered_l": null,
+      "volume_concentrated_ml": null,
+      "volume_imaged_ml": 0.0416,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.8,
       "images": {
@@ -173,6 +175,8 @@
       "images_to_check": 44,
       "organisms_validated": 579,
       "volume_filtered_l": null,
+      "volume_concentrated_ml": null,
+      "volume_imaged_ml": 0.0416,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 4.0,
       "images": {

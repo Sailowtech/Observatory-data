@@ -34,6 +34,7 @@ Usage, depuis la racine du dépôt de données (Python 3, bibliothèque standard
 """
 import json, os, re, sys, csv, unicodedata, urllib.request, urllib.error
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 API = 'https://ecotaxa.obs-vlfr.fr/api/'
@@ -133,6 +134,17 @@ def project_samples(p, cache={}):
     return cache[p]
 
 
+def imaged_ml(project, sample_ids):
+    """Volume photographié (mL) par échantillon : somme de ses acquisitions, absent s'il en manque un."""
+    acqs = [a for a in api(f'acquisitions/search?project_id={project}') if a['acq_sample_id'] in sample_ids]
+    with ThreadPoolExecutor(4) as pool:
+        cols = pool.map(lambda a: api(f"acquisition/{a['acquisid']}")['free_columns'] or {}, acqs)
+    vols = defaultdict(list)
+    for a, fc in zip(acqs, cols):
+        vols[a['acq_sample_id']].append(float(fc.get('imaged_volume') or 0))
+    return {i: round(sum(v), 4) for i, v in vols.items() if all(v)}
+
+
 def build(eco):
     """Lit sur EcoTaxa les échantillons décrits par eco -> (meta, rows, analytes, skipped)."""
     p = int(eco['project'])
@@ -140,6 +152,7 @@ def build(eco):
     if not samples:
         raise Problem(f"aucun échantillon du projet EcoTaxa n° {p} ne correspond à : {', '.join(eco['samples'])}")
     stats = {x['sample_id']: x for x in api('sample_set/taxo_stats?sample_ids=' + ','.join(str(s['sampleid']) for s in samples))}
+    imaged = imaged_ml(p, {s['sampleid'] for s in samples})
     fixes, no_volume = eco.get('fixes') or {}, set(eco.get('no_volume') or [])
     rows, meta, seen, skipped = [], [], set(), []
     for s in samples:
@@ -180,6 +193,8 @@ def build(eco):
             'images_total': total, 'images_validated': st['nb_validated'],
             'images_to_check': st['nb_predicted'] + st.get('nb_unclassified', 0), 'organisms_validated': len(living),
             'volume_filtered_l': None if sid in no_volume else num(fx.get('volume_filtered_l', fc.get('total_volume'))),
+            'volume_concentrated_ml': num(fx.get('volume_concentrated_ml', fc.get('concentrated_sample_volume'))),
+            'volume_imaged_ml': imaged.get(s['sampleid']),
             'net_opening_mm': num(fx.get('net_opening_mm', fc.get('gear_net_opening'))), 'boat_speed_kn': num(fc.get('speed_through_water')),
             'images': dict(imgs), 'note': note,
             **({'sorting': fx['sorting']} if fx.get('sorting') else {}),

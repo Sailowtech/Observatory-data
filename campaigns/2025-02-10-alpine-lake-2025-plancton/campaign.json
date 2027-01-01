@@ -51,6 +51,8 @@
       "images_to_check": 480,
       "organisms_validated": 2524,
       "volume_filtered_l": 28531.0,
+      "volume_concentrated_ml": 423.9,
+      "volume_imaged_ml": 0.7283,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.15,
       "images": {
@@ -167,6 +169,8 @@
       "images_to_check": 514,
       "organisms_validated": 798,
       "volume_filtered_l": 28501.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.104,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 3.0,
       "images": {
@@ -261,6 +265,8 @@
       "images_to_check": 486,
       "organisms_validated": 719,
       "volume_filtered_l": 15489.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.104,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.3,
       "images": {
@@ -357,6 +363,8 @@
       "images_to_check": 157,
       "organisms_validated": 2371,
       "volume_filtered_l": 15573.0,
+      "volume_concentrated_ml": 341.0,
+      "volume_imaged_ml": 0.7283,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.6,
       "images": {
@@ -457,6 +465,8 @@
       "images_to_check": 2527,
       "organisms_validated": 1314,
       "volume_filtered_l": 36367.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.2081,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.3,
       "images": {
@@ -561,6 +571,8 @@
       "images_to_check": 250,
       "organisms_validated": 510,
       "volume_filtered_l": 28344.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.2081,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.0,
       "images": {
@@ -631,6 +643,8 @@
       "images_to_check": 405,
       "organisms_validated": 423,
       "volume_filtered_l": 74142.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.2081,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.13,
       "images": {
@@ -705,6 +719,8 @@
       "images_to_check": 234,
       "organisms_validated": 320,
       "volume_filtered_l": 6863.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.2081,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.13,
       "images": {
@@ -765,6 +781,8 @@
       "images_to_check": 1245,
       "organisms_validated": 223,
       "volume_filtered_l": 8257.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.2081,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.3,
       "images": {
@@ -845,6 +863,8 @@
       "images_to_check": 3002,
       "organisms_validated": 2185,
       "volume_filtered_l": 34646.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.2081,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.5,
       "images": {
@@ -983,6 +1003,8 @@
       "images_to_check": 2102,
       "organisms_validated": 2455,
       "volume_filtered_l": 78514.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.2081,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 2.4,
       "images": {
@@ -1105,6 +1127,8 @@
       "images_to_check": 623,
       "organisms_validated": 2808,
       "volume_filtered_l": 113342.0,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.104,
       "net_opening_mm": 320.0,
       "boat_speed_kn": null,
       "images": {
@@ -1235,6 +1259,8 @@
       "images_to_check": 100,
       "organisms_validated": 1305,
       "volume_filtered_l": null,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.2081,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 0.5,
       "images": {

@@ -51,6 +51,8 @@
       "images_to_check": 3528,
       "organisms_validated": 6628,
       "volume_filtered_l": null,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.4161,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.0,
       "images": {
@@ -241,6 +243,8 @@
       "images_to_check": 135,
       "organisms_validated": 276,
       "volume_filtered_l": null,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.208,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.0,
       "images": {
@@ -361,6 +365,8 @@
       "images_to_check": 1170,
       "organisms_validated": 3104,
       "volume_filtered_l": null,
+      "volume_concentrated_ml": 330.0,
+      "volume_imaged_ml": 0.3121,
       "net_opening_mm": 320.0,
       "boat_speed_kn": 1.0,
       "images": {

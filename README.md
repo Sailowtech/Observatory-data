@@ -272,10 +272,14 @@ block of its `campaign.json`, written by people and editable by validators in a 
 - `names`: the name shown for each sample: lake, year, number within that year (`Bret 25-1`). The next outing of the
   year on the same lake carries on the numbering. The EcoTaxa name stays in the sample panel.
 - `label`: for samples missing from `names`, shown before the end of their EcoTaxa name.
-- `fixes`: by shown name, corrected positions (`lat`, `lon`, `note`), what EcoTaxa lacks (`volume_filtered_l`, `net_opening_mm`), or `sorting` (`{ "fr": "…", "en": "…" }`), an optional reason
+- `fixes`: by shown name, corrected positions (`lat`, `lon`, `note`), what EcoTaxa lacks (`volume_filtered_l`, `volume_concentrated_ml`, `net_opening_mm`), or `sorting` (`{ "fr": "…", "en": "…" }`), an optional reason
   added to the site's *Sorting in progress* warning. That warning is automatic: it shows while more than 5 % of a sample's images
   are still waiting for a person on EcoTaxa (`images_to_check`), and goes away by itself; `no_volume`: filtered volumes from EcoTaxa set aside.
 - `date`: the real day of the outing (`YYYY-MM-DD`), when the one on EcoTaxa is wrong; the times are kept.
+
+The site's *Concentration* view needs three volumes per sample: `volume_filtered_l` (water through the net), `volume_concentrated_ml` (what the whole
+catch was brought to, dilution included) and `volume_imaged_ml` (summed over the EcoTaxa acquisitions). Estimated organisms per litre = checked organisms
+÷ share of the images already checked × concentrated ÷ imaged ÷ filtered. Without one of them the sample is shown as "?".
 
 Next to that block, `net_mesh_um` is the mesh of the net in µm (`null` if unknown). The site shows it in a small bubble on each ring of the map: two outings
 made with different nets do not catch the same organisms.
