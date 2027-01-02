@@ -268,9 +268,9 @@
       "lat": 46.4862,
       "lon": 6.574,
       "images_total": 18974,
-      "images_validated": 7164,
-      "images_to_check": 11778,
-      "organisms_validated": 6344,
+      "images_validated": 7174,
+      "images_to_check": 11768,
+      "organisms_validated": 6354,
       "volume_filtered_l": 8804.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.1432,
@@ -482,9 +482,9 @@
       "lat": 46.4815,
       "lon": 6.5863,
       "images_total": 25521,
-      "images_validated": 8036,
-      "images_to_check": 17477,
-      "organisms_validated": 7238,
+      "images_validated": 8040,
+      "images_to_check": 17473,
+      "organisms_validated": 7242,
       "volume_filtered_l": 12199.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.0808,
@@ -678,9 +678,9 @@
       "lat": 46.4762,
       "lon": 6.6,
       "images_total": 16193,
-      "images_validated": 6511,
-      "images_to_check": 9674,
-      "organisms_validated": 6401,
+      "images_validated": 6512,
+      "images_to_check": 9673,
+      "organisms_validated": 6402,
       "volume_filtered_l": 8281.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.4824,
@@ -880,9 +880,9 @@
       "lat": 46.4747,
       "lon": 6.6057,
       "images_total": 17870,
-      "images_validated": 6491,
-      "images_to_check": 11375,
-      "organisms_validated": 6438,
+      "images_validated": 6497,
+      "images_to_check": 11369,
+      "organisms_validated": 6444,
       "volume_filtered_l": 8641.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 4.1822,
@@ -1011,6 +1011,20 @@
             "file": "144292/7904.jpg"
           }
         ],
+        "synurales": [
+          {
+            "object": 1612000142748,
+            "file": "144292/7632.jpg"
+          },
+          {
+            "object": 1612000148187,
+            "file": "144293/3071.jpg"
+          },
+          {
+            "object": 1612000153554,
+            "file": "144293/8438.jpg"
+          }
+        ],
         "pediastrum": [
           {
             "object": 1612000145261,
@@ -1038,9 +1052,9 @@
       "lat": 46.475,
       "lon": 6.619,
       "images_total": 9120,
-      "images_validated": 2566,
-      "images_to_check": 6553,
-      "organisms_validated": 2521,
+      "images_validated": 2567,
+      "images_to_check": 6552,
+      "organisms_validated": 2522,
       "volume_filtered_l": 15509.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 4.1614,
@@ -1174,6 +1188,12 @@
             "object": 1612000165669,
             "file": "144295/0721.jpg"
           }
+        ],
+        "synurales": [
+          {
+            "object": 1612000164588,
+            "file": "144294/9640.jpg"
+          }
         ]
       },
       "note": null,
@@ -1190,9 +1210,9 @@
       "lat": 46.4732,
       "lon": 6.6192,
       "images_total": 13393,
-      "images_validated": 4522,
-      "images_to_check": 8867,
-      "organisms_validated": 4477,
+      "images_validated": 4523,
+      "images_to_check": 8866,
+      "organisms_validated": 4478,
       "volume_filtered_l": 12668.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 4.1614,
@@ -1340,6 +1360,12 @@
             "object": 1612000180860,
             "file": "144336/0078.jpg"
           }
+        ],
+        "synurales": [
+          {
+            "object": 1612000180086,
+            "file": "144335/9304.jpg"
+          }
         ]
       },
       "note": null,
@@ -1356,9 +1382,9 @@
       "lat": 46.4698,
       "lon": 6.6283,
       "images_total": 10247,
-      "images_validated": 3387,
-      "images_to_check": 6856,
-      "organisms_validated": 3261,
+      "images_validated": 3394,
+      "images_to_check": 6849,
+      "organisms_validated": 3268,
       "volume_filtered_l": 6382.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.0807,
@@ -1463,6 +1489,20 @@
             "file": "144336/7548.jpg"
           }
         ],
+        "synurales": [
+          {
+            "object": 1612000182517,
+            "file": "144336/7428.jpg"
+          },
+          {
+            "object": 1612000183239,
+            "file": "144336/8150.jpg"
+          },
+          {
+            "object": 1612000184514,
+            "file": "144336/9425.jpg"
+          }
+        ],
         "zooplankton": [
           {
             "object": 1612000183254,
@@ -1512,9 +1552,9 @@
       "lat": 46.4667,
       "lon": 6.61,
       "images_total": 10270,
-      "images_validated": 2961,
-      "images_to_check": 7307,
-      "organisms_validated": 2838,
+      "images_validated": 2970,
+      "images_to_check": 7298,
+      "organisms_validated": 2846,
       "volume_filtered_l": 9244.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.0807,
@@ -1629,6 +1669,20 @@
             "file": "144357/4178.jpg"
           }
         ],
+        "synurales": [
+          {
+            "object": 1612000192493,
+            "file": "144356/4457.jpg"
+          },
+          {
+            "object": 1612000193891,
+            "file": "144356/5855.jpg"
+          },
+          {
+            "object": 1612000194239,
+            "file": "144356/6203.jpg"
+          }
+        ],
         "staurastrum": [
           {
             "object": 1612000192545,
@@ -1686,9 +1740,9 @@
       "lat": 46.4587,
       "lon": 6.6072,
       "images_total": 27789,
-      "images_validated": 2727,
-      "images_to_check": 25062,
-      "organisms_validated": 2706,
+      "images_validated": 2728,
+      "images_to_check": 25061,
+      "organisms_validated": 2707,
       "volume_filtered_l": 8804.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.0807,
@@ -1821,6 +1875,10 @@
           {
             "object": 1612000225562,
             "file": "144360/0656.jpg"
+          },
+          {
+            "object": 1612000225689,
+            "file": "144360/0783.jpg"
           }
         ],
         "tabellaria": [

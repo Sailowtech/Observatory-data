@@ -1,11 +1,11 @@
 time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
-2025-02-10T10:10:00Z,46.5102,6.5974,,asterionella,87.92,%,1,Léman 25-1
+2025-02-10T10:10:00Z,46.5102,6.5974,,asterionella,87.88,%,1,Léman 25-1
 2025-02-10T10:10:00Z,46.5102,6.5974,,fragilaria_crotonensis,6.97,%,1,Léman 25-1
 2025-02-10T10:10:00Z,46.5102,6.5974,,diatoma_tenuis,3.8,%,1,Léman 25-1
-2025-02-10T10:10:00Z,46.5102,6.5974,,tabellaria,0.52,%,1,Léman 25-1
+2025-02-10T10:10:00Z,46.5102,6.5974,,tabellaria,0.51,%,1,Léman 25-1
 2025-02-10T10:10:00Z,46.5102,6.5974,,ceratium,0.4,%,1,Léman 25-1
 2025-02-10T10:10:00Z,46.5102,6.5974,,aulacoseira,0.28,%,1,Léman 25-1
-2025-02-10T10:10:00Z,46.5102,6.5974,,mallomonas,0.12,%,1,Léman 25-1
+2025-02-10T10:10:00Z,46.5102,6.5974,,mallomonas,0.16,%,1,Léman 25-1
 2025-02-11T13:13:00Z,46.4119,6.7234,,asterionella,86.36,%,1,Léman 25-2
 2025-02-11T13:13:00Z,46.4119,6.7234,,fragilaria_crotonensis,10.26,%,1,Léman 25-2
 2025-02-11T13:13:00Z,46.4119,6.7234,,diatoma_tenuis,2.25,%,1,Léman 25-2
