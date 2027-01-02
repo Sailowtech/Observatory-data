@@ -1,0 +1,20 @@
+{
+  "id": "2026-03-22-leman-mars-2026-ctd",
+  "name": "Léman, mars 2026 – CTD au large de Saint-Sulpice",
+  "organization": "Sailowtech",
+  "authors": [
+    "Sanchez Jaquet, K."
+  ],
+  "kind": "profile",
+  "instrument": "Make CTD",
+  "serial_number": null,
+  "calibration_date": null,
+  "license": "CC BY 4.0",
+  "description": "Température et conductivité sous la surface du Léman, du large de Saint-Sulpice vers le milieu du lac et retour, avec la Make CTD, l'ancienne sonde de l'association, depuis le bateau « Luc ». 15 stations, runs 43 à 57. Les stations 1 à 10 sont celles des échantillons de plancton Léman 26-1 à 26-10.\n\nSource : mesures faites pour le travail de Bachelor de Kilian Sanchez Jaquet (Université de Lausanne, 2026), « Étude sur la variabilité du phytoplancton en surface sur le Léman au printemps ».\n\nPositions et heures : tableau de terrain de Kilian Sanchez Jaquet, position au début de chaque station. L'horloge de la sonde n'était pas réglée (fichiers datés du 19.05.2025) : heures recalées sur celles du tableau (décalage médian ; écart d'au plus 0,7 min, sauf 4,8 min à la station 1), heure locale convertie en UTC.\n\nProfondeur : la sonde est restée près de la surface, entre 0,8 et 1,6 m au plus profond selon la station.\n\nTraitement : profondeur tirée du capteur de pression, corrigée de sa lecture en surface (≈ −1 m). Lignes avec conductivité nulle (sonde hors de l'eau) retirées. Oxygène dissous écarté : capteur 2 bloqué (valeur constante), capteur 1 non étalonné.\n\nQualité : conductivité < 150 µS/cm (sonde pas encore dans l'eau ou pas stabilisée) marquée douteuse, ainsi que la température mesurée au même instant (elle mesure alors l'air ou l'eau de surface du bateau). Température des 40 premières secondes dans l'eau marquée douteuse : le capteur (temps de réponse ≈ 10 s) n'était pas encore à la température de l'eau, la sonde descendant vite. Sonde sans date d'étalonnage : les variations sont fiables, les valeurs absolues à prendre avec prudence. Mesures à moins de 10 cm de la surface marquées douteuses : la sonde peut être dans l'air. Station 1 : conductivité trop basse pendant presque tout le run, presque toutes ses valeurs sont donc douteuses.",
+  "submitted_by": null,
+  "submitted_at": "2027-01-02T11:34:38Z",
+  "issue": null,
+  "raw_file": "original.zip",
+  "original_name": null,
+  "checks": []
+}

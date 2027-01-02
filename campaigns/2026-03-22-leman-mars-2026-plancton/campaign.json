@@ -53,12 +53,12 @@
       "ecotaxa_sample": "Kilian sample 1_1",
       "ecotaxa_sample_id": 16120000019,
       "time_utc": "2026-03-22T11:42:00Z",
-      "lat": 46.4887,
-      "lon": 6.5692,
+      "lat": 46.49222,
+      "lon": 6.57083,
       "images_total": 23033,
-      "images_validated": 10482,
+      "images_validated": 10530,
       "images_to_check": 12417,
-      "organisms_validated": 7444,
+      "organisms_validated": 7461,
       "volume_filtered_l": 8804.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.2158,
@@ -149,11 +149,21 @@
             "file": "143516/6166.jpg"
           }
         ],
-        "dinoflagellate_other": [
+        "zooplankton": [
           {
             "object": 1612000057890,
             "file": "143516/6205.jpg"
           },
+          {
+            "object": 1612000058465,
+            "file": "143516/6780.jpg"
+          },
+          {
+            "object": 1612000059865,
+            "file": "143516/8180.jpg"
+          }
+        ],
+        "dinoflagellate_other": [
           {
             "object": 1612000057942,
             "file": "143516/6257.jpg"
@@ -161,6 +171,10 @@
           {
             "object": 1612000058153,
             "file": "143516/6468.jpg"
+          },
+          {
+            "object": 1612000058506,
+            "file": "143516/6821.jpg"
           }
         ],
         "ceratium": [
@@ -233,20 +247,6 @@
             "file": "143686/6141.jpg"
           }
         ],
-        "zooplankton": [
-          {
-            "object": 1612000069568,
-            "file": "143686/8799.jpg"
-          },
-          {
-            "object": 1612000071629,
-            "file": "143687/0860.jpg"
-          },
-          {
-            "object": 1612000075140,
-            "file": "143812/0665.jpg"
-          }
-        ],
         "tabellaria": [
           {
             "object": 1612000077048,
@@ -265,12 +265,12 @@
       "ecotaxa_sample": "Kilian sample 2_1",
       "ecotaxa_sample_id": 16120000020,
       "time_utc": "2026-03-22T12:05:00Z",
-      "lat": 46.4862,
-      "lon": 6.574,
+      "lat": 46.48806,
+      "lon": 6.57889,
       "images_total": 18974,
-      "images_validated": 7164,
-      "images_to_check": 11778,
-      "organisms_validated": 6344,
+      "images_validated": 7207,
+      "images_to_check": 11734,
+      "organisms_validated": 6384,
       "volume_filtered_l": 8804.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.1432,
@@ -347,18 +347,18 @@
             "file": "144286/5877.jpg"
           }
         ],
-        "dinoflagellate_other": [
+        "zooplankton": [
           {
             "object": 1612000080894,
             "file": "144286/5376.jpg"
           },
           {
-            "object": 1612000081105,
-            "file": "144286/5587.jpg"
-          },
-          {
             "object": 1612000081445,
             "file": "144286/5927.jpg"
+          },
+          {
+            "object": 1612000084588,
+            "file": "144286/9070.jpg"
           }
         ],
         "unicellular": [
@@ -375,6 +375,20 @@
             "file": "144286/5990.jpg"
           }
         ],
+        "synurales": [
+          {
+            "object": 1612000080965,
+            "file": "144286/5447.jpg"
+          },
+          {
+            "object": 1612000081137,
+            "file": "144286/5619.jpg"
+          },
+          {
+            "object": 1612000081170,
+            "file": "144286/5652.jpg"
+          }
+        ],
         "diatoma_tenuis": [
           {
             "object": 1612000081012,
@@ -389,18 +403,32 @@
             "file": "144286/5967.jpg"
           }
         ],
-        "synurales": [
+        "dinoflagellate_other": [
           {
-            "object": 1612000081137,
-            "file": "144286/5619.jpg"
+            "object": 1612000081105,
+            "file": "144286/5587.jpg"
           },
           {
-            "object": 1612000081525,
-            "file": "144286/6007.jpg"
+            "object": 1612000082198,
+            "file": "144286/6680.jpg"
           },
           {
-            "object": 1612000081556,
-            "file": "144286/6038.jpg"
+            "object": 1612000082320,
+            "file": "144286/6802.jpg"
+          }
+        ],
+        "uroglena": [
+          {
+            "object": 1612000081218,
+            "file": "144286/5700.jpg"
+          },
+          {
+            "object": 1612000091765,
+            "file": "144287/6247.jpg"
+          },
+          {
+            "object": 1612000095037,
+            "file": "144287/9601.jpg"
           }
         ],
         "tabellaria": [
@@ -423,20 +451,6 @@
             "file": "144287/5772.jpg"
           }
         ],
-        "zooplankton": [
-          {
-            "object": 1612000085226,
-            "file": "144286/9708.jpg"
-          },
-          {
-            "object": 1612000085949,
-            "file": "144287/0431.jpg"
-          },
-          {
-            "object": 1612000089185,
-            "file": "144287/3667.jpg"
-          }
-        ],
         "gymnodinium": [
           {
             "object": 1612000088359,
@@ -445,20 +459,6 @@
           {
             "object": 1612000093803,
             "file": "144287/8367.jpg"
-          }
-        ],
-        "uroglena": [
-          {
-            "object": 1612000091765,
-            "file": "144287/6247.jpg"
-          },
-          {
-            "object": 1612000095105,
-            "file": "144287/9669.jpg"
-          },
-          {
-            "object": 1612000095409,
-            "file": "144287/9973.jpg"
           }
         ],
         "pediastrum": [
@@ -479,12 +479,12 @@
       "ecotaxa_sample": "Kilian sample 3_1",
       "ecotaxa_sample_id": 16120000021,
       "time_utc": "2026-03-22T12:17:00Z",
-      "lat": 46.4815,
-      "lon": 6.5863,
+      "lat": 46.48472,
+      "lon": 6.58833,
       "images_total": 25521,
-      "images_validated": 8036,
-      "images_to_check": 17477,
-      "organisms_validated": 7238,
+      "images_validated": 8067,
+      "images_to_check": 17445,
+      "organisms_validated": 7263,
       "volume_filtered_l": 12199.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.0808,
@@ -525,12 +525,12 @@
             "file": "144288/4578.jpg"
           },
           {
-            "object": 1612000100329,
-            "file": "144288/4937.jpg"
-          },
-          {
             "object": 1612000100854,
             "file": "144288/5462.jpg"
+          },
+          {
+            "object": 1612000101060,
+            "file": "144288/5668.jpg"
           }
         ],
         "dinobryon": [
@@ -589,18 +589,32 @@
             "file": "144288/6116.jpg"
           }
         ],
+        "synurales": [
+          {
+            "object": 1612000100400,
+            "file": "144288/5008.jpg"
+          },
+          {
+            "object": 1612000101201,
+            "file": "144288/5809.jpg"
+          },
+          {
+            "object": 1612000101297,
+            "file": "144288/5905.jpg"
+          }
+        ],
         "zooplankton": [
           {
             "object": 1612000100445,
             "file": "144288/5053.jpg"
           },
           {
-            "object": 1612000123708,
-            "file": "144290/8337.jpg"
+            "object": 1612000103216,
+            "file": "144288/7824.jpg"
           },
           {
-            "object": 1612000124466,
-            "file": "144290/9095.jpg"
+            "object": 1612000103694,
+            "file": "144288/8302.jpg"
           }
         ],
         "staurastrum": [
@@ -621,20 +635,6 @@
           {
             "object": 1612000100960,
             "file": "144288/5568.jpg"
-          }
-        ],
-        "synurales": [
-          {
-            "object": 1612000101297,
-            "file": "144288/5905.jpg"
-          },
-          {
-            "object": 1612000101602,
-            "file": "144288/6210.jpg"
-          },
-          {
-            "object": 1612000101988,
-            "file": "144288/6596.jpg"
           }
         ],
         "aulacoseira": [
@@ -664,7 +664,7 @@
           }
         ]
       },
-      "note": "Latitude corrigée : EcoTaxa indique 46,0000 N, un point hors du lac. La latitude 46,4815 N est estimée entre les échantillons 26-2 et 26-4 ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 200 m. La longitude est celle d'EcoTaxa.",
+      "note": null,
       "sorting": {
         "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
         "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
@@ -675,12 +675,12 @@
       "ecotaxa_sample": "Kilian sample 4_1",
       "ecotaxa_sample_id": 16120000022,
       "time_utc": "2026-03-22T12:29:00Z",
-      "lat": 46.4762,
+      "lat": 46.4825,
       "lon": 6.6,
       "images_total": 16193,
-      "images_validated": 6511,
-      "images_to_check": 9674,
-      "organisms_validated": 6401,
+      "images_validated": 6525,
+      "images_to_check": 9660,
+      "organisms_validated": 6414,
       "volume_filtered_l": 8281.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.4824,
@@ -815,16 +815,16 @@
         ],
         "zooplankton": [
           {
+            "object": 1612000126443,
+            "file": "144291/1130.jpg"
+          },
+          {
             "object": 1612000126623,
             "file": "144291/1310.jpg"
           },
           {
-            "object": 1612000127843,
-            "file": "144291/2530.jpg"
-          },
-          {
-            "object": 1612000131272,
-            "file": "144291/6015.jpg"
+            "object": 1612000126814,
+            "file": "144291/1501.jpg"
           }
         ],
         "tabellaria": [
@@ -839,16 +839,16 @@
         ],
         "uroglena": [
           {
+            "object": 1612000127516,
+            "file": "144291/2203.jpg"
+          },
+          {
             "object": 1612000127794,
             "file": "144291/2481.jpg"
           },
           {
             "object": 1612000134089,
             "file": "144291/8860.jpg"
-          },
-          {
-            "object": 1612000137229,
-            "file": "144292/2000.jpg"
           }
         ],
         "aulacoseira": [
@@ -877,12 +877,12 @@
       "ecotaxa_sample": "Kilian sample 5_1",
       "ecotaxa_sample_id": 16120000023,
       "time_utc": "2026-03-22T12:38:00Z",
-      "lat": 46.4747,
-      "lon": 6.6057,
+      "lat": 46.48,
+      "lon": 6.60944,
       "images_total": 17870,
-      "images_validated": 6491,
-      "images_to_check": 11375,
-      "organisms_validated": 6438,
+      "images_validated": 6511,
+      "images_to_check": 11355,
+      "organisms_validated": 6458,
       "volume_filtered_l": 8641.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 4.1822,
@@ -981,6 +981,10 @@
           {
             "object": 1612000145187,
             "file": "144293/0071.jpg"
+          },
+          {
+            "object": 1612000147652,
+            "file": "144293/2536.jpg"
           }
         ],
         "dinoflagellate_other": [
@@ -1011,6 +1015,20 @@
             "file": "144292/7904.jpg"
           }
         ],
+        "synurales": [
+          {
+            "object": 1612000142748,
+            "file": "144292/7632.jpg"
+          },
+          {
+            "object": 1612000146579,
+            "file": "144293/1463.jpg"
+          },
+          {
+            "object": 1612000148007,
+            "file": "144293/2891.jpg"
+          }
+        ],
         "pediastrum": [
           {
             "object": 1612000145261,
@@ -1021,6 +1039,12 @@
           {
             "object": 1612000145715,
             "file": "144293/0599.jpg"
+          }
+        ],
+        "uroglena": [
+          {
+            "object": 1612000152626,
+            "file": "144293/7510.jpg"
           }
         ]
       },
@@ -1035,12 +1059,12 @@
       "ecotaxa_sample": "Kilian sample 6_1",
       "ecotaxa_sample_id": 16120000024,
       "time_utc": "2026-03-22T13:32:00Z",
-      "lat": 46.475,
-      "lon": 6.619,
+      "lat": 46.48056,
+      "lon": 6.62056,
       "images_total": 9120,
-      "images_validated": 2566,
-      "images_to_check": 6553,
-      "organisms_validated": 2521,
+      "images_validated": 2573,
+      "images_to_check": 6546,
+      "organisms_validated": 2525,
       "volume_filtered_l": 15509.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 4.1614,
@@ -1075,6 +1099,20 @@
             "file": "144294/5169.jpg"
           }
         ],
+        "dinoflagellate_other": [
+          {
+            "object": 1612000160030,
+            "file": "144294/5054.jpg"
+          },
+          {
+            "object": 1612000160057,
+            "file": "144294/5081.jpg"
+          },
+          {
+            "object": 1612000160931,
+            "file": "144294/5983.jpg"
+          }
+        ],
         "dinobryon": [
           {
             "object": 1612000160105,
@@ -1087,20 +1125,6 @@
           {
             "object": 1612000160305,
             "file": "144294/5357.jpg"
-          }
-        ],
-        "dinoflagellate_other": [
-          {
-            "object": 1612000160177,
-            "file": "144294/5212.jpg"
-          },
-          {
-            "object": 1612000160195,
-            "file": "144294/5230.jpg"
-          },
-          {
-            "object": 1612000160931,
-            "file": "144294/5983.jpg"
           }
         ],
         "diatoma_tenuis": [
@@ -1171,8 +1195,26 @@
             "file": "144294/5942.jpg"
           },
           {
-            "object": 1612000165669,
-            "file": "144295/0721.jpg"
+            "object": 1612000163447,
+            "file": "144294/8499.jpg"
+          },
+          {
+            "object": 1612000164421,
+            "file": "144294/9473.jpg"
+          }
+        ],
+        "synurales": [
+          {
+            "object": 1612000164588,
+            "file": "144294/9640.jpg"
+          },
+          {
+            "object": 1612000165648,
+            "file": "144295/0700.jpg"
+          },
+          {
+            "object": 1612000168139,
+            "file": "144295/3191.jpg"
           }
         ]
       },
@@ -1187,12 +1229,12 @@
       "ecotaxa_sample": "Kilian sample 7_1",
       "ecotaxa_sample_id": 16120000025,
       "time_utc": "2026-03-22T13:44:00Z",
-      "lat": 46.4732,
-      "lon": 6.6192,
+      "lat": 46.4775,
+      "lon": 6.62083,
       "images_total": 13393,
-      "images_validated": 4522,
-      "images_to_check": 8867,
-      "organisms_validated": 4477,
+      "images_validated": 4532,
+      "images_to_check": 8856,
+      "organisms_validated": 4486,
       "volume_filtered_l": 12668.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 4.1614,
@@ -1293,8 +1335,22 @@
             "file": "144334/9196.jpg"
           },
           {
-            "object": 1612000170667,
-            "file": "144334/9885.jpg"
+            "object": 1612000170876,
+            "file": "144335/0094.jpg"
+          }
+        ],
+        "uroglena": [
+          {
+            "object": 1612000169277,
+            "file": "144334/8495.jpg"
+          },
+          {
+            "object": 1612000171561,
+            "file": "144335/0779.jpg"
+          },
+          {
+            "object": 1612000176200,
+            "file": "144335/5418.jpg"
           }
         ],
         "staurastrum": [
@@ -1317,18 +1373,18 @@
             "file": "144335/0913.jpg"
           }
         ],
-        "uroglena": [
+        "synurales": [
           {
-            "object": 1612000176200,
-            "file": "144335/5418.jpg"
+            "object": 1612000175277,
+            "file": "144335/4495.jpg"
           },
           {
-            "object": 1612000176859,
-            "file": "144335/6077.jpg"
+            "object": 1612000179961,
+            "file": "144335/9179.jpg"
           },
           {
-            "object": 1612000180461,
-            "file": "144335/9679.jpg"
+            "object": 1612000180086,
+            "file": "144335/9304.jpg"
           }
         ],
         "zooplankton": [
@@ -1353,12 +1409,12 @@
       "ecotaxa_sample": "Kilian sample 8_1",
       "ecotaxa_sample_id": 16120000026,
       "time_utc": "2026-03-22T13:55:00Z",
-      "lat": 46.4698,
-      "lon": 6.6283,
+      "lat": 46.47194,
+      "lon": 6.61861,
       "images_total": 10247,
-      "images_validated": 3387,
-      "images_to_check": 6856,
-      "organisms_validated": 3261,
+      "images_validated": 3430,
+      "images_to_check": 6812,
+      "organisms_validated": 3303,
       "volume_filtered_l": 6382.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.0807,
@@ -1421,6 +1477,20 @@
             "file": "144336/7166.jpg"
           }
         ],
+        "dinoflagellate_other": [
+          {
+            "object": 1612000182127,
+            "file": "144336/7038.jpg"
+          },
+          {
+            "object": 1612000182488,
+            "file": "144336/7399.jpg"
+          },
+          {
+            "object": 1612000182587,
+            "file": "144336/7498.jpg"
+          }
+        ],
         "unicellular": [
           {
             "object": 1612000182212,
@@ -1433,6 +1503,20 @@
           {
             "object": 1612000182835,
             "file": "144336/7746.jpg"
+          }
+        ],
+        "synurales": [
+          {
+            "object": 1612000182332,
+            "file": "144336/7243.jpg"
+          },
+          {
+            "object": 1612000182517,
+            "file": "144336/7428.jpg"
+          },
+          {
+            "object": 1612000182849,
+            "file": "144336/7760.jpg"
           }
         ],
         "diatoma_tenuis": [
@@ -1449,21 +1533,11 @@
             "file": "144336/7485.jpg"
           }
         ],
-        "dinoflagellate_other": [
-          {
-            "object": 1612000182488,
-            "file": "144336/7399.jpg"
-          },
-          {
-            "object": 1612000182587,
-            "file": "144336/7498.jpg"
-          },
-          {
-            "object": 1612000182637,
-            "file": "144336/7548.jpg"
-          }
-        ],
         "zooplankton": [
+          {
+            "object": 1612000183117,
+            "file": "144336/8028.jpg"
+          },
           {
             "object": 1612000183254,
             "file": "144336/8165.jpg"
@@ -1471,10 +1545,6 @@
           {
             "object": 1612000183351,
             "file": "144336/8262.jpg"
-          },
-          {
-            "object": 1612000185142,
-            "file": "144337/0053.jpg"
           }
         ],
         "staurastrum": [
@@ -1498,7 +1568,7 @@
           }
         ]
       },
-      "note": "Position à confirmer : celle affichée vient d'EcoTaxa ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 1 km de là.",
+      "note": null,
       "sorting": {
         "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
         "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
@@ -1509,12 +1579,12 @@
       "ecotaxa_sample": "Kilian sample 9_1",
       "ecotaxa_sample_id": 16120000027,
       "time_utc": "2026-03-22T14:07:00Z",
-      "lat": 46.4667,
-      "lon": 6.61,
+      "lat": 46.46667,
+      "lon": 6.61667,
       "images_total": 10270,
-      "images_validated": 2961,
-      "images_to_check": 7307,
-      "organisms_validated": 2838,
+      "images_validated": 3001,
+      "images_to_check": 7267,
+      "organisms_validated": 2877,
       "volume_filtered_l": 9244.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.0807,
@@ -1629,6 +1699,20 @@
             "file": "144357/4178.jpg"
           }
         ],
+        "synurales": [
+          {
+            "object": 1612000192493,
+            "file": "144356/4457.jpg"
+          },
+          {
+            "object": 1612000192802,
+            "file": "144356/4766.jpg"
+          },
+          {
+            "object": 1612000193072,
+            "file": "144356/5036.jpg"
+          }
+        ],
         "staurastrum": [
           {
             "object": 1612000192545,
@@ -1659,20 +1743,20 @@
         ],
         "zooplankton": [
           {
+            "object": 1612000194625,
+            "file": "144356/6589.jpg"
+          },
+          {
             "object": 1612000195250,
             "file": "144356/7214.jpg"
           },
           {
             "object": 1612000195438,
             "file": "144356/7402.jpg"
-          },
-          {
-            "object": 1612000200260,
-            "file": "144357/2224.jpg"
           }
         ]
       },
-      "note": "Position à confirmer : celle affichée vient d'EcoTaxa ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 750 m de là.",
+      "note": null,
       "sorting": {
         "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
         "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
@@ -1683,18 +1767,32 @@
       "ecotaxa_sample": "Kilian sample 10_1",
       "ecotaxa_sample_id": 16120000028,
       "time_utc": "2026-03-22T14:17:00Z",
-      "lat": 46.4587,
-      "lon": 6.6072,
+      "lat": 46.46444,
+      "lon": 6.61194,
       "images_total": 27789,
-      "images_validated": 2727,
-      "images_to_check": 25062,
-      "organisms_validated": 2706,
+      "images_validated": 2738,
+      "images_to_check": 25051,
+      "organisms_validated": 2716,
       "volume_filtered_l": 8804.0,
       "volume_concentrated_ml": 200.0,
       "volume_imaged_ml": 2.0807,
       "net_opening_mm": 350.0,
       "boat_speed_kn": null,
       "images": {
+        "dinoflagellate_other": [
+          {
+            "object": 1612000202375,
+            "file": "144357/7469.jpg"
+          },
+          {
+            "object": 1612000202502,
+            "file": "144357/7596.jpg"
+          },
+          {
+            "object": 1612000202947,
+            "file": "144357/8041.jpg"
+          }
+        ],
         "fragilaria_crotonensis": [
           {
             "object": 1612000202633,
@@ -1765,18 +1863,18 @@
             "file": "144357/7922.jpg"
           }
         ],
-        "dinoflagellate_other": [
+        "zooplankton": [
           {
-            "object": 1612000202947,
-            "file": "144357/8041.jpg"
+            "object": 1612000203814,
+            "file": "144357/8908.jpg"
           },
           {
-            "object": 1612000203108,
-            "file": "144357/8202.jpg"
+            "object": 1612000206803,
+            "file": "144358/1897.jpg"
           },
           {
-            "object": 1612000203262,
-            "file": "144357/8356.jpg"
+            "object": 1612000209798,
+            "file": "144358/4892.jpg"
           }
         ],
         "ceratium": [
@@ -1803,24 +1901,24 @@
             "file": "144359/1545.jpg"
           }
         ],
-        "zooplankton": [
+        "uroglena": [
           {
-            "object": 1612000215226,
-            "file": "144359/0320.jpg"
+            "object": 1612000207679,
+            "file": "144358/2773.jpg"
           },
           {
-            "object": 1612000225935,
-            "file": "144360/1029.jpg"
-          },
-          {
-            "object": 1612000228170,
-            "file": "144360/3264.jpg"
+            "object": 1612000229993,
+            "file": "144360/5087.jpg"
           }
         ],
         "synurales": [
           {
             "object": 1612000225562,
             "file": "144360/0656.jpg"
+          },
+          {
+            "object": 1612000225689,
+            "file": "144360/0783.jpg"
           }
         ],
         "tabellaria": [
@@ -1866,7 +1964,9 @@
         },
         "volume_filtered_l": 8804,
         "net_opening_mm": 350,
-        "volume_concentrated_ml": 200
+        "volume_concentrated_ml": 200,
+        "lat": 46.49222,
+        "lon": 6.57083
       },
       "Léman 26-2": {
         "sorting": {
@@ -1875,12 +1975,13 @@
         },
         "volume_filtered_l": 8804,
         "net_opening_mm": 350,
-        "volume_concentrated_ml": 200
+        "volume_concentrated_ml": 200,
+        "lat": 46.48806,
+        "lon": 6.57889
       },
       "Léman 26-3": {
-        "lat": 46.4815,
-        "lon": 6.5863,
-        "note": "Latitude corrigée : EcoTaxa indique 46,0000 N, un point hors du lac. La latitude 46,4815 N est estimée entre les échantillons 26-2 et 26-4 ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 200 m. La longitude est celle d'EcoTaxa.",
+        "lat": 46.48472,
+        "lon": 6.58833,
         "sorting": {
           "fr": "les images sont vérifiées catégorie par catégorie, en commençant par les plus faciles à reconnaître (Fragilaria, Asterionella). Leurs parts sont sans doute trop hautes pour l'instant et vont changer.",
           "en": "the images are checked category by category, starting with the easiest to recognise (Fragilaria, Asterionella). Their shares are probably too high for now and will change."
@@ -1896,7 +1997,9 @@
         },
         "volume_filtered_l": 8281,
         "net_opening_mm": 350,
-        "volume_concentrated_ml": 200
+        "volume_concentrated_ml": 200,
+        "lat": 46.4825,
+        "lon": 6.6
       },
       "Léman 26-5": {
         "sorting": {
@@ -1905,7 +2008,9 @@
         },
         "volume_filtered_l": 8641,
         "net_opening_mm": 350,
-        "volume_concentrated_ml": 200
+        "volume_concentrated_ml": 200,
+        "lat": 46.48,
+        "lon": 6.60944
       },
       "Léman 26-6": {
         "sorting": {
@@ -1914,7 +2019,9 @@
         },
         "volume_filtered_l": 15509,
         "net_opening_mm": 350,
-        "volume_concentrated_ml": 200
+        "volume_concentrated_ml": 200,
+        "lat": 46.48056,
+        "lon": 6.62056
       },
       "Léman 26-7": {
         "sorting": {
@@ -1923,7 +2030,9 @@
         },
         "volume_filtered_l": 12668,
         "net_opening_mm": 350,
-        "volume_concentrated_ml": 200
+        "volume_concentrated_ml": 200,
+        "lat": 46.4775,
+        "lon": 6.62083
       },
       "Léman 26-8": {
         "sorting": {
@@ -1932,8 +2041,9 @@
         },
         "volume_filtered_l": 6382,
         "net_opening_mm": 350,
-        "note": "Position à confirmer : celle affichée vient d'EcoTaxa ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 1 km de là.",
-        "volume_concentrated_ml": 200
+        "volume_concentrated_ml": 200,
+        "lat": 46.47194,
+        "lon": 6.61861
       },
       "Léman 26-9": {
         "sorting": {
@@ -1942,8 +2052,9 @@
         },
         "volume_filtered_l": 9244,
         "net_opening_mm": 350,
-        "note": "Position à confirmer : celle affichée vient d'EcoTaxa ; la carte du travail de Bachelor de Kilian Sanchez Jaquet place ce point à environ 750 m de là.",
-        "volume_concentrated_ml": 200
+        "volume_concentrated_ml": 200,
+        "lat": 46.46667,
+        "lon": 6.61667
       },
       "Léman 26-10": {
         "sorting": {
@@ -1952,13 +2063,15 @@
         },
         "volume_filtered_l": 8804,
         "net_opening_mm": 350,
-        "volume_concentrated_ml": 200
+        "volume_concentrated_ml": 200,
+        "lat": 46.46444,
+        "lon": 6.61194
       }
     },
     "no_volume": []
   },
   "license": "CC BY 4.0",
-  "description": "Plancton récolté sur le Léman, du large de Saint-Sulpice vers le milieu du lac, depuis le bateau « Luc », puis photographié au PlanktoScope : 10 échantillons (« Kilian sample 1_1 » à « 10_1 » sur EcoTaxa, projet Sailowtech_Lake, n° 16120).\n\nSource : ces échantillons ont été récoltés pour le travail de Bachelor de Kilian Sanchez Jaquet (Université de Lausanne, 2026), « Étude sur la variabilité du phytoplancton en surface sur le Léman au printemps ». Il confirme la date du 22 mars 2026 (EcoTaxa indique 2016 par erreur). Les heures sont celles d'EcoTaxa.\n\nPositions : l'échantillon 26-3 est à 46,0000 N sur EcoTaxa, hors du lac. Sa latitude est remplacée par 46,4815 N, estimée entre les échantillons 26-2 et 26-4 ; la carte du travail de Bachelor le place à environ 200 m de là. Pour les échantillons 26-8 et 26-9, cette carte donne une position différente de celle d'EcoTaxa, d'environ 1 km et 750 m : à confirmer.\n\nFilet de 35 cm de diamètre, maille 20 µm, comme pour Alpine Lake 2025 et le lac de Bret. Traits en surface (1 m de profondeur au plus), 2 minutes à la dérive. Le volume filtré est calculé à partir de la distance parcourue, d'après les positions GPS de début et de fin.\n\nPréparation : échantillons fixés sur le bateau au Lugol (0,5 mL pour 50 mL), gardés au frais et à l'abri de la lumière, puis dilués de moitié pour obtenir 100 mL. Au PlanktoScope, 1000 photos par échantillon, soit 2,08 mL photographiés sur ces 100 mL. La récolte de chaque trait a été partagée entre deux flacons de 50 mL, dont un seul a été analysé : pour estimer les concentrations, on compte donc 200 mL pour la récolte entière.\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.",
+  "description": "Plancton récolté sur le Léman, du large de Saint-Sulpice vers le milieu du lac, depuis le bateau « Luc », puis photographié au PlanktoScope : 10 échantillons (« Kilian sample 1_1 » à « 10_1 » sur EcoTaxa, projet Sailowtech_Lake, n° 16120).\n\nSource : ces échantillons ont été récoltés pour le travail de Bachelor de Kilian Sanchez Jaquet (Université de Lausanne, 2026), « Étude sur la variabilité du phytoplancton en surface sur le Léman au printemps ». Il confirme la date du 22 mars 2026 (EcoTaxa indique 2016 par erreur). Les heures sont celles d'EcoTaxa.\n\nPositions : ce sont celles du début de chaque trait, d'après le tableau de terrain de Kilian Sanchez Jaquet. Celles d'EcoTaxa sont décalées de 400 à 800 m : les degrés, minutes et secondes y ont été saisis comme des minutes décimales (46° 29' 32\" devenu 46° 29,32'), avec en plus des erreurs de frappe pour les échantillons 26-3, 26-8 et 26-9.\n\nFilet de 35 cm de diamètre, maille 20 µm, comme pour Alpine Lake 2025 et le lac de Bret. Traits en surface (1 m de profondeur au plus), 2 minutes à la dérive. Le volume filtré est calculé à partir de la distance parcourue, d'après les positions GPS de début et de fin.\n\nPréparation : échantillons fixés sur le bateau au Lugol (0,5 mL pour 50 mL), gardés au frais et à l'abri de la lumière, puis dilués de moitié pour obtenir 100 mL. Au PlanktoScope, 1000 photos par échantillon, soit 2,08 mL photographiés sur ces 100 mL. La récolte de chaque trait a été partagée entre deux flacons de 50 mL, dont un seul a été analysé : pour estimer les concentrations, on compte donc 200 mL pour la récolte entière.\n\nValeurs : part de chaque taxon parmi les organismes dont la classe a été validée par une personne (bulles, reflets, détritus et images floues exclus). Les classes proposées par l'ordinateur et non relues ne sont pas comptées : la part d'images validées varie selon l'échantillon et figure dans sa fiche. Ce sont des proportions, pas des concentrations.",
   "submitted_by": null,
   "submitted_at": "2026-12-30T00:00:00Z",
   "issue": null,
