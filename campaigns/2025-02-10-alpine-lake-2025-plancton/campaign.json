@@ -19,6 +19,7 @@
     "tabellaria",
     "pennales",
     "dinobryon",
+    "uroglena",
     "mallomonas",
     "ceratium",
     "staurastrum",
@@ -33,6 +34,7 @@
     "tabellaria": "Diatomées",
     "pennales": "Diatomées",
     "dinobryon": "Chrysophycées",
+    "uroglena": "Chrysophycées",
     "mallomonas": "Chrysophycées",
     "ceratium": "Dinoflagellés",
     "staurastrum": "Algues vertes",
@@ -165,9 +167,9 @@
       "lat": 46.4119,
       "lon": 6.7234,
       "images_total": 1347,
-      "images_validated": 800,
-      "images_to_check": 514,
-      "organisms_validated": 798,
+      "images_validated": 801,
+      "images_to_check": 513,
+      "organisms_validated": 799,
       "volume_filtered_l": 28501.0,
       "volume_concentrated_ml": 330.0,
       "volume_imaged_ml": 0.104,
@@ -222,6 +224,12 @@
             "file": "93780/4337.jpg"
           }
         ],
+        "uroglena": [
+          {
+            "object": 1612000008669,
+            "file": "93780/4500.jpg"
+          }
+        ],
         "diatoma": [
           {
             "object": 1612000008879,
@@ -261,9 +269,9 @@
       "lat": 46.3977,
       "lon": 6.7968,
       "images_total": 1232,
-      "images_validated": 724,
-      "images_to_check": 486,
-      "organisms_validated": 719,
+      "images_validated": 725,
+      "images_to_check": 485,
+      "organisms_validated": 720,
       "volume_filtered_l": 15489.0,
       "volume_concentrated_ml": 330.0,
       "volume_imaged_ml": 0.104,
@@ -777,9 +785,9 @@
       "lat": 46.4034,
       "lon": 6.8496,
       "images_total": 1490,
-      "images_validated": 225,
-      "images_to_check": 1245,
-      "organisms_validated": 223,
+      "images_validated": 241,
+      "images_to_check": 1229,
+      "organisms_validated": 236,
       "volume_filtered_l": 8257.0,
       "volume_concentrated_ml": 330.0,
       "volume_imaged_ml": 0.2081,
@@ -802,16 +810,16 @@
         ],
         "fragilaria_crotonensis": [
           {
+            "object": 1612000024797,
+            "file": "95447/4545.jpg"
+          },
+          {
             "object": 1612000024814,
             "file": "95447/4562.jpg"
           },
           {
-            "object": 1612000024859,
-            "file": "95447/4607.jpg"
-          },
-          {
-            "object": 1612000024864,
-            "file": "95447/4612.jpg"
+            "object": 1612000024845,
+            "file": "95447/4593.jpg"
           }
         ],
         "diatoma": [
@@ -832,6 +840,10 @@
           {
             "object": 1612000024942,
             "file": "95447/4690.jpg"
+          },
+          {
+            "object": 1612000025344,
+            "file": "95447/5092.jpg"
           }
         ],
         "tabellaria": [

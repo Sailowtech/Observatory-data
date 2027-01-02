@@ -17,6 +17,7 @@
     "diatoma_tenuis",
     "pennales",
     "dinobryon",
+    "uroglena",
     "mallomonas",
     "ceratium",
     "staurastrum",
@@ -31,6 +32,7 @@
     "diatoma_tenuis": "Diatomées",
     "pennales": "Diatomées",
     "dinobryon": "Chrysophycées",
+    "uroglena": "Chrysophycées",
     "mallomonas": "Chrysophycées",
     "ceratium": "Dinoflagellés",
     "staurastrum": "Algues vertes",
@@ -47,9 +49,9 @@
       "lat": 46.5168,
       "lon": 6.7743,
       "images_total": 11216,
-      "images_validated": 7680,
-      "images_to_check": 3528,
-      "organisms_validated": 6628,
+      "images_validated": 7681,
+      "images_to_check": 3527,
+      "organisms_validated": 6629,
       "volume_filtered_l": null,
       "volume_concentrated_ml": 330.0,
       "volume_imaged_ml": 0.4161,
@@ -222,6 +224,12 @@
           {
             "object": 1612000045729,
             "file": "101956/8056.jpg"
+          }
+        ],
+        "uroglena": [
+          {
+            "object": 1612000051519,
+            "file": "101957/5410.jpg"
           }
         ]
       },
