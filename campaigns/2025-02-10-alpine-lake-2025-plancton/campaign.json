@@ -49,9 +49,9 @@
       "lat": 46.5102,
       "lon": 6.5974,
       "images_total": 3028,
-      "images_validated": 2532,
-      "images_to_check": 480,
-      "organisms_validated": 2524,
+      "images_validated": 2533,
+      "images_to_check": 479,
+      "organisms_validated": 2525,
       "volume_filtered_l": 28531.0,
       "volume_concentrated_ml": 423.9,
       "volume_imaged_ml": 0.7283,
@@ -148,12 +148,12 @@
             "file": "95911/8178.jpg"
           },
           {
-            "object": 1612000040349,
-            "file": "95912/1533.jpg"
+            "object": 1612000038000,
+            "file": "95911/9184.jpg"
           },
           {
-            "object": 1612000040364,
-            "file": "95912/1548.jpg"
+            "object": 1612000040349,
+            "file": "95912/1533.jpg"
           }
         ]
       },
