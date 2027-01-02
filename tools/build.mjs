@@ -39,8 +39,8 @@ for (const id of ls(path.join(ROOT, 'campaigns'))) {
   for (const r of rows) {
     const lat = +(+r.lat).toFixed(5), lon = +(+r.lon).toFixed(5), k = lat + ',' + lon;
     let s = g.get(k);
-    if (!s) g.set(k, s = { lat, lon, t_start: r.time_utc, t_end: r.time_utc, n: 0, max_depth: null, variables: [] });
-    s.n++;
+    if (!s) g.set(k, s = { rows: [], lat, lon, t_start: r.time_utc, t_end: r.time_utc, n: 0, max_depth: null, variables: [] });
+    s.n++; s.rows.push({ ...r, time: r.time_utc });
     if (r.time_utc < s.t_start) s.t_start = r.time_utc;
     if (r.time_utc > s.t_end) s.t_end = r.time_utc;
     if (r.depth_m !== '') s.max_depth = Math.max(s.max_depth ?? 0, +r.depth_m);
@@ -64,8 +64,13 @@ for (const id of ls(path.join(ROOT, 'campaigns'))) {
     route = [...legs.values()].filter(l => l.coords.length > 1);
   }
   // Nombre de descentes de sonde, compté comme sur le site (plusieurs descentes possibles à une même position)
+  // casts : descentes à cette position, s'il y en a plusieurs (un repère chacune sur la carte)
+  const positions = [...g.values()].map(({ rows: l, ...s }) => {
+    const casts = c.kind === 'profile' ? Obs.countCasts(l) : 1;
+    return casts > 1 ? { ...s, casts } : s;
+  });
   const profiles = c.kind === 'profile' ? { profiles: Obs.countCasts(rows.map(r => ({ ...r, time: r.time_utc }))) } : {};
-  campaigns.push({ ...c, ...profiles, id, published_at: firstCommit(`campaigns/${id}/campaign.json`), n: rows.length, positions: [...g.values()], ...(route ? { route } : {}) });
+  campaigns.push({ ...c, ...profiles, id, published_at: firstCommit(`campaigns/${id}/campaign.json`), n: rows.length, positions, ...(route ? { route } : {}) });
 }
 
 // ---------------------------------------------------------------- stations
