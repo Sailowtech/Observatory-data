@@ -1,5 +1,5 @@
 time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
-2025-05-18T10:20:00Z,46.5168,6.7743,,dinobryon,73.2,%,1,Bret 25-1
+2025-05-18T10:20:00Z,46.5168,6.7743,,dinobryon,73.19,%,1,Bret 25-1
 2025-05-18T10:20:00Z,46.5168,6.7743,,zooplankton,14.6,%,1,Bret 25-1
 2025-05-18T10:20:00Z,46.5168,6.7743,,pennales,3.79,%,1,Bret 25-1
 2025-05-18T10:20:00Z,46.5168,6.7743,,asterionella,3.21,%,1,Bret 25-1
@@ -11,6 +11,7 @@ time_utc,lat,lon,depth_m,variable,value,unit,quality_flag,instrument_id
 2025-05-18T10:20:00Z,46.5168,6.7743,,unicellular,0.15,%,1,Bret 25-1
 2025-05-18T10:20:00Z,46.5168,6.7743,,diatoma,0.08,%,1,Bret 25-1
 2025-05-18T10:20:00Z,46.5168,6.7743,,mallomonas,0.05,%,1,Bret 25-1
+2025-05-18T10:20:00Z,46.5168,6.7743,,uroglena,0.02,%,1,Bret 25-1
 2025-05-18T13:00:00Z,46.509,6.7701,,dinobryon,74.28,%,1,Bret 25-3
 2025-05-18T13:00:00Z,46.509,6.7701,,pennales,13.41,%,1,Bret 25-3
 2025-05-18T13:00:00Z,46.509,6.7701,,asterionella,4.35,%,1,Bret 25-3
